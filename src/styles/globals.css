@@ -1,0 +1,27 @@
+/* =========================================================
+   ESTILOS GLOBAIS — importados em ordem (a cascata depende disso).
+   Cada arquivo corresponde a uma área do site:
+   01-05  base, menu, home, ui global, sobre
+   10-14  criar ficha: hub, tier, responsivo, pesquisa, viagem espacial
+   20-21  módulo origem (galáxia, dossiê, atributos, aptidões)
+   30     conhecimentos e detalhes finais
+   40-41  página fichas + folha Hero Record
+   50     tela de carregamento e melhorias da versão Next
+========================================================= */
+@import './01-base.css';
+@import './02-omnitrix-menu.css';
+@import './03-home.css';
+@import './04-ui-global.css';
+@import './05-sobre.css';
+@import './10-criar-hub.css';
+@import './11-criar-tier.css';
+@import './12-responsivo.css';
+@import './13-pesquisa.css';
+@import './14-viagem-espacial.css';
+@import './20-origem.css';
+@import './21-origem-modulos.css';
+@import './30-conhecimento-detalhes.css';
+@import './40-fichas.css';
+@import './41-hero-record.css';
+@import './50-intro.css';
+@import './51-melhorias.css';

@@ -1,0 +1,440 @@
+/* =========================
+   HERO PARALLAX (ESTILO MOON LIGHT)
+========================= */
+
+.parallax-hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 580px;
+    overflow: hidden;
+    background: #02050d;
+}
+
+.parallax-camada {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+}
+
+/* Camada 1: Fundo espacial */
+.parallax-espaco {
+    inset: -6% 0 auto 0;
+    width: 100%;
+    height: 112%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 1;
+}
+
+/* Camada 2: Anel oposto da base no horizonte */
+.parallax-horizonte {
+    left: 50%;
+    bottom: 10%;
+    transform: translateX(-50%);
+    width: 108%;
+    max-width: none;
+    height: auto;
+    z-index: 2;
+}
+
+/* Camada 3: Título verde centralizado com entrada por bolhas */
+.parallax-titulo {
+    position: absolute;
+    left: 50%;
+    top: 34%;
+    transform: translate3d(-50%, 0, 0);
+    z-index: 6;
+
+    color: var(--verde-claro);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(44px, 6.4vw, 98px);
+    line-height: 0.96;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+
+    -webkit-text-stroke: 2px #071205;
+    paint-order: stroke fill;
+    text-shadow:
+        0 5px 0 #071205,
+        0 10px 26px rgba(0, 0, 0, 0.95),
+        0 0 28px rgba(185, 255, 53, 0.65),
+        0 0 54px rgba(138, 203, 56, 0.4);
+}
+
+.titulo-letra {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(16px) scale(0.15);
+    filter: blur(6px);
+    will-change: transform, opacity, filter;
+    transition:
+        transform 0.55s cubic-bezier(0.22, 1.5, 0.36, 1),
+        opacity 0.32s ease-out,
+        filter 0.38s ease-out;
+}
+
+.titulo-letra--espaco {
+    width: 0.32em;
+}
+
+.titulo-letra.visivel {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+/* Canvas das bolhas de materialização do título */
+.parallax-bolhas-titulo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* Camada 4: Nave sólida em primeiro plano */
+.parallax-nave {
+    top: 8%;
+    right: 3vw;
+    width: clamp(230px, 31vw, 490px);
+    height: auto;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.75));
+    z-index: 4;
+}
+
+/* Camada 5: Píer/plataforma saliente em primeiro plano */
+.parallax-chao {
+    left: 50%;
+    bottom: -14%;
+    transform: translateX(-50%);
+    width: 106%;
+    max-width: none;
+    height: auto;
+    filter: drop-shadow(0 -10px 28px rgba(0, 0, 0, 0.85));
+    z-index: 5;
+}
+
+/* Camada 5: Chão da base opaco na base da tela (oculta o título na rolagem) */
+.parallax-chao-wrap {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 29vh;
+    min-height: 165px;
+    overflow: hidden;
+    z-index: 5;
+    pointer-events: none;
+    border-top: 1px solid rgba(125, 249, 255, 0.35);
+    box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.78);
+}
+
+/* Degradê inferior para transição suave com a seção Hero Beyond */
+.parallax-hero::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 110px;
+    z-index: 6;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(5, 8, 5, 0.72) 62%,
+        var(--preto) 100%
+    );
+}
+
+.parallax-hero__indicacao {
+    position: absolute;
+    z-index: 7;
+
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    color: white;
+    font-size: 13px;
+    letter-spacing: .18em;
+    text-shadow: 0 2px 8px #000;
+}
+
+.parallax-hero__seta {
+    font-size: 28px;
+    animation: seta-descer 1.4s ease-in-out infinite;
+}
+
+@keyframes seta-descer {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+/* =========================
+   HERO BEN 10 BEYOND (escala 110%)
+========================= */
+
+.hero-beyond {
+    position: relative;
+    z-index: 1;
+
+    min-height: 100vh;
+    padding: 110px 8vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4.5vw;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 78% 48%,
+            rgba(45, 116, 16, .2),
+            transparent 42%
+        ),
+        linear-gradient(
+            135deg,
+            #050805,
+            #101a0b 60%,
+            #050805
+        );
+}
+
+.hero-beyond__conteudo {
+    position: relative;
+    z-index: 2;
+    width: min(54%, 720px);
+    margin-left: 6%;
+}
+
+
+/* Canvas das bolhas nas seções Hero Beyond e Man of Action */
+.canvas-bolhas-secao {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Agrupamento por palavra para evitar quebra no meio da palavra em textos longos */
+.titulo-palavra {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.titulo-letra {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(16px) scale(0.15);
+    filter: blur(6px);
+    will-change: transform, opacity, filter;
+    transition:
+        transform 0.55s cubic-bezier(0.22, 1.5, 0.36, 1),
+        opacity 0.32s ease-out,
+        filter 0.38s ease-out;
+}
+
+.titulo-letra.visivel {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+.hero-beyond h1 {
+    color: var(--verde-claro);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(54px, 7.6vw, 118px);
+    line-height: .98;
+}
+
+.hero-beyond__descricao {
+    max-width: 650px;
+    margin-top: 32px;
+
+    color: #e4efd9;
+    font-size: clamp(18px, 1.65vw, 24px);
+    line-height: 1.65;
+}
+
+.hero-beyond__descricao a {
+    color: var(--verde-claro);
+    font-weight: bold;
+}
+
+.hero-beyond__descricao a:hover {
+    text-decoration: underline;
+}
+
+.botao-criar {
+    width: fit-content;
+    min-width: 248px;
+    min-height: 68px;
+    margin-top: 38px;
+    padding: 0 30px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    border-radius: 34px 34px 34px 0;
+
+    color: #081006;
+    background: var(--verde-claro);
+
+    font-size: 21px;
+    font-weight: bold;
+
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+.botao-criar:hover {
+    transform: translateY(-4px);
+    background: #d0ff72;
+    box-shadow: 0 10px 30px rgba(142, 255, 41, .22);
+}
+
+.botao-criar span {
+    font-size: 26px;
+}
+
+.hero-beyond__modelo {
+    position: relative;
+
+    width: min(45%, 600px);
+    height: min(74vh, 680px);
+    min-height: 420px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -50px;
+}
+
+.hero-beyond__modelo model-viewer {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    --poster-color: transparent;
+}
+
+.modelo-legenda {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    color: rgba(185, 255, 53, .75);
+    font-size: 11.5px;
+    letter-spacing: .16em;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* =========================
+   HERO MAN OF ACTION 
+========================= */
+
+.man_of_action {
+    position: relative;
+
+    min-height: 100vh;
+    padding: 110px 8vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    overflow: hidden;
+    background-color: #000000;
+}
+
+/* Camada verde em faixa diagonal */
+.man_of_action::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        to bottom,
+        #176900,
+        #39a900,
+        #70d000
+    );
+
+    clip-path: polygon(
+        22% 0,
+        60% 0,
+        28% 100%,
+        0 100%,
+        0 54%
+    );
+}
+
+/* Canvas das bolhas */
+#bolhas-fundo {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 65%;
+    height: 100%;
+
+    display: block;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Texto da direita */
+.man_conteudo {
+    position: relative;
+    z-index: 2;
+
+    width: min(50%, 690px);
+    padding: 24px;
+
+    color: var(--verde-claro, #8eff29);
+    text-align: center;
+}
+
+.man_conteudo h2 {
+    font-family: inherit;
+    font-size: clamp(27px, 2.45vw, 36px);
+    font-weight: 700;
+    line-height: 1.55;
+}
+
+.man_conteudo h3 {
+    margin-top: 38px;
+    font-family: inherit;
+    font-size: clamp(26px, 2.3vw, 33px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+

@@ -1,0 +1,1445 @@
+/* =========================================================
+   BEN 10 BEYOND — ETAPA 02: ORIGEM E GALÁXIA (ESCALA 150%)
+   Arquivo complementar: carregue depois de estilo.css
+========================================================= */
+
+.origem-container {
+    --planeta-destaque: var(--verde-claro, #b9ff35);
+    width: 100%;
+    min-height: 66vh;
+    color: #fff;
+}
+
+.origem-container *,
+.especie-modal-fullscreen * {
+    box-sizing: border-box;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* =========================================================
+   1. MAPA GALÁCTICO (150%)
+========================================================= */
+.galaxia-tela {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: clamp(580px, 74vh, 880px);
+    min-height: 580px;
+    overflow: hidden;
+    border: 1.5px solid rgba(185, 255, 53, .48);
+    border-radius: 26px;
+    background:
+        radial-gradient(ellipse at 50% 48%, rgba(22, 46, 24, .54), transparent 48%),
+        radial-gradient(circle at 50% 50%, #071009 0%, #020503 68%, #010201 100%);
+    box-shadow:
+        inset 0 0 70px rgba(0, 0, 0, .86),
+        0 0 30px rgba(185, 255, 53, .13);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.galaxia-tela:active,
+.galaxia-tela.arrastando {
+    cursor: grabbing;
+}
+
+.galaxia-tela::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, .28), transparent 18%, transparent 82%, rgba(0, 0, 0, .28)),
+        linear-gradient(180deg, rgba(0, 0, 0, .42), transparent 24%, transparent 76%, rgba(0, 0, 0, .48));
+}
+
+#canvas-galaxia {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.galaxia-hud-topo,
+.galaxia-hud-rodape {
+    position: absolute;
+    z-index: 5;
+    left: 28px;
+    right: 28px;
+}
+
+.galaxia-hud-topo {
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.galaxia-coord {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    max-width: 100%;
+    padding: 8px 18px;
+    border: 1px solid rgba(185, 255, 53, .58);
+    border-radius: 999px;
+    background: rgba(2, 8, 4, .86);
+    color: var(--verde-claro, #b9ff35);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .13em;
+    line-height: 1.3;
+    box-shadow: 0 0 16px rgba(185, 255, 53, .2);
+    backdrop-filter: blur(8px);
+}
+
+.galaxia-hud-topo p {
+    max-width: min(820px, 92%);
+    color: #d7e7d0;
+    font-family: var(--fonte-texto, Arial, sans-serif);
+    font-size: 17px;
+    line-height: 1.5;
+    text-shadow: 0 2px 8px #000;
+}
+
+.galaxia-hud-rodape {
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    pointer-events: none;
+}
+
+.galaxia-hud-rodape > span {
+    color: rgba(185, 255, 53, .84);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    line-height: 1.5;
+    text-shadow: 0 2px 8px #000;
+}
+
+.galaxia-controles {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.galaxia-btn-reset {
+    min-height: 46px;
+    padding: 10px 18px;
+    border: 1px solid rgba(185, 255, 53, .48);
+    border-radius: 12px;
+    background: rgba(3, 10, 5, .9);
+    color: var(--verde-claro, #b9ff35);
+    font-family: var(--fonte-texto, Arial, sans-serif);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.galaxia-btn-reset:hover,
+.galaxia-btn-reset:focus-visible {
+    border-color: var(--verde-claro, #b9ff35);
+    background: var(--verde-claro, #b9ff35);
+    color: #050805;
+    outline: none;
+}
+
+.galaxia-btn-zoom {
+    width: 46px;
+    padding-inline: 0;
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* Marcadores dos sistemas planetários (150%) */
+.galaxia-planetas-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.planeta-marcador {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-width: 105px;
+    padding: 10px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    pointer-events: auto;
+    transform: translate(-50%, -50%);
+    transform-origin: center;
+    transition: filter .2s ease, opacity .2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.planeta-marcador:hover,
+.planeta-marcador:focus-visible,
+.planeta-marcador.selecionado {
+    z-index: 6;
+    filter: brightness(1.2);
+    outline: none;
+}
+
+.planeta-marcador__orbe {
+    position: relative;
+    display: block;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border: 1.5px solid rgba(255, 255, 255, .85);
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #fff 0 5%, var(--planeta-cor, #b9ff35) 35%, #071008 100%);
+    box-shadow:
+        0 0 16px var(--planeta-cor, #b9ff35),
+        0 0 34px color-mix(in srgb, var(--planeta-cor, #b9ff35) 58%, transparent);
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.planeta-marcador__orbe::before,
+.planeta-marcador__orbe::after {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border: 1.5px dashed var(--planeta-cor, #b9ff35);
+    border-radius: 50%;
+    opacity: .7;
+    animation: orbitaMarcador 10s linear infinite;
+}
+
+.planeta-marcador__orbe::after {
+    inset: -16px;
+    border-style: solid;
+    border-color: color-mix(in srgb, var(--planeta-cor, #b9ff35) 45%, transparent);
+    opacity: .32;
+    animation-duration: 16s;
+    animation-direction: reverse;
+}
+
+.planeta-marcador:hover .planeta-marcador__orbe,
+.planeta-marcador:focus-visible .planeta-marcador__orbe,
+.planeta-marcador.selecionado .planeta-marcador__orbe {
+    transform: scale(1.28);
+    box-shadow:
+        0 0 22px var(--planeta-cor, #b9ff35),
+        0 0 48px color-mix(in srgb, var(--planeta-cor, #b9ff35) 70%, transparent);
+}
+
+@keyframes orbitaMarcador {
+    to { transform: rotate(360deg); }
+}
+
+.planeta-marcador__orbe--imagem {
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+.planeta-marcador__orbe--imagem img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--planeta-cor, #b9ff35) 65%, transparent));
+    transition: filter .22s ease;
+}
+
+.planeta-marcador:hover .planeta-marcador__orbe--imagem,
+.planeta-marcador:focus-visible .planeta-marcador__orbe--imagem,
+.planeta-marcador.selecionado .planeta-marcador__orbe--imagem {
+    box-shadow: none;
+}
+
+.planeta-marcador:hover .planeta-marcador__orbe--imagem img,
+.planeta-marcador:focus-visible .planeta-marcador__orbe--imagem img,
+.planeta-marcador.selecionado .planeta-marcador__orbe--imagem img {
+    filter: drop-shadow(0 0 16px var(--planeta-cor, #b9ff35));
+}
+
+.planeta-marcador__etiqueta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    max-width: 240px;
+    padding: 8px 14px;
+    border: 1px solid color-mix(in srgb, var(--planeta-cor, #b9ff35) 62%, transparent);
+    border-radius: 10px;
+    background: rgba(2, 7, 4, .88);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, .55);
+    backdrop-filter: blur(7px);
+    white-space: nowrap;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.planeta-marcador:hover .planeta-marcador__etiqueta,
+.planeta-marcador:focus-visible .planeta-marcador__etiqueta,
+.planeta-marcador.selecionado .planeta-marcador__etiqueta {
+    border-color: var(--planeta-cor, #b9ff35);
+    background: rgba(5, 14, 7, .96);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--planeta-cor, #b9ff35) 35%, transparent);
+}
+
+.planeta-marcador__etiqueta strong {
+    max-width: 220px;
+    overflow: hidden;
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: .055em;
+    text-overflow: ellipsis;
+}
+
+.planeta-marcador__etiqueta small {
+    color: var(--planeta-cor, #b9ff35);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.planeta-marcador--segredo .planeta-marcador__orbe {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #fff, #d946ef 35%, #08020b 76%);
+    box-shadow: 0 0 20px #d946ef, 0 0 40px rgba(217, 70, 239, .62);
+    animation: glitchSegredo 1.35s steps(2, end) infinite;
+}
+
+.planeta-marcador--segredo .planeta-marcador__orbe::before {
+    border-color: #e879f9;
+}
+
+@keyframes glitchSegredo {
+    0%, 100% { filter: hue-rotate(0deg) brightness(1); }
+    45% { filter: hue-rotate(48deg) brightness(1.35); }
+    55% { transform: translateX(2px); }
+}
+
+/* =========================================================
+   2. DOSSIÊ DO PLANETA E DA ESPÉCIE (150%)
+========================================================= */
+.planeta-tela {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    animation: chegadaHiperespaco .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.dossie-sessao {
+    position: relative;
+    width: 100%;
+}
+
+.circuito-divisor {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 110px;
+    margin: 8px 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(185, 255, 53, .16);
+    border-bottom: 1px solid rgba(185, 255, 53, .16);
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at center, rgba(185, 255, 53, .08), rgba(2, 6, 3, .88) 70%);
+}
+
+.canvas-circuito-divisor {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+}
+
+.circuito-divisor__tag {
+    position: relative;
+    z-index: 2;
+    padding: 8px 20px;
+    border: 1px solid rgba(185, 255, 53, .52);
+    border-radius: 999px;
+    background: rgba(3, 9, 4, .92);
+    color: var(--verde-claro, #b9ff35);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    box-shadow: 0 0 18px rgba(185, 255, 53, .18);
+    backdrop-filter: blur(6px);
+}
+
+.arquetipo-intro {
+    margin-top: 10px;
+    color: #9fb894;
+    font-family: var(--fonte-texto, Arial, sans-serif);
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+@keyframes chegadaHiperespaco {
+    from { opacity: 0; transform: translateY(12px) scale(.985); filter: brightness(1.4); }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1); }
+}
+
+.planeta-barra-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.botao-voltar-galaxia {
+    min-height: 52px;
+    padding: 12px 24px;
+    border: 1.5px solid var(--verde-claro, #b9ff35);
+    border-radius: 14px;
+    background: rgba(185, 255, 53, .1);
+    color: var(--verde-claro, #b9ff35);
+    font-family: var(--fonte-texto, Arial, sans-serif);
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.botao-voltar-galaxia:hover,
+.botao-voltar-galaxia:focus-visible {
+    transform: translateX(-3px);
+    background: var(--verde-claro, #b9ff35);
+    color: #050805;
+    outline: none;
+}
+
+.planeta-setor-tag,
+.hud-micro-tag {
+    display: inline-block;
+    color: var(--verde-claro, #b9ff35);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .15em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.planeta-setor-tag {
+    padding: 8px 16px;
+    border: 1px solid color-mix(in srgb, var(--planeta-destaque) 46%, transparent);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .24);
+}
+
+.planeta-grade-superior {
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    align-items: stretch;
+    gap: 28px;
+}
+
+.planeta-lado-esquerdo,
+.planeta-lado-direito {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: clamp(24px, 2.8vw, 34px);
+    border: 1px solid color-mix(in srgb, var(--planeta-destaque) 36%, transparent);
+    border-radius: 24px;
+    background: linear-gradient(155deg, rgba(12, 24, 11, .93), rgba(3, 7, 4, .97));
+    box-shadow: inset 0 0 25px rgba(185, 255, 53, .035), 0 12px 32px rgba(0, 0, 0, .2);
+}
+
+.planeta-titulo-box h2,
+.especie-cabecalho h2 {
+    margin-top: 8px;
+    color: var(--planeta-destaque);
+    font-family: var(--fonte-titulo, sans-serif);
+    font-size: clamp(34px, 3.6vw, 54px);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 19px color-mix(in srgb, var(--planeta-destaque) 32%, transparent);
+}
+
+.planeta-3d-palco {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 360px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--planeta-destaque) 28%, transparent);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--planeta-destaque) 15%, transparent), transparent 47%),
+        radial-gradient(ellipse at center, rgba(16, 31, 18, .55), rgba(2, 5, 3, .98) 72%);
+}
+
+.planeta-3d-palco::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .32;
+    background-image: radial-gradient(rgba(255, 255, 255, .7) .7px, transparent .8px);
+    background-size: 33px 33px;
+}
+
+.planeta-3d-palco model-viewer {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 390px;
+    background: transparent;
+    --poster-color: transparent;
+}
+
+.planeta-esfera-provisoria {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: clamp(190px, 22vw, 255px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow:
+        inset -29px -24px 42px rgba(0, 0, 0, .82),
+        inset 12px 10px 22px rgba(255, 255, 255, .24),
+        0 0 42px color-mix(in srgb, var(--planeta-destaque) 42%, transparent);
+    animation: flutuarPlaneta 5.5s ease-in-out infinite;
+}
+
+.planeta-esfera-provisoria::before {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    border-radius: 50%;
+    opacity: .46;
+    background: repeating-linear-gradient(145deg, rgba(255,255,255,.18) 0 5px, transparent 5px 19px);
+    animation: texturaPlaneta 24s linear infinite;
+}
+
+.planeta-esfera-provisoria::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at 28% 22%, rgba(255,255,255,.6), transparent 22%);
+}
+
+.planeta-esfera-provisoria--terra,
+.planeta-esfera--terra {
+    background:
+        radial-gradient(ellipse at 62% 38%, #78c85b 0 12%, transparent 13%),
+        radial-gradient(ellipse at 34% 62%, #a2b75e 0 13%, transparent 14%),
+        radial-gradient(ellipse at 48% 43%, #3189bb 0 35%, #0a365f 70%);
+}
+
+.planeta-esfera-provisoria--kylmyys,
+.planeta-esfera--kylmyys {
+    background:
+        radial-gradient(ellipse at 66% 35%, #efffff 0 10%, transparent 11%),
+        radial-gradient(ellipse at 34% 68%, #a3e4ed 0 16%, transparent 17%),
+        repeating-linear-gradient(165deg, transparent 0 18px, rgba(238,255,255,.35) 19px 24px, transparent 25px 37px),
+        linear-gradient(140deg, #d4f7ff, #4f9cae 52%, #183d60);
+}
+
+.planeta-esfera-provisoria--khoros,
+.planeta-esfera--khoros {
+    background:
+        radial-gradient(ellipse at 30% 62%, #e3a65f 0 12%, transparent 13%),
+        radial-gradient(ellipse at 68% 32%, #8b5b3d 0 17%, transparent 18%),
+        repeating-linear-gradient(20deg, transparent 0 21px, rgba(255,220,160,.18) 22px 28px, transparent 29px 42px),
+        linear-gradient(145deg, #c77b4d, #713e35 58%, #251923);
+}
+
+.planeta-esfera-provisoria--pyros,
+.planeta-esfera--pyros {
+    background:
+        radial-gradient(ellipse at 62% 35%, #fff2a8 0 8%, transparent 9%),
+        radial-gradient(ellipse at 35% 62%, #f6b43e 0 15%, transparent 16%),
+        repeating-linear-gradient(120deg, transparent 0 18px, rgba(255,225,130,.28) 19px 23px, transparent 24px 35px),
+        linear-gradient(145deg, #ffb52f, #d64b1e 52%, #47151a);
+}
+
+.planeta-esfera-provisoria--kinet,
+.planeta-esfera--kinet {
+    background:
+        radial-gradient(ellipse at 58% 36%, #9ef7ff 0 10%, transparent 11%),
+        repeating-linear-gradient(155deg, transparent 0 14px, rgba(0, 229, 255, .36) 15px 19px, transparent 20px 30px),
+        linear-gradient(145deg, #1ad1ff, #0b5d8f 54%, #061b2e);
+}
+
+.planeta-esfera-provisoria--galvan-prime,
+.planeta-esfera--galvan-prime {
+    background:
+        radial-gradient(circle at 42% 42%, #c9ff9e 0 11%, transparent 12%),
+        repeating-linear-gradient(35deg, rgba(124, 232, 80, .28) 0 6px, transparent 7px 22px),
+        linear-gradient(145deg, #7ce850, #2f6e27 56%, #0c2210);
+}
+
+.planeta-esfera-provisoria--indefinido,
+.planeta-esfera--indefinido {
+    background:
+        radial-gradient(circle at 38% 36%, #d7d1a6, transparent 20%),
+        repeating-linear-gradient(25deg, rgba(219, 225, 174, .23) 0 7px, transparent 8px 25px),
+        linear-gradient(145deg, #7c8c54, #39452d 55%, #161f18);
+}
+
+.planeta-esfera-provisoria--classificado,
+.planeta-esfera--classificado {
+    background:
+        radial-gradient(circle at 50% 50%, #e879f9 0 4%, transparent 5%),
+        repeating-conic-gradient(from 30deg, #16091e 0 12deg, #4b1552 13deg 18deg, #100914 19deg 35deg);
+    box-shadow: inset -25px -20px 42px #000, 0 0 48px rgba(217, 70, 239, .6);
+}
+
+@keyframes flutuarPlaneta {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes texturaPlaneta {
+    from { transform: rotate(0deg) translateX(-3%); }
+    to { transform: rotate(360deg) translateX(-3%); }
+}
+
+.planeta-glb-badge {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 2;
+    padding: 6px 12px;
+    border: 1px solid rgba(185, 255, 53, .35);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, .76);
+    color: rgba(185, 255, 53, .85);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .1em;
+}
+
+.planeta-info-inferior p,
+.especie-descricao {
+    margin-top: 8px;
+    color: #d9e6d1;
+    font-family: var(--fonte-texto, Arial, sans-serif);
+    font-size: 18.5px;
+    line-height: 1.72;
+    white-space: pre-line;
+}
+
+.especie-ben-nome {
+    display: inline-block;
+    max-width: 100%;
+    margin-top: 10px;
+    padding: 7px 15px;
+    border: 1px solid color-mix(in srgb, var(--planeta-destaque) 48%, transparent);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .035);
+    color: #dcebd3;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    line-height: 1.4;
+}
+
+/* Cartão visual da espécie (150%) */
+.especie-imagem-wrapper {
+    margin-top: auto;
+    padding-top: 8px;
+    perspective: 1000px;
+}
+
+.especie-imagem-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 295px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--planeta-destaque) 56%, transparent);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--planeta-destaque) 17%, transparent), transparent 58%),
+        linear-gradient(145deg, rgba(13, 26, 12, .95), rgba(2, 5, 3, .98));
+    cursor: zoom-in;
+    transform-style: preserve-3d;
+    transition: transform .16s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.especie-imagem-card:hover,
+.especie-imagem-card:focus-visible {
+    border-color: var(--planeta-destaque);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .52), 0 0 24px color-mix(in srgb, var(--planeta-destaque) 24%, transparent);
+    outline: none;
+}
+
+.especie-imagem-brilho {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.2), transparent 58%);
+    transition: opacity .2s ease;
+}
+
+.especie-imagem-card:hover .especie-imagem-brilho {
+    opacity: 1;
+}
+
+.especie-imagem-conteudo {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 295px;
+    padding: 24px;
+    transform: translateZ(18px);
+}
+
+.especie-imagem-conteudo img {
+    display: block;
+    max-width: 100%;
+    max-height: 285px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .85));
+}
+
+.especie-holograma-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.especie-holograma-placeholder__simbolo {
+    display: grid;
+    place-items: center;
+    width: 112px;
+    height: 112px;
+    border: 1.5px solid color-mix(in srgb, var(--planeta-destaque) 58%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--planeta-destaque) 9%, transparent);
+    color: var(--planeta-destaque);
+    font-size: 48px;
+    text-shadow: 0 0 20px var(--planeta-destaque);
+    box-shadow: 0 0 25px color-mix(in srgb, var(--planeta-destaque) 22%, transparent), inset 0 0 22px rgba(255,255,255,.04);
+}
+
+.especie-holograma-placeholder strong {
+    color: #f2f7ee;
+    font-family: var(--fonte-titulo, sans-serif);
+    font-size: 23px;
+    letter-spacing: .04em;
+}
+
+.especie-holograma-placeholder small {
+    color: color-mix(in srgb, var(--planeta-destaque) 78%, #fff);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+.especie-imagem-dica {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    z-index: 3;
+    padding: 6px 13px;
+    border: 1px solid rgba(185, 255, 53, .34);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .76);
+    color: var(--verde-claro, #b9ff35);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    pointer-events: none;
+}
+
+/* =========================================================
+   3. ARQUÉTIPO E ATRIBUTOS (PROPORÇÃO AJUSTADA PARA MOLDE +25%)
+========================================================= */
+.origem-parte-inferior {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.raca-atributos-grid {
+    display: grid;
+    grid-template-columns: minmax(330px, .72fr) minmax(0, 1.28fr);
+    align-items: start;
+    gap: 26px;
+}
+
+.raca-info-box,
+.atributos-box,
+.evolutivo-secao {
+    min-width: 0;
+    padding: clamp(22px, 2.5vw, 32px);
+    border: 1px solid rgba(185, 255, 53, .3);
+    border-radius: 22px;
+    background: linear-gradient(155deg, rgba(10, 21, 9, .94), rgba(3, 7, 4, .97));
+    box-shadow: inset 0 0 22px rgba(185, 255, 53, .025);
+}
+
+.arquetipo-seletor {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin: 18px 0 20px;
+}
+
+.arquetipo-seletor label {
+    color: #e8f2e1;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: .05em;
+}
+
+.arquetipo-seletor select {
+    width: 100%;
+    min-height: 56px;
+    padding: 13px 18px;
+    border: 1.5px solid rgba(185, 255, 53, .5);
+    border-radius: 13px;
+    background: #050b05;
+    color: var(--verde-claro, #b9ff35);
+    font-family: var(--fonte-texto, Arial, sans-serif);
+    font-size: 17.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.arquetipo-seletor select:focus-visible {
+    outline: 2px solid var(--verde-claro, #b9ff35);
+    outline-offset: 2px;
+}
+
+.raca-info-texto {
+    color: #d4e2cb;
+    font-family: var(--fonte-texto, Arial, sans-serif);
+    font-size: 17px;
+    line-height: 1.68;
+}
+
+.atributos-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.atributos-limite-tag {
+    padding: 7px 14px;
+    border: 1px solid rgba(185, 255, 53, .55);
+    border-radius: 999px;
+    background: rgba(185, 255, 53, .1);
+    color: var(--verde-claro, #b9ff35);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .09em;
+}
+
+.atributos-lista {
+    width: 100%;
+    min-width: 0;
+    min-height: 140px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+}
+
+.atributos-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+    gap: 10px;
+    padding: 22px;
+    border: 1px dashed rgba(185, 255, 53, .28);
+    border-radius: 15px;
+    background: rgba(0, 0, 0, .2);
+    text-align: center;
+}
+
+.atributos-vazio strong {
+    color: var(--verde-claro, #b9ff35);
+    font-size: 13.5px;
+    letter-spacing: .12em;
+}
+
+.atributos-vazio span {
+    max-width: 560px;
+    color: #aebfa5;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+/* =========================================================
+   4. APTIDÕES & CAMINHOS EVOLUTIVOS (150%)
+========================================================= */
+.evolutivo-cabecalho h3 {
+    margin-top: 8px;
+    color: var(--verde-claro, #b9ff35);
+    font-family: var(--fonte-titulo, sans-serif);
+    font-size: clamp(30px, 3vw, 44px);
+}
+
+.evolutivo-cabecalho p {
+    max-width: 960px;
+    margin-top: 10px;
+    color: #cbdcc1;
+    font-family: var(--fonte-texto, Arial, sans-serif);
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.evolutivo-banners {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.evo-banner-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 9px;
+    min-height: 168px;
+    padding: 22px;
+    border: 1px solid rgba(185, 255, 53, .3);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(16, 31, 13, .96), rgba(3, 7, 4, .98));
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.evo-banner-btn:hover,
+.evo-banner-btn:focus-visible,
+.evo-banner-btn.ativo {
+    transform: translateY(-3px);
+    border-color: var(--verde-claro, #b9ff35);
+    background: linear-gradient(145deg, rgba(29, 57, 17, .96), rgba(4, 9, 4, .98));
+    box-shadow: 0 0 22px rgba(185, 255, 53, .17);
+    outline: none;
+}
+
+.evo-banner-btn small {
+    color: var(--verde-claro, #b9ff35);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .13em;
+}
+
+.evo-banner-btn strong {
+    color: #f4f8f1;
+    font-family: var(--fonte-titulo, sans-serif);
+    font-size: 23px;
+}
+
+.evo-banner-btn > span {
+    width: 100%;
+    color: #afc2a5;
+    font-size: 14.5px;
+    line-height: 1.48;
+}
+
+.evolutivo-painel-interativo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    align-items: stretch;
+    gap: 22px;
+    margin-top: 22px;
+    padding: 22px;
+    border: 1px solid rgba(185, 255, 53, .22);
+    border-radius: 19px;
+    background: rgba(1, 4, 2, .62);
+}
+
+.evolutivo-arvore {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 0;
+    padding: 10px 10px 10px 32px;
+}
+
+.evolutivo-arvore::before {
+    content: "";
+    position: absolute;
+    top: 30px;
+    bottom: 30px;
+    left: 12px;
+    width: 3px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, var(--verde-claro, #b9ff35), rgba(185, 255, 53, .12));
+    box-shadow: 0 0 10px rgba(185, 255, 53, .35);
+}
+
+.evo-no-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: 82px;
+    padding: 15px 18px;
+    border: 1px solid rgba(185, 255, 53, .27);
+    border-radius: 14px;
+    background: rgba(10, 20, 9, .92);
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.evo-no-item::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 50%;
+    width: 13px;
+    height: 13px;
+    border: 2.5px solid var(--verde-claro, #b9ff35);
+    border-radius: 50%;
+    background: #050805;
+    box-shadow: 0 0 9px rgba(185, 255, 53, .65);
+    transform: translateY(-50%);
+}
+
+.evo-no-item:hover,
+.evo-no-item:focus-visible,
+.evo-no-item.ativo {
+    transform: translateX(4px);
+    border-color: var(--verde-claro, #b9ff35);
+    background: rgba(26, 48, 16, .92);
+    outline: none;
+}
+
+.evo-no-item:hover::before,
+.evo-no-item.ativo::before {
+    background: var(--verde-claro, #b9ff35);
+}
+
+.evo-no-nivel {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border: 1.5px solid var(--verde-claro, #b9ff35);
+    border-radius: 50%;
+    color: var(--verde-claro, #b9ff35);
+    font-family: var(--fonte-titulo, sans-serif);
+    font-size: 17px;
+}
+
+.evo-no-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.evo-no-info strong {
+    overflow-wrap: anywhere;
+    color: #fff;
+    font-size: 16px;
+}
+
+.evo-no-info small {
+    color: #a9c69a;
+    font-size: 11.5px;
+    letter-spacing: .1em;
+}
+
+.evolutivo-detalhe-direita {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 290px;
+    padding: 26px;
+    border: 1px solid color-mix(in srgb, var(--planeta-destaque) 35%, transparent);
+    border-radius: 17px;
+    background: linear-gradient(145deg, rgba(14, 27, 11, .94), rgba(3, 7, 4, .98));
+}
+
+.evolutivo-detalhe-direita h4 {
+    margin: 10px 0 14px;
+    color: var(--verde-claro, #b9ff35);
+    font-family: var(--fonte-titulo, sans-serif);
+    font-size: clamp(25px, 2.8vw, 33px);
+    line-height: 1.2;
+}
+
+.evolutivo-detalhe-direita p {
+    color: #d4e1cc;
+    font-family: var(--fonte-texto, Arial, sans-serif);
+    font-size: 16px;
+    line-height: 1.72;
+}
+
+.evo-detalhe-bonus {
+    margin-top: 20px;
+    padding: 13px 16px;
+    border-left: 4px solid var(--verde-claro, #b9ff35);
+    border-radius: 0 10px 10px 0;
+    background: rgba(185, 255, 53, .08);
+    color: var(--verde-claro, #b9ff35);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   5. CONFIRMAÇÃO E MODAL
+========================================================= */
+.origem-rodape-acoes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.origem-feedback {
+    margin: 0;
+    color: #c7d9be;
+    font-family: var(--fonte-texto, Arial, sans-serif);
+    font-size: 15.5px;
+    line-height: 1.5;
+    text-align: right;
+}
+
+.especie-modal-fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+    overflow: hidden;
+
+    background: rgba(1, 4, 2, .96);
+    backdrop-filter: blur(12px);
+    animation: revelarModalEspecie .22s ease both;
+}
+
+@keyframes revelarModalEspecie {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.especie-modal-fechar {
+    position: fixed;
+    top: 22px;
+    right: 26px;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border: 1.5px solid var(--verde-claro, #b9ff35);
+    border-radius: 50%;
+    background: rgba(7, 16, 7, .94);
+    color: var(--verde-claro, #b9ff35);
+    font-size: 25px;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.especie-modal-fechar:hover,
+.especie-modal-fechar:focus-visible {
+    background: var(--verde-claro, #b9ff35);
+    color: #050805;
+    transform: scale(1.06);
+    outline: none;
+}
+
+.especie-modal-palco {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(92vw, 1280px);
+    height: calc(100dvh - 130px);
+    padding: 24px;
+    border: 1px solid color-mix(in srgb, var(--planeta-destaque, #b9ff35) 38%, transparent);
+    border-radius: 22px;
+    background: radial-gradient(circle at center, rgba(185, 255, 53, .08), rgba(0, 0, 0, .42));
+}
+
+.especie-modal-palco img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 32px rgba(0, 0, 0, .85));
+}
+
+.especie-modal-palco .especie-holograma-placeholder__simbolo {
+    width: 180px;
+    height: 180px;
+    font-size: 82px;
+}
+
+.especie-modal-palco .especie-holograma-placeholder strong {
+    font-size: clamp(26px, 3.6vw, 40px);
+}
+
+.especie-modal-palco .especie-holograma-placeholder small {
+    font-size: 14px;
+}
+
+.especie-modal-legenda {
+    max-width: 90vw;
+    margin: 0;
+    color: var(--verde-claro, #b9ff35);
+    font-family: var(--fonte-titulo, sans-serif);
+    font-size: clamp(22px, 2.6vw, 32px);
+    letter-spacing: .05em;
+    text-align: center;
+}
+
+/* =========================================================
+   6. RESPONSIVIDADE (150%)
+========================================================= */
+@media (max-width: 1180px) {
+    .raca-atributos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .planeta-grade-superior {
+        grid-template-columns: 1fr;
+    }
+
+    .planeta-3d-palco {
+        min-height: 290px;
+    }
+
+    .planeta-esfera-provisoria {
+        width: 205px;
+    }
+
+    .evolutivo-banners {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .galaxia-tela {
+        height: 70vh;
+        min-height: 540px;
+        border-radius: 18px;
+    }
+
+    .galaxia-hud-topo,
+    .galaxia-hud-rodape {
+        left: 14px;
+        right: 14px;
+    }
+
+    .galaxia-hud-topo {
+        top: 14px;
+    }
+
+    .galaxia-coord {
+        min-height: 32px;
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+
+    .galaxia-hud-topo p {
+        max-width: 100%;
+        font-size: 13px;
+    }
+
+    .galaxia-hud-rodape {
+        bottom: 12px;
+        align-items: flex-end;
+    }
+
+    .galaxia-hud-rodape > span {
+        max-width: 160px;
+        font-size: 9.5px;
+    }
+
+    .galaxia-controles {
+        gap: 6px;
+    }
+
+    .galaxia-btn-reset {
+        min-height: 38px;
+        padding: 7px 11px;
+        font-size: 10.5px;
+    }
+
+    .galaxia-btn-zoom {
+        width: 38px;
+        padding: 0;
+        font-size: 19px;
+    }
+
+    .planeta-marcador {
+        min-width: 75px;
+        padding: 6px;
+        gap: 8px;
+    }
+
+    .planeta-marcador__etiqueta {
+        padding: 6px 9px;
+    }
+
+    .planeta-marcador__etiqueta strong {
+        max-width: 145px;
+        font-size: 11px;
+    }
+
+    .planeta-marcador__etiqueta small {
+        font-size: 9px;
+    }
+
+    .evolutivo-banners {
+        grid-template-columns: 1fr;
+    }
+
+    .evo-banner-btn {
+        min-height: auto;
+    }
+
+    .evolutivo-painel-interativo {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .evolutivo-detalhe-direita {
+        min-height: 210px;
+    }
+
+    .origem-rodape-acoes {
+        align-items: stretch;
+    }
+
+    .origem-feedback {
+        text-align: left;
+    }
+
+    .origem-rodape-acoes .tier-botao-selecionar {
+        width: 100%;
+        padding-inline: 14px;
+        font-size: 13.5px;
+    }
+}
+
+@media (max-width: 420px) {
+    .galaxia-hud-rodape {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .galaxia-hud-rodape > span {
+        max-width: none;
+    }
+
+    .galaxia-controles {
+        align-self: flex-end;
+    }
+
+    .planeta-barra-topo {
+        align-items: flex-start;
+    }
+
+    .planeta-setor-tag {
+        max-width: 100%;
+        font-size: 10px;
+    }
+
+    .planeta-lado-esquerdo,
+    .planeta-lado-direito,
+    .raca-info-box,
+    .atributos-box,
+    .evolutivo-secao {
+        padding: 18px;
+    }
+
+    .especie-modal-fullscreen {
+        padding-inline: 14px;
+    }
+
+    .especie-modal-palco {
+        width: 96vw;
+        padding: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .planeta-marcador__orbe::before,
+    .planeta-marcador__orbe::after,
+    .planeta-marcador--segredo .planeta-marcador__orbe,
+    .planeta-esfera-provisoria,
+    .planeta-esfera-provisoria::before {
+        animation: none !important;
+    }
+
+    .planeta-tela,
+    .especie-modal-fullscreen {
+        animation: none !important;
+    }
+}

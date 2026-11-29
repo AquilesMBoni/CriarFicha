@@ -1,0 +1,169 @@
+/* =========================================================
+   TELA DE CARREGAMENTO — "BEN 10 BEYOND" NO ESPAÇO
+========================================================= */
+html.intro-ativa,
+html.intro-ativa body {
+    overflow: hidden;
+}
+
+.intro-carregamento {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: grid;
+    place-items: center;
+    background: #020503;
+    cursor: pointer;
+    transition: background-color 0.6s ease;
+}
+
+.intro-carregamento__espaco {
+    position: absolute;
+    inset: -4%;
+    background-size: cover;
+    background-position: center;
+    animation: intro-deriva 9s ease-out forwards;
+    transition: opacity 0.6s ease, transform 0.9s ease;
+}
+
+.intro-carregamento__brilho {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 55% 38% at 50% 50%, rgba(185, 255, 53, 0.16), transparent 70%),
+        radial-gradient(ellipse at 50% 120%, rgba(23, 107, 11, 0.45), transparent 60%);
+    animation: intro-pulso 2.6s ease-in-out infinite;
+    transition: opacity 0.6s ease;
+}
+
+/* Mesma posição e tamanho do título do parallax: ele "renasce" no mesmo lugar */
+.intro-carregamento__titulo {
+    position: absolute;
+    left: 50%;
+    top: 34%;
+    transform: translateX(-50%);
+    z-index: 2;
+    margin: 0;
+    color: var(--verde-claro);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(44px, 6.4vw, 98px);
+    line-height: 0.96;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    text-align: center;
+    -webkit-text-stroke: 2px #071205;
+    paint-order: stroke fill;
+    text-shadow:
+        0 5px 0 #071205,
+        0 10px 26px rgba(0, 0, 0, 0.95),
+        0 0 28px rgba(185, 255, 53, 0.65),
+        0 0 54px rgba(138, 203, 56, 0.4);
+    animation: intro-titulo-entrada 0.9s cubic-bezier(0.22, 1.3, 0.36, 1) both;
+    transition: opacity 0.22s ease, filter 0.3s ease;
+}
+
+.intro-carregamento__hud {
+    position: absolute;
+    left: 50%;
+    bottom: max(48px, 9vh);
+    z-index: 2;
+    width: min(420px, 82vw);
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: #cfe8c2;
+    text-align: center;
+    transition: opacity 0.35s ease;
+}
+
+.intro-carregamento__barra {
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(185, 255, 53, 0.14);
+    overflow: hidden;
+    box-shadow: 0 0 12px rgba(185, 255, 53, 0.18);
+}
+
+.intro-carregamento__barra span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #176b0b, #b9ff35);
+    box-shadow: 0 0 14px #b9ff35;
+    transition: width 0.35s ease;
+}
+
+.intro-carregamento__legenda {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.intro-carregamento__hud small {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: rgba(207, 232, 194, 0.55);
+}
+
+.intro-carregamento__bolhas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Fase 2: o título vira fumaça de bolhas */
+.intro-carregamento--dissolvendo .intro-carregamento__titulo,
+.intro-carregamento--saindo .intro-carregamento__titulo {
+    opacity: 0;
+    filter: blur(6px);
+    animation: none;
+}
+
+.intro-carregamento--dissolvendo .intro-carregamento__hud,
+.intro-carregamento--saindo .intro-carregamento__hud {
+    opacity: 0;
+}
+
+/* Fase 3: o espaço some e revela o site (as bolhas continuam subindo por cima) */
+.intro-carregamento--saindo {
+    background-color: transparent;
+    pointer-events: none;
+}
+
+.intro-carregamento--saindo .intro-carregamento__espaco {
+    opacity: 0;
+    transform: scale(1.06);
+}
+
+.intro-carregamento--saindo .intro-carregamento__brilho {
+    opacity: 0;
+}
+
+@keyframes intro-deriva {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+}
+
+@keyframes intro-pulso {
+    0%, 100% { opacity: 0.75; }
+    50% { opacity: 1; }
+}
+
+@keyframes intro-titulo-entrada {
+    from { opacity: 0; transform: translateX(-50%) scale(0.86); filter: blur(10px); }
+    to { opacity: 1; transform: translateX(-50%) scale(1); filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-carregamento__espaco,
+    .intro-carregamento__brilho,
+    .intro-carregamento__titulo {
+        animation: none;
+    }
+}

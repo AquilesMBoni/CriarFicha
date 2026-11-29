@@ -1,0 +1,183 @@
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 850px) {
+
+    .header {
+        padding-inline: 4vw;
+        gap: 12px;
+    }
+
+    .marca span {
+        display: none;
+    }
+
+    .menu-basico {
+        gap: 13px;
+    }
+
+    .menu-basico a {
+        font-size: 12px;
+    }
+
+    .hero-beyond {
+        padding: 90px 7vw;
+        gap: 2vw;
+    }
+
+    .hero-beyond__conteudo {
+        width: 53%;
+        margin-left: 0;
+    }
+
+    .hero-beyond__modelo {
+        width: 43%;
+    }
+
+    .man_of_action {
+        min-height: 600px;
+    }
+
+    .man_conteudo {
+        width: 58%;
+    }
+
+    #bolhas-fundo {
+        width: 42%;
+    }
+
+    .sobre-secao {
+        padding: 100px 7vw 6vh;
+    }
+
+    .sobre-conteudo,
+    .sobre-conteudo--invertido {
+        top: 16vh;
+        flex-direction: column;
+        gap: 26px;
+    }
+
+    .sobre-imagem {
+        width: min(90%, 460px);
+    }
+
+    .sobre-texto {
+        width: 90%;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .header {
+        min-height: 74px;
+        padding: 8px 12px;
+    }
+
+    .marca {
+        display: none;
+    }
+
+    .menu-basico {
+        flex: 1;
+        justify-content: space-around;
+        gap: 7px;
+    }
+
+    .menu-basico a {
+        font-size: 10px;
+        letter-spacing: 0;
+    }
+
+    .omnitrix-placeholder {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+    }
+
+    .omnitrix-placeholder__simbolo {
+        font-size: 19px;
+    }
+
+    .parallax-hero {
+        height: 82vh;
+        min-height: 460px;
+    }
+
+    .parallax-titulo {
+        left: 50%;
+        top: 38%;
+        transform: translateX(-50%);
+        font-size: clamp(32px, 9.5vw, 48px);
+        text-align: center;
+    }
+
+    .parallax-nave {
+        top: 13%;
+        right: 4vw;
+        width: 54vw;
+    }
+
+    .parallax-chao-wrap {
+        height: 24vh;
+        min-height: 130px;
+    }
+
+    .hero-beyond {
+        min-height: auto;
+        padding: 75px 7vw 85px;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 25px;
+    }
+
+    .hero-beyond__conteudo,
+    .hero-beyond__modelo {
+        width: 100%;
+    }
+
+    .hero-beyond h1 {
+        font-size: clamp(44px, 13vw, 68px);
+    }
+
+    .hero-beyond__descricao {
+        margin-top: 20px;
+        font-size: 16px;
+    }
+
+    .hero-beyond__modelo {
+        height: 380px;
+        min-height: 320px;
+    }
+
+    .man_of_action {
+        min-height: 85vh;
+        padding: 80px 7vw;
+
+        justify-content: center;
+    }
+
+    #bolhas-fundo {
+        width: 100%;
+        opacity: .35;
+    }
+
+    .man_conteudo {
+        width: 100%;
+        padding: 25px;
+
+        border-radius: 12px;
+        background: rgba(3, 20, 2, .22);
+    }
+
+    .man_conteudo h2 {
+        font-size: 19px;
+    }
+
+}
+
+

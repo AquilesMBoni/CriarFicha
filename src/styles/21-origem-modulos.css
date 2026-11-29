@@ -1,0 +1,573 @@
+.arq-habilidade-btn {
+    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
+}
+.arq-habilidade-btn:hover:not(:disabled),
+.arq-habilidade-btn:focus-visible:not(:disabled) {
+    border-color: var(--planeta-destaque, #b9ff35) !important;
+    background: rgba(185, 255, 53, 0.14) !important;
+    box-shadow: 0 0 12px rgba(185, 255, 53, 0.18);
+    transform: translateX(2px);
+    outline: none;
+}
+.arq-habilidade-preview {
+    margin-top: 10px;
+    padding: 9px 11px;
+    border-radius: 6px;
+    border: 1px solid rgba(185, 255, 53, 0.25);
+    background: rgba(3, 10, 6, 0.78);
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: #d6e8d9;
+    min-height: 54px;
+}
+.arq-habilidade-preview__cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+.arq-habilidade-preview__cabecalho strong {
+    color: #b9ff35;
+    font-size: 0.84rem;
+}
+.arq-habilidade-preview__cabecalho span {
+    font-size: 0.72rem;
+    color: #96b89e;
+    letter-spacing: 0.04em;
+}
+#arq-habilidade-tooltip {
+    position: fixed;
+    z-index: 9999;
+    max-width: 340px;
+    padding: 10px 13px;
+    border-radius: 8px;
+    border: 1px solid rgba(185, 255, 53, 0.6);
+    background: rgba(4, 12, 7, 0.96);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75), 0 0 16px rgba(185, 255, 53, 0.2);
+    color: #e4f2e7;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.14s ease, transform 0.14s ease;
+    backdrop-filter: blur(6px);
+}
+#arq-habilidade-tooltip.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+#arq-habilidade-tooltip .arq-tt-titulo {
+    display: block;
+    color: #b9ff35;
+    font-weight: 700;
+    font-size: 0.86rem;
+    margin-bottom: 2px;
+}
+#arq-habilidade-tooltip .arq-tt-meta {
+    display: inline-block;
+    font-size: 0.71rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #95bfa0;
+    background: rgba(185, 255, 53, 0.1);
+    border: 1px solid rgba(185, 255, 53, 0.25);
+    border-radius: 4px;
+    padding: 1px 6px;
+    margin-bottom: 6px;
+}
+#arq-habilidade-tooltip .arq-tt-desc {
+    margin: 0;
+    color: #dcebe0;
+}
+
+/* =================================================
+   ATRIBUTOS & BIOLOGIA (ESCALA +25% + MOLDE HORIZONTAL)
+================================================= */
+#atributos-lista {
+    width: 100%;
+    box-sizing: border-box;
+}
+#atributos-lista *,
+#atributos-lista *::before,
+#atributos-lista *::after {
+    box-sizing: border-box;
+}
+.atr-orcamento-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(185, 255, 53, 0.34);
+    background: linear-gradient(180deg, rgba(10, 24, 12, 0.88), rgba(5, 13, 7, 0.94));
+}
+.atr-orcamento-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.atr-orcamento-item small {
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9cb8a2;
+}
+.atr-orcamento-item strong {
+    font-size: 1.22rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #f2f8ee;
+}
+
+/* Barra unificada de Energia Máx., Defesa e Iniciativa */
+.atr-derivados-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(185, 255, 53, 0.34);
+    background: linear-gradient(180deg, rgba(10, 24, 12, 0.86), rgba(4, 11, 6, 0.94));
+    overflow: hidden;
+}
+.atr-derivado-pill {
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.96rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: #e4f0e6;
+}
+.atr-derivado-pill + .atr-derivado-pill {
+    border-left: 1px solid rgba(185, 255, 53, 0.22);
+}
+.atr-derivado-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+.atr-derivado-icone {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    color: #b9ff35;
+    filter: drop-shadow(0 0 6px rgba(185, 255, 53, 0.35));
+}
+.atr-derivado-pill strong {
+    color: #b9ff35;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+/* Faixa da nota racial e limite do Tier com ícone da espécie */
+.atr-nota-racial-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 18px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(185, 255, 53, 0.32);
+    background: linear-gradient(180deg, rgba(10, 24, 12, 0.84), rgba(4, 11, 6, 0.92));
+    font-size: 0.94rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #b7ceb9;
+}
+.atr-nota-racial-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    font-size: 1.35rem;
+    line-height: 1;
+    color: var(--planeta-destaque, #8be8ff);
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--planeta-destaque, #8be8ff) 45%, transparent));
+}
+.atr-nota-destaque,
+.atr-nota-racial-banner strong {
+    color: #b9ff35;
+    font-weight: 800;
+}
+
+/* Cards horizontais de atributos (+25%) */
+.atr-row-card {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1.35fr) auto 82px;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 18px;
+    margin-bottom: 13px;
+    border-radius: 14px;
+    border: 1px solid rgba(185, 255, 53, 0.3);
+    background: linear-gradient(180deg, rgba(10, 23, 12, 0.86), rgba(4, 11, 6, 0.94));
+    box-shadow: inset 0 0 18px rgba(185, 255, 53, 0.03);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.atr-row-card:hover {
+    border-color: rgba(185, 255, 53, 0.52);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), inset 0 0 18px rgba(185, 255, 53, 0.05);
+}
+.atr-sigla-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 74px;
+    height: 68px;
+    border-radius: 11px;
+    background: rgba(185, 255, 53, 0.12);
+    border: 1.5px solid rgba(185, 255, 53, 0.45);
+    color: #b9ff35;
+    font-weight: 800;
+    font-size: 1.32rem;
+    letter-spacing: 0.05em;
+}
+.atr-nome-bloco {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.atr-nome-bloco strong {
+    display: block;
+    font-size: 1.18rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #f3faf3;
+}
+.atr-nome-bloco small {
+    display: block;
+    font-size: 0.88rem;
+    line-height: 1.38;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #9cb6a2;
+}
+.atr-controles-inline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+.atr-ctrl-coluna {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 0 16px;
+}
+.atr-ctrl-coluna + .atr-ctrl-coluna {
+    border-left: 1px solid rgba(185, 255, 53, 0.18);
+}
+.atr-ctrl-topo {
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #b4ccb8;
+    white-space: nowrap;
+}
+.atr-ctrl-topo span {
+    color: #b9ff35;
+}
+.atr-ctrl-botoes {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+}
+.atr-ctrl-valor {
+    min-width: 30px;
+    text-align: center;
+    font-size: 1.14rem;
+    font-weight: 800;
+    color: #f3faf3;
+}
+.atr-step-btn {
+    width: 31px;
+    height: 31px;
+    border-radius: 7px;
+    border: 1.5px solid rgba(185, 255, 53, 0.48);
+    background: rgba(185, 255, 53, 0.12);
+    color: #eaffb8;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+.atr-step-btn:hover:not(:disabled) {
+    background: rgba(185, 255, 53, 0.28);
+    border-color: #b9ff35;
+}
+.atr-step-btn:active:not(:disabled) {
+    transform: scale(0.95);
+}
+.atr-step-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.atr-total-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 82px;
+    height: 68px;
+    border-radius: 11px;
+    background: rgba(185, 255, 53, 0.12);
+    border: 1.5px solid rgba(185, 255, 53, 0.55);
+    color: #f3faf3;
+    font-weight: 800;
+    font-size: 1.48rem;
+    text-align: center;
+}
+
+/* Reserva de Energia (+25% + layout horizontal do molde) */
+.atr-energia-box {
+    margin-top: 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(99, 200, 255, 0.42);
+    background: linear-gradient(180deg, rgba(10, 32, 42, 0.72), rgba(5, 16, 22, 0.9));
+    overflow: hidden;
+}
+.atr-energia-box__titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 20px;
+    border-bottom: 1px solid rgba(99, 200, 255, 0.22);
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #5ce1e6;
+}
+.atr-energia-box__titulo strong {
+    font-weight: 800;
+}
+.atr-energia-box__titulo span {
+    color: #9edcf7;
+    font-weight: 800;
+}
+.atr-energia-box__titulo span strong {
+    color: #f2fbff;
+}
+.atr-energia-controles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.atr-energia-ctrl-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 15px 20px;
+    font-size: 0.96rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #7cd4ff;
+}
+.atr-energia-ctrl-item + .atr-energia-ctrl-item {
+    border-left: 1px solid rgba(99, 200, 255, 0.22);
+}
+.atr-energia-box .atr-step-btn {
+    border-color: rgba(99, 200, 255, 0.48);
+    background: rgba(99, 200, 255, 0.14);
+    color: #e4f7ff;
+}
+.atr-energia-box .atr-step-btn:hover:not(:disabled) {
+    background: rgba(99, 200, 255, 0.28);
+    border-color: #7cd4ff;
+}
+
+/* Traços biológicos (+25%) */
+.biologia-tracos-box {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(185, 255, 53, 0.28);
+    background: rgba(4, 11, 7, 0.84);
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+.biologia-traco-card {
+    padding: 12px 15px;
+    border-radius: 9px;
+    border-left: 4px solid #63c8ff;
+    background: rgba(8, 18, 22, 0.74);
+}
+.biologia-traco-card--complicacao {
+    border-left-color: #ff8f70;
+    background: rgba(22, 10, 8, 0.7);
+}
+.biologia-traco-card small {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7cd4ff;
+    margin-bottom: 4px;
+}
+.biologia-traco-card--complicacao small {
+    color: #ff9c80;
+}
+.biologia-traco-card strong {
+    display: block;
+    font-size: 1.08rem;
+    color: #f0f9f2;
+    margin-bottom: 6px;
+}
+.biologia-traco-card p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.52;
+    color: #cfe0d4;
+}
+
+/* Responsividade da seção de atributos */
+@media (max-width: 920px) {
+    .atr-row-card {
+        grid-template-columns: 64px minmax(0, 1fr) 74px;
+    }
+    .atr-controles-inline {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+        padding-top: 10px;
+        border-top: 1px dashed rgba(185, 255, 53, 0.2);
+    }
+    .atr-ctrl-coluna {
+        flex: 1 1 50%;
+    }
+}
+@media (max-width: 640px) {
+    .atr-orcamento-bar,
+    .atr-derivados-bar,
+    .atr-energia-controles-grid {
+        grid-template-columns: 1fr;
+    }
+    .atr-derivado-pill + .atr-derivado-pill,
+    .atr-energia-ctrl-item + .atr-energia-ctrl-item {
+        border-left: 0;
+        border-top: 1px solid rgba(185, 255, 53, 0.2);
+    }
+    .atr-controles-inline {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .atr-ctrl-coluna + .atr-ctrl-coluna {
+        border-left: 0;
+        border-top: 1px solid rgba(185, 255, 53, 0.16);
+        padding-top: 10px;
+    }
+}
+
+/* Botões das Aptidões Evolutivas */
+.aptidao-card-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px dashed rgba(185, 255, 53, 0.2);
+    width: 100%;
+}
+.aptidao-comprar-btn {
+    padding: 4px 9px;
+    border-radius: 4px;
+    border: 1px solid rgba(185, 255, 53, 0.5);
+    background: rgba(185, 255, 53, 0.14);
+    color: #eaffb8;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.16s ease;
+}
+.aptidao-comprar-btn:hover:not(:disabled) {
+    background: rgba(185, 255, 53, 0.3);
+}
+.aptidao-comprar-btn.adquirida {
+    background: #b9ff35;
+    color: #061006;
+    border-color: #b9ff35;
+}
+.aptidao-comprar-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ---- Regras do QuickStart: coluna de bônus de Aptidões e energia fixa ---- */
+.atr-ctrl-coluna--apt {
+    min-width: 92px;
+}
+.atr-apt-valor {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 46px;
+    height: 31px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px dashed rgba(185, 255, 53, 0.25);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #6f8a74;
+}
+.atr-apt-valor.ativo {
+    border-style: solid;
+    border-color: rgba(92, 225, 230, 0.6);
+    background: rgba(92, 225, 230, 0.12);
+    color: #5ce1e6;
+}
+.atr-energia-fixo {
+    font-size: 1.14rem;
+    color: #e4f7ff;
+}
+.atr-energia-nota {
+    margin: 0;
+    padding: 0 20px 14px;
+    font-size: 0.86rem;
+    color: #9ccbe6;
+}
+
+.evolutivo-nota-especie {
+    margin-top: 8px;
+    color: #5ce1e6 !important;
+    font-weight: 700;
+}
+.aptidao-grau0,
+.aptidao-exclusiva {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #b9ff35;
+}
+.aptidao-grau0--universal {
+    color: #8aa592;
+}
+.aptidao-exclusiva {
+    letter-spacing: 0.02em;
+    font-weight: 600;
+    color: #ffcf6b;
+}

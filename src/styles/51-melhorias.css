@@ -1,0 +1,693 @@
+/* =========================================================
+   MELHORIAS DA VERSÃO NEXT.JS
+   Elementos novos de UX que não existiam na versão HTML:
+   progresso no hub, stepper, HUD de PAX detalhado, navegação
+   entre módulos, checklist, estados "grátis" / "sem PAX" etc.
+   Tudo segue a identidade original (verde neon + HUD escuro).
+========================================================= */
+
+/* ---------- Avisos (toast) com tipo ---------- */
+.toast-pax-aviso--erro {
+    border-color: #ff8f70;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .85), 0 0 22px rgba(255, 143, 112, .28);
+}
+
+.toast-pax-aviso--sucesso {
+    border-color: #b9ff35;
+}
+
+/* ---------- Progresso no cabeçalho do hub ---------- */
+.criar-main:has(.criar-progresso) {
+    padding-top: 172px;
+}
+
+.criar-progresso {
+    position: relative;
+    z-index: 3;
+    width: fit-content;
+    margin: 16px auto 0;
+    padding: 8px 16px;
+    border: 1px solid rgba(185, 255, 53, .22);
+    border-radius: 999px;
+    background: rgba(3, 8, 3, .82);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 18px;
+}
+
+.criar-progresso__trilho {
+    width: min(260px, 60vw);
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(185, 255, 53, .14);
+    overflow: hidden;
+}
+
+.criar-progresso__trilho span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #176b0b, #b9ff35);
+    box-shadow: 0 0 12px #b9ff35;
+    transition: width .45s ease;
+}
+
+.criar-progresso__texto {
+    color: rgba(230, 255, 212, .85);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+.criar-progresso__reset {
+    padding: 6px 13px;
+    border: 1px solid rgba(255, 143, 112, .45);
+    border-radius: 999px;
+    background: transparent;
+    color: #ffb39e;
+    font-family: var(--fonte-texto);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.criar-progresso__reset:hover,
+.criar-progresso__reset.confirmar {
+    background: #ff8f70;
+    color: #160603;
+}
+
+/* ---------- Cartões do hub concluídos ---------- */
+.cartao-etapa--concluido {
+    border-color: rgba(185, 255, 53, .85);
+    box-shadow: 0 0 26px rgba(185, 255, 53, .22), inset 0 0 22px rgba(185, 255, 53, .06);
+}
+
+.cartao-etapa__check {
+    margin-left: 6px;
+    color: #b9ff35;
+    font-size: .85em;
+    letter-spacing: .08em;
+}
+
+.cartao-etapa .cartao-badge-salvo {
+    display: inline-block;
+    margin-top: 12px;
+}
+
+/* ---------- Topo do módulo aberto: stepper ---------- */
+.aba-expandida__topo {
+    flex-wrap: wrap;
+}
+
+.stepper-modulos {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    min-width: 0;
+}
+
+.stepper-modulos__item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 0;
+    background: none;
+    color: rgba(214, 233, 202, .6);
+    font-family: var(--fonte-texto);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.stepper-modulos__item:hover .stepper-modulos__nome {
+    color: #e9ffd2;
+}
+
+.stepper-modulos__num {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    display: inline-grid;
+    place-items: center;
+    border: 1.5px solid rgba(185, 255, 53, .4);
+    border-radius: 50%;
+    color: rgba(185, 255, 53, .8);
+    font-size: 11px;
+    transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+.stepper-modulos__item.concluido .stepper-modulos__num {
+    border-color: #b9ff35;
+    background: rgba(185, 255, 53, .16);
+    color: #b9ff35;
+}
+
+.stepper-modulos__item.atual {
+    color: #f0ffe0;
+    cursor: default;
+}
+
+.stepper-modulos__item.atual .stepper-modulos__num {
+    background: #b9ff35;
+    border-color: #b9ff35;
+    color: #061006;
+    box-shadow: 0 0 14px rgba(185, 255, 53, .6);
+}
+
+.stepper-modulos__linha {
+    width: clamp(10px, 2.2vw, 34px);
+    height: 2px;
+    margin-left: 10px;
+    background: rgba(185, 255, 53, .25);
+}
+
+.stepper-modulos__item.concluido .stepper-modulos__linha {
+    background: #b9ff35;
+}
+
+@media (max-width: 1180px) {
+    .stepper-modulos__nome {
+        display: none;
+    }
+
+    .stepper-modulos__item.atual .stepper-modulos__nome {
+        display: inline;
+    }
+}
+
+/* ---------- HUD de PAX com detalhamento ---------- */
+.hud-pax-global--detalhado {
+    position: relative;
+    cursor: help;
+    outline: none;
+}
+
+.hud-pax-barra {
+    width: 60px;
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(185, 255, 53, .15);
+    overflow: hidden;
+}
+
+.hud-pax-barra span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    transition: width .35s ease;
+}
+
+.hud-pax-detalhe {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 30;
+    min-width: 240px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border: 1px solid rgba(185, 255, 53, .5);
+    border-radius: 12px;
+    background: rgba(4, 12, 6, .97);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .7);
+    font-size: 12.5px;
+    letter-spacing: .04em;
+    color: #d6e9ca;
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+}
+
+.hud-pax-global--detalhado:hover .hud-pax-detalhe,
+.hud-pax-global--detalhado:focus-visible .hud-pax-detalhe {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hud-pax-detalhe > strong {
+    color: #b9ff35;
+    font-size: 11px;
+    letter-spacing: .14em;
+    margin-bottom: 3px;
+}
+
+.hud-pax-detalhe > span {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.hud-pax-detalhe b {
+    color: #f3ffe8;
+}
+
+.hud-pax-detalhe__total {
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(185, 255, 53, .3);
+    font-weight: 800;
+}
+
+/* ---------- Navegação entre módulos ---------- */
+.navegacao-modulo {
+    margin-top: 34px;
+    padding-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-top: 1px solid rgba(185, 255, 53, .22);
+}
+
+.navegacao-modulo .botao-hud-secundario {
+    font-family: var(--fonte-texto);
+    text-transform: uppercase;
+}
+
+.navegacao-modulo__proximo {
+    margin-left: auto;
+}
+
+/* ---------- Cabeçalho das seções 03/04 ---------- */
+.secao-etiqueta {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 4px 10px;
+    border: 1px solid rgba(185, 255, 53, .35);
+    border-radius: 999px;
+    color: rgba(185, 255, 53, .9);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+.secao-cabecalho h2 {
+    color: var(--verde-claro);
+    font-family: var(--fonte-titulo);
+}
+
+.aviso-bonus-gratis {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 11px 15px;
+    border: 1px solid rgba(251, 191, 36, .5);
+    border-left: 4px solid #fbbf24;
+    border-radius: 10px;
+    background: rgba(40, 30, 6, .55);
+    color: #ffe7a8;
+    font-size: 14.5px;
+    line-height: 1.45;
+}
+
+/* ---------- Cards selecionáveis: grátis / sem PAX / estado ---------- */
+.card-jlu-selecionavel {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-jlu-estado {
+    margin-top: auto;
+    padding-top: 10px;
+    color: rgba(185, 255, 53, .75);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.card-jlu-selecionavel.selecionado .card-jlu-estado {
+    color: #b9ff35;
+}
+
+.card-jlu-selecionavel.sem-pax {
+    opacity: .5;
+    filter: saturate(.6);
+}
+
+.card-jlu-selecionavel.sem-pax .card-jlu-estado {
+    color: #ff9c80;
+}
+
+.custo-pax--gratis {
+    background: #fbbf24 !important;
+    border-color: #fbbf24 !important;
+    color: #1d1402 !important;
+}
+
+.grade-vazia {
+    grid-column: 1 / -1;
+    padding: 18px;
+    color: #9cb6a2;
+    text-align: center;
+}
+
+/* ---------- Arquétipo: opções lado a lado ---------- */
+.arquetipo-opcoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+    gap: 8px;
+    margin: 14px 0 16px;
+}
+
+.arquetipo-opcao {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 9px 10px;
+    border: 1px solid rgba(185, 255, 53, .25);
+    border-radius: 10px;
+    background: rgba(5, 12, 7, .7);
+    color: #d8ead8;
+    font-family: var(--fonte-texto);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .18s ease, background .18s ease, transform .14s ease;
+}
+
+.arquetipo-opcao strong {
+    font-size: .95rem;
+}
+
+.arquetipo-opcao small {
+    color: #8fae96;
+    font-size: .72rem;
+    letter-spacing: .03em;
+}
+
+.arquetipo-opcao:hover {
+    border-color: var(--planeta-destaque, #b9ff35);
+    transform: translateY(-1px);
+}
+
+.arquetipo-opcao.ativo {
+    border-color: var(--planeta-destaque, #b9ff35);
+    background: rgba(185, 255, 53, .14);
+    box-shadow: 0 0 14px rgba(185, 255, 53, .2);
+    color: #f1ffe0;
+}
+
+.arquetipo-linha {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.arquetipo-linha__bonus {
+    color: #b9ff35;
+}
+
+.arquetipo-linha__falha {
+    color: #ff8f70;
+}
+
+/* Botões das habilidades (antes eram estilos inline) */
+.arq-habilidade-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    margin-top: 6px;
+    padding: 8px 11px;
+    border-radius: 7px;
+    border: 1px solid rgba(185, 255, 53, .22);
+    background: rgba(5, 12, 7, .65);
+    color: #cfe2d2;
+    font: inherit;
+    font-size: .86rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.arq-habilidade-btn > strong {
+    font-size: .72rem;
+    letter-spacing: .06em;
+    color: #8aa390;
+    white-space: nowrap;
+}
+
+.arq-habilidade-btn.ativo {
+    border-color: var(--planeta-destaque, #b9ff35);
+    background: rgba(185, 255, 53, .16);
+    color: #eaffb8;
+}
+
+.arq-habilidade-btn.ativo > strong {
+    color: #b9ff35;
+}
+
+.arq-habilidade-btn.bloqueada {
+    opacity: .5;
+}
+
+.arq-habilidade-preview__vazio {
+    color: #8aa390;
+}
+
+#arq-habilidade-tooltip .arq-tt-lista {
+    margin: 0;
+    padding-left: 16px;
+    color: #dcebe0;
+}
+
+#arq-habilidade-tooltip .arq-tt-lista li + li {
+    margin-top: 3px;
+}
+
+/* ---------- Atributos ---------- */
+.atr-row-card.no-limite .atr-total-badge {
+    border-color: #fbbf24;
+    box-shadow: 0 0 12px rgba(251, 191, 36, .25);
+}
+
+.atr-derivado-sub {
+    font-size: .62rem;
+    color: #9cc3a5;
+    letter-spacing: .04em;
+    white-space: nowrap;
+}
+
+/* ---------- Aptidões: sem PAX ---------- */
+.evo-banner-btn.sem-pax {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.aptidao-card-acoes__estado {
+    font-size: .72rem;
+    color: #8aa390;
+}
+
+.evo-banner-btn.ativo .aptidao-card-acoes__estado {
+    color: #b9ff35;
+}
+
+.evo-banner-btn.sem-pax .aptidao-card-acoes__estado {
+    color: #ff9c80;
+}
+
+/* ---------- Rodapé da Origem: checklist ---------- */
+.origem-rodape-acoes {
+    flex-wrap: wrap;
+}
+
+.origem-checklist {
+    flex: 1 1 320px;
+}
+
+.origem-checklist__lista {
+    margin: 0;
+    padding-left: 20px;
+    color: #ffcfb8;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.origem-feedback--ok {
+    color: #d9f7b8;
+}
+
+/* ---------- Mapa: planeta novo + planeta procedural ---------- */
+.planeta-marcador__novo {
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #f2c94c;
+    color: #1d1402;
+    font-size: 9.5px;
+    font-style: normal;
+    letter-spacing: .1em;
+    vertical-align: middle;
+}
+
+.planeta-marcador--novo .planeta-marcador__orbe {
+    animation: planeta-novo-pulso 2.4s ease-in-out infinite;
+}
+
+@keyframes planeta-novo-pulso {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(242, 201, 76, .0); }
+    50% { box-shadow: 0 0 22px 4px rgba(242, 201, 76, .45); }
+}
+
+.planeta-procedural__canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100% !important;
+    height: 100% !important;
+    cursor: grab;
+    touch-action: none;
+}
+
+.planeta-procedural__canvas:active {
+    cursor: grabbing;
+}
+
+/* ---------- Tier: tabela de referência (B, A, S) ---------- */
+.tier-tabela--referencia {
+    opacity: .75;
+}
+
+/* ---------- Detalhes finais ---------- */
+.card-detalhe-form__sub {
+    margin-top: 18px;
+}
+
+.campo-obrigatorio {
+    color: #fbbf24;
+}
+
+.campo-grupo--pendente input {
+    border-color: rgba(251, 191, 36, .6);
+}
+
+.campo-dica {
+    color: #93ad98;
+    font-size: 13px;
+}
+
+.painel-detalhes-grid--arsenal {
+    margin-top: 18px;
+}
+
+.checklist-final {
+    margin: 4px 0 18px;
+    padding: 14px 18px;
+    border: 1px solid rgba(251, 191, 36, .45);
+    border-radius: 12px;
+    background: rgba(32, 24, 4, .5);
+    color: #ffeab0;
+}
+
+.checklist-final > strong {
+    display: block;
+    margin-bottom: 8px;
+    letter-spacing: .04em;
+}
+
+.checklist-final ul {
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.checklist-final li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 14px;
+    font-size: 15px;
+}
+
+.checklist-final li::before {
+    content: "▸";
+    margin-right: -6px;
+    color: #fbbf24;
+}
+
+.checklist-final li > span {
+    flex: 1 1 auto;
+}
+
+.checklist-final li button {
+    padding: 4px 10px;
+    border: 1px solid rgba(185, 255, 53, .5);
+    border-radius: 7px;
+    background: rgba(185, 255, 53, .1);
+    color: #d9ff9c;
+    font-family: var(--fonte-texto);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    cursor: pointer;
+}
+
+.checklist-final li button:hover {
+    background: #b9ff35;
+    color: #061006;
+}
+
+.checklist-final small {
+    color: rgba(255, 234, 176, .7);
+}
+
+/* ---------- Acessibilidade: foco visível ---------- */
+.cartao-etapa:focus-visible,
+.card-jlu-selecionavel:focus-visible,
+.evo-banner-btn:focus-visible,
+.tier-item:focus-visible,
+.planeta-marcador:focus-visible,
+.omnitrix-menu:focus-visible {
+    outline: 2px solid #b9ff35;
+    outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+    .aba-expandida__topo {
+        justify-content: center;
+    }
+
+    .stepper-modulos {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .navegacao-modulo {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .navegacao-modulo__proximo {
+        margin-left: 0;
+    }
+
+    .hud-pax-detalhe {
+        right: auto;
+        left: 50%;
+        transform: translate(-50%, -4px);
+    }
+}
+
+/* Tabela do Tier sem cortar a última coluna em telas médias */
+.tier-tabela-wrap {
+    overflow-x: auto;
+}
