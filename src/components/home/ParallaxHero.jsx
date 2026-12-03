@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { useInterface } from '@/context/InterfaceContext';
 import TituloBolhas from '@/components/ui/TituloBolhas';
+import CartaSumo from '@/components/ui/CartaSumo';
 import { asset } from '@/lib/asset';
 import { animarSequencia, criarControladorCanvas } from '@/lib/efeitos/bolhas';
 import { prefereMenosMovimento } from '@/lib/movimento';
@@ -16,6 +17,7 @@ export default function ParallaxHero() {
     const { introConcluida } = useInterface();
     const secaoRef = useRef(null);
     const espacoRef = useRef(null);
+    const cartaCeuRef = useRef(null);
     const horizonteRef = useRef(null);
     const tituloRef = useRef(null);
     const naveRef = useRef(null);
@@ -35,6 +37,7 @@ export default function ParallaxHero() {
 
             const titulo = tituloRef.current?.elemento();
             espacoRef.current.style.transform = `translate3d(0, ${y * 0.25}px, 0)`;
+            cartaCeuRef.current.style.transform = `translate3d(0, ${y * 0.25}px, 0)`;
             horizonteRef.current.style.transform = `translate3d(-50%, ${y * 0.36}px, 0)`;
             if (titulo) titulo.style.transform = `translate3d(-50%, ${y * 0.78}px, 0)`;
             const escala = Math.max(0.78, 1 - y * 0.00028);
@@ -76,6 +79,10 @@ export default function ParallaxHero() {
     return (
         <section className="parallax-hero" id="parallax-hero" ref={secaoRef} aria-label="Abertura Ben 10 Beyond">
             <img ref={espacoRef} src={asset('/img/parallax/espaco.webp')} alt="" className="parallax-camada parallax-espaco" aria-hidden="true" />
+            {/* Carta de sumô escondida entre as estrelas (acompanha a camada do espaço) */}
+            <div ref={cartaCeuRef} className="parallax-carta-ceu">
+                <CartaSumo id="ceu-parallax" className="carta-sumo-escondida--ceu" rotacao={-14} />
+            </div>
             <img ref={horizonteRef} src={asset('/img/parallax/horizonte_base.webp')} alt="" className="parallax-camada parallax-horizonte" aria-hidden="true" />
 
             <TituloBolhas ref={tituloRef} as="h2" id="parallax-titulo" className="parallax-titulo" texto="BEN 10 BEYOND" />

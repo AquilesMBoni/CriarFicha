@@ -1,5 +1,7 @@
 'use client';
 
+import Paragrafos from '@/components/ui/Paragrafos';
+
 /** Painel da direita: descrição, tabela de parâmetros e botão de escolha. */
 export default function PainelTier({ dados, referencia, escolhido, aoSelecionar }) {
     if (!dados.disponivel) {
@@ -11,7 +13,7 @@ export default function PainelTier({ dados, referencia, escolhido, aoSelecionar 
                         <h3>{dados.titulo}</h3>
                     </div>
                 </div>
-                <p className="tier-painel__descricao">{dados.descricao}</p>
+                <Paragrafos texto={dados.descricao} className="tier-painel__descricao" />
 
                 {referencia && (
                     <>
@@ -61,7 +63,7 @@ export default function PainelTier({ dados, referencia, escolhido, aoSelecionar 
                 </div>
             </div>
 
-            <p className="tier-painel__descricao">{dados.descricao}</p>
+            <Paragrafos texto={dados.descricao} className="tier-painel__descricao" />
             <div className="tier-painel__subtitulo">PARÂMETROS OFICIAIS (QUICKSTART)</div>
 
             <div className="tier-tabela-wrap">

@@ -11,7 +11,7 @@ export const DADOS_TIERS = {
         subtitulo: 'AMEAÇAS // QUICKSTART',
         cor: '#94a3b8',
         disponivel: false,
-        descricao: 'No QuickStart oficial, o Tier E é reservado exclusivamente para ameaças básicas (Minions), que possuem 1 Ação por turno, Dado de Tier 1d6 e nenhuma Caixa de Condição. Regras para personagens jogadores neste nível aguardam o Core Rulebook.'
+        descricao: 'No QuickStart oficial, o Tier E é reservado exclusivamente para ameaças básicas (Minions), que possuem 1 Ação por turno, Dado de Tier 1d6 e nenhuma Caixa de Condição.\n\nRegras para personagens jogadores neste nível aguardam o Core Rulebook.'
     },
     D: {
         id: 'D',
@@ -19,7 +19,7 @@ export const DADOS_TIERS = {
         subtitulo: 'OFICIAL // CRIAÇÃO INICIAL',
         cor: '#b9ff35',
         disponivel: true,
-        descricao: 'Todo novo Herói do QuickStart começa no Tier D com 30 PAX. Atributos começam em 0 (+1 custa 3 PAX, máximo +3 sem contar bônus de Aptidões), +1 de Energia custa 2 PAX, Aptidões Evolutivas de Grau 1 custam o valor listado, Conhecimentos 4 PAX, Traços 2 ou 4 PAX e equipamentos o custo listado. O Distintivo de Encanador é de graça.',
+        descricao: 'Todo novo Herói do QuickStart começa no Tier D com 30 PAX.\n\nAtributos começam em 0 (+1 custa 3 PAX, máximo +3 sem contar bônus de Aptidões), +1 de Energia custa 2 PAX, Aptidões Evolutivas de Grau 1 custam o valor listado, Conhecimentos 4 PAX, Traços 2 ou 4 PAX e equipamentos o custo listado. O Distintivo de Encanador é de graça.',
         stats: {
             pax: 30,
             energia: 10,

@@ -16,7 +16,7 @@ export const BIOLOGIA_ESPECIES = {
         notaAptidoes: 'Arsenal Omni-Tech e Versatilidade (1 Conhecimento e 1 Traço Básico extras, de graça).',
         percepcaoUnica: {
             titulo: '"Alguém Mais Acha Isso Estranho?"',
-            descricao: 'O universo tem trilhões de planetas e você provavelmente cresceu numa cidadezinha humana comum. Agora vive caindo em situações de filme de ficção científica dos anos 60. Seu maior trunfo é o bom senso: fica óbvio que o "definitivamente-não-um-caçador-de-recompensas" que entrou na cantina não é o que parece, e que naves não deveriam ter uma entrada em forma de boca de predador.'
+            descricao: 'O universo tem trilhões de planetas e você provavelmente cresceu numa cidadezinha humana comum. Agora vive caindo em situações de filme de ficção científica dos anos 60.\n\nSeu maior trunfo é o bom senso: fica óbvio que o "definitivamente-não-um-caçador-de-recompensas" que entrou na cantina não é o que parece, e que naves não deveriam ter uma entrada em forma de boca de predador.'
         },
         complicacoes: [
             {
@@ -53,7 +53,7 @@ export const BIOLOGIA_ESPECIES = {
         aptidoes: ['criocinese', 'manipulacao-de-densidade', 'voo', 'intangibilidade-molecular'],
         percepcaoUnica: {
             titulo: 'Visão Térmica',
-            descricao: 'Você vê os rastros de calor deixados por seres vivos e máquinas usadas há pouco, mesmo no escuro total ou quando estão invisíveis. Vantagem em Testes de Mente (Investigação) para rastrear movimento ou saber quando uma área foi deixada.'
+            descricao: 'Você vê os rastros de calor deixados por seres vivos e máquinas usadas há pouco, mesmo no escuro total ou quando estão invisíveis.\n\nVantagem em Testes de Mente (Investigação) para rastrear movimento ou saber quando uma área foi deixada.'
         },
         complicacoes: [
             {
@@ -90,7 +90,7 @@ export const BIOLOGIA_ESPECIES = {
         aptidoes: ['durabilidade-aprimorada', 'salto-aprimorado', 'hiper-musculatura', 'musculatura-polimembros'],
         percepcaoUnica: {
             titulo: 'Pegada Quádrupla',
-            descricao: 'Seu cérebro pensa em alavanca e tensão estrutural. Veja uma criatura dar um passo e você sabe a densidade dos ossos dela e quanto ela levanta. Olhe uma barreira ou veículo e você sabe exatamente quanta força é preciso — e onde bater — para estilhaçar, entortar ou arrancar.'
+            descricao: 'Seu cérebro pensa em alavanca e tensão estrutural.\n\nVeja uma criatura dar um passo e você sabe a densidade dos ossos dela e quanto ela levanta. Olhe uma barreira ou veículo e você sabe exatamente quanta força é preciso — e onde bater — para estilhaçar, entortar ou arrancar.'
         },
         complicacoes: [
             {
@@ -127,7 +127,7 @@ export const BIOLOGIA_ESPECIES = {
         aptidoes: ['rajada-de-energia', 'voo', 'pirocinese', 'autossustentacao'],
         percepcaoUnica: {
             titulo: 'Visão de Calor',
-            descricao: 'Para um Pyronita, calor intenso é aconchegante e seguro; temperatura ambiente parece um vazio escuro e hostil. Vantagem em Testes de Mente (Sobrevivência ou Investigação) para avaliar o quão inflamável algo é, seu ponto de fusão e o quão "termicamente segura" é uma área. Criaturas de sangue frio, armadilhas criogênicas, vazamentos de refrigerante e correntes de ar aparecem como silhuetas pretas num cômodo iluminado — não têm como se esconder.'
+            descricao: 'Para um Pyronita, calor intenso é aconchegante e seguro; temperatura ambiente parece um vazio escuro e hostil.\n\nVantagem em Testes de Mente (Sobrevivência ou Investigação) para avaliar o quão inflamável algo é, seu ponto de fusão e o quão "termicamente segura" é uma área.\n\nCriaturas de sangue frio, armadilhas criogênicas, vazamentos de refrigerante e correntes de ar aparecem como silhuetas pretas num cômodo iluminado — não têm como se esconder.'
         },
         complicacoes: [
             {
@@ -164,7 +164,7 @@ export const BIOLOGIA_ESPECIES = {
         aptidoes: ['agilidade-aprimorada', 'durabilidade-aprimorada', 'aceleracao-sem-atrito'],
         percepcaoUnica: {
             titulo: 'Tudo É Tão Lento',
-            descricao: 'Seu cérebro processa tudo tão rápido que o mundo parece em câmera lenta. Você conta as balas de uma rajada, lê um livro de 500 páginas folheando em segundos e memoriza onde está cada coisa num cômodo durante um único relâmpago.'
+            descricao: 'Seu cérebro processa tudo tão rápido que o mundo parece em câmera lenta.\n\nVocê conta as balas de uma rajada, lê um livro de 500 páginas folheando em segundos e memoriza onde está cada coisa num cômodo durante um único relâmpago.'
         },
         complicacoes: [
             {
@@ -201,7 +201,7 @@ export const BIOLOGIA_ESPECIES = {
         aptidoes: ['sentidos-aprimorados', 'hiper-cognicao'],
         percepcaoUnica: {
             titulo: 'Microdiagnóstico',
-            descricao: 'Seus olhos de lentes compostas funcionam como microscópios. Você dá zoom até o nível celular e lê resíduos químicos num teclado, vê microfissuras no motor de uma nave ou identifica veneno num copo d\'água só de olhar.'
+            descricao: 'Seus olhos de lentes compostas funcionam como microscópios.\n\nVocê dá zoom até o nível celular e lê resíduos químicos num teclado, vê microfissuras no motor de uma nave ou identifica veneno num copo d\'água só de olhar.'
         },
         complicacoes: [
             {
@@ -238,12 +238,12 @@ export const BIOLOGIA_ESPECIES = {
         aptidoes: ['agilidade-aprimorada', 'salto-aprimorado', 'armas-naturais', 'ressonadores-vocais'],
         percepcaoUnica: {
             titulo: 'Mapeamento da Maré-Canção',
-            descricao: 'Você ouve ecos como informação sobre construções e corpos. Só de escutar passos, sabe se um lugar é estruturalmente seguro, encontra a frequência que estilhaça uma barreira não fortificada (vidro, madeira, alvenaria) e ouve o coração de alguém acelerar quando ele mente ou se prepara para lutar.'
+            descricao: 'Você ouve ecos como informação sobre construções e corpos.\n\nSó de escutar passos, sabe se um lugar é estruturalmente seguro, encontra a frequência que estilhaça uma barreira não fortificada (vidro, madeira, alvenaria) e ouve o coração de alguém acelerar quando ele mente ou se prepara para lutar.'
         },
         complicacoes: [
             {
                 titulo: 'Fixação de Cadência',
-                descricao: 'Auguravianos são sintonizados com ritmos planetários e impulso aerodinâmico. Quando um oponente quebra seu ritmo com uma finta errática, um perigo imprevisível ou um pulso sônico irregular, você pode ativar esta Complicação: você hesita ou se compromete demais, sofre Desvantagem na rolagem e ganha 1 Ponto de Herói.'
+                descricao: 'Auguravianos são sintonizados com ritmos planetários e impulso aerodinâmico.\n\nQuando um oponente quebra seu ritmo com uma finta errática, um perigo imprevisível ou um pulso sônico irregular, você pode ativar esta Complicação: você hesita ou se compromete demais, sofre Desvantagem na rolagem e ganha 1 Ponto de Herói.'
             }
         ],
         caminhosEvolutivos: [
@@ -252,14 +252,14 @@ export const BIOLOGIA_ESPECIES = {
                 tag: 'CAMINHO // CANTAVIAN HARMONIC MIMIC',
                 titulo: 'Mímico Harmônico Cantavian',
                 descricao: 'Sua siringe vocal especializada imita qualquer som ou voz com perfeição.',
-                beneficio: 'BENEFÍCIO: Bônus igual ao seu Tier em Subterfúgio e Testes sociais com imitação de voz ou sons de distração. Também pode gastar 1 Ação e 2 Energia para soltar um som falso ou guincho desorientador num inimigo Próximo: ele sofre penalidade igual ao seu Tier na próxima jogada de Ataque ou Teste de Mente.'
+                beneficio: 'BENEFÍCIO: Bônus igual ao seu Tier em Subterfúgio e Testes sociais com imitação de voz ou sons de distração.\n\nTambém pode gastar 1 Ação e 2 Energia para soltar um som falso ou guincho desorientador num inimigo Próximo: ele sofre penalidade igual ao seu Tier na próxima jogada de Ataque ou Teste de Mente.'
             },
             {
                 id: 'augu-rapina-noturna',
                 tag: 'CAMINHO // MINIMUS NIGHT-RAPTOR',
                 titulo: 'Rapina Noturna Minimus',
                 descricao: 'Penas macias e especializadas deixam seus movimentos completamente silenciosos.',
-                beneficio: 'BENEFÍCIO: Bônus igual ao seu Tier em Testes de Agilidade para se esgueirar ou esconder e na Defesa ao usar Esquiva Ativa. Golpes corpo a corpo e com armas naturais contra alvos desprevenidos (ou isolados dos aliados) ignoram RD igual ao seu Tier.'
+                beneficio: 'BENEFÍCIO: Bônus igual ao seu Tier em Testes de Agilidade para se esgueirar ou esconder e na Defesa ao usar Esquiva Ativa.\n\nGolpes corpo a corpo e com armas naturais contra alvos desprevenidos (ou isolados dos aliados) ignoram RD igual ao seu Tier.'
             },
             {
                 id: 'augu-spur-striker',
@@ -267,6 +267,48 @@ export const BIOLOGIA_ESPECIES = {
                 titulo: 'Spur-Striker Spurian',
                 descricao: 'Suas pernas poderosas e os esporões dos cotovelos acertam como um canhão.',
                 beneficio: 'BENEFÍCIO: Dano Físico extra igual ao seu Tier em todos os golpes desarmados, chutes e ataques com armas naturais, e bônus igual ao seu Tier em Testes de Força para empurrar, rasteirar ou derrubar alvos (Caído).'
+            }
+        ]
+    },
+
+    /* Espécie secreta (cartas de sumô). As 6 aptidões já existem no livro com as mesmas habilidades. */
+    arburia: {
+        aptidoes: ['derme-exoesqueletica', 'forma-esferica', 'hiper-musculatura', 'agilidade-aprimorada', 'salto-aprimorado', 'armas-naturais'],
+        percepcaoUnica: {
+            titulo: 'Senso Cinético-Acústico',
+            descricao: 'Sua audição aguçada e seus pelos, sensíveis às mudanças do ar, funcionam como uma ecolocalização que não depende só de sons: você percebe o deslocamento de criaturas e objetos mesmo sem vê-los.\n\nVantagem em Testes de Mente (Investigação ou Sobrevivência) para notar criaturas se movendo por perto, perceber aproximações por mudanças no ar e ruídos, acompanhar trajetórias com a visão parcialmente bloqueada e identificar a origem de impactos e movimentos próximos.\n\nNão revela objetos completamente parados, não atravessa paredes e não substitui a visão.'
+        },
+        complicacoes: [
+            {
+                titulo: 'Inércia Acumulada',
+                descricao: 'Sua forma esférica obedece à reflexão e à conservação do momento: frear ou mudar de direção de repente é muito difícil.\n\nSe você percorrer 2 ou mais categorias de alcance em Forma Esférica num turno e tentar parar bruscamente ou mudar muito a trajetória, sofre Desvantagem no Teste de Agilidade. Se falhar, continua 1 categoria de alcance na direção original ou colide com um obstáculo, conforme a situação.\n\nGanha 1 Ponto de Herói quando isso realmente causar problemas.'
+            },
+            {
+                titulo: 'Aderência Problemática',
+                descricao: 'Superfícies pegajosas podem grudar na sua carapaça e prender sua forma esférica, impedindo que você se mova ou volte ao normal.\n\nEm Forma Esférica, encostar numa superfície aderente o bastante deixa você Imobilizado. Para se soltar, gaste 1 Ação e vença um Teste Desafiador de Força (Tensão 15); enquanto estiver preso, não pode usar Enrolar e Rolar nem sair da forma esférica.\n\nGanha 1 Ponto de Herói quando isso realmente causar problemas. Se as duas Complicações forem provocadas pelo mesmo acontecimento, o Mestre concede só 1 Ponto de Herói.'
+            }
+        ],
+        caminhosEvolutivos: [
+            {
+                id: 'pelarota-ariete-ricochete',
+                tag: 'CAMINHO // RICOCHET RAM',
+                titulo: 'Aríete Ricochete',
+                descricao: 'Você transforma o próprio momento numa arma, aproveitando colisões com paredes e obstáculos para ricochetear sem perder velocidade.',
+                beneficio: 'BENEFÍCIO: Em Forma Esférica, depois de percorrer pelo menos 1 categoria de alcance com Enrolar e Rolar, ganhe bônus igual ao seu Tier na próxima jogada de Ataque corpo a corpo naquele turno.'
+            },
+            {
+                id: 'pelarota-bastiao-de-arburia',
+                tag: 'CAMINHO // ARBURIAN BASTION',
+                titulo: 'Bastião de Arburia',
+                descricao: 'Suas placas ficam ainda mais resistentes e sua forma esférica vira um abrigo móvel para aliados e civis.',
+                beneficio: 'BENEFÍCIO: Nas Cenas de Resgate, em Forma Esférica, ganhe bônus igual ao seu Tier em Testes de Força para proteger, transportar ou retirar criaturas de áreas perigosas.\n\nVocê também pode abrigar uma criatura voluntária que caiba na sua esfera; ela recebe a mesma proteção da carapaça, conforme a regra definida pelo Mestre.'
+            },
+            {
+                id: 'pelarota-escavador-subterraneo',
+                tag: 'CAMINHO // SUBTERRANEAN BURROWER',
+                titulo: 'Escavador Subterrâneo',
+                descricao: 'Massa, força e rotação: você perfura o solo e abre passagens até lugares inacessíveis pela superfície.',
+                beneficio: 'BENEFÍCIO: Bônus igual ao seu Tier em Testes de Força para escavar, perfurar terrenos e romper barreiras naturais.\n\n1x/Cena, gaste 1 Ação e 1 Energia para escavar e percorrer 1 categoria de alcance através de terra, areia ou escombros soltos, emergindo numa área acessível. Rocha sólida, estruturas reforçadas e metal ainda exigem Testes.'
             }
         ]
     }

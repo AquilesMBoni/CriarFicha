@@ -7,6 +7,7 @@ import DivisorCircuito from './DivisorCircuito';
 import PainelArquetipo from './PainelArquetipo';
 import PainelAtributos from './PainelAtributos';
 import SecaoEvolucao from './SecaoEvolucao';
+import Paragrafos from '@/components/ui/Paragrafos';
 
 /** TELA 2 — dossiê do planeta e da espécie, com as escolhas de build. */
 export default function DossiePlaneta({ planeta, aoVoltar, aoModeloCarregado, aoConfirmar }) {
@@ -28,13 +29,13 @@ export default function DossiePlaneta({ planeta, aoVoltar, aoModeloCarregado, ao
                 <div className="planeta-grade-superior">
                     <section className="planeta-lado-esquerdo">
                         <div className="planeta-titulo-box">
-                            <span className="hud-micro-tag">MUNDO NATAL{planeta.novo ? ' // NOVO NO QUICKSTART' : ''}</span>
+                            <span className="hud-micro-tag">{planeta.tagMundo || `MUNDO NATAL${planeta.novo ? ' // NOVO NO QUICKSTART' : ''}`}</span>
                             <h2>{planeta.planeta}</h2>
                         </div>
                         <PlanetaVisualizador planeta={planeta} aoCarregar={aoModeloCarregado} />
                         <div className="planeta-info-inferior">
                             <span className="hud-micro-tag">DADOS PLANETÁRIOS &amp; LOCALIZAÇÃO</span>
-                            <p>{planeta.descricaoPlaneta}</p>
+                            <Paragrafos texto={planeta.descricaoPlaneta} />
                         </div>
                     </section>
 
@@ -44,7 +45,7 @@ export default function DossiePlaneta({ planeta, aoVoltar, aoModeloCarregado, ao
                             <h2>{planeta.especie}</h2>
                             <div className="especie-ben-nome">{planeta.designacao || 'DESIGNAÇÃO OMNITRIX // FORMA BASE'}</div>
                         </div>
-                        <p className="especie-descricao">{planeta.descricaoEspecie}</p>
+                        <Paragrafos texto={planeta.descricaoEspecie} className="especie-descricao" />
                         <CartaoEspecie planeta={planeta} />
                     </section>
                 </div>

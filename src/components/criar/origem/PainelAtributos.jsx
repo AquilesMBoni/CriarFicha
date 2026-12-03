@@ -3,6 +3,7 @@
 import { useFicha } from '@/context/FichaContext';
 import { ATRIBUTOS, formatarModificador } from '@/data/atributos';
 import { CUSTO_ATRIBUTO, CUSTO_ENERGIA } from '@/lib/calculos';
+import { TextoExpansivel } from '@/components/ui/Paragrafos';
 
 const IconeEnergia = () => (
     <svg className="atr-derivado-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -184,13 +185,13 @@ export default function PainelAtributos() {
                     <div className="biologia-traco-card">
                         <small>PERCEPÇÃO ÚNICA DA ESPÉCIE</small>
                         <strong>{bio.percepcaoUnica.titulo}</strong>
-                        <p>{bio.percepcaoUnica.descricao}</p>
+                        <TextoExpansivel texto={bio.percepcaoUnica.descricao} />
                     </div>
                     {bio.complicacoes.map(c => (
                         <div className="biologia-traco-card biologia-traco-card--complicacao" key={c.titulo}>
                             <small>COMPLICAÇÃO DA ESPÉCIE • ATIVE PARA GANHAR 1 PONTO DE HERÓI</small>
                             <strong>{c.titulo}</strong>
-                            <p>{c.descricao}</p>
+                            <TextoExpansivel texto={c.descricao} />
                         </div>
                     ))}
                 </div>

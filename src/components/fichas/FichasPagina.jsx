@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useFicha } from '@/context/FichaContext';
 import { useToast } from '@/context/ToastContext';
 import { iniciarFundoTech } from '@/lib/efeitos/circuitosTech';
+import CartaSumo from '@/components/ui/CartaSumo';
 import CartaoFicha from './CartaoFicha';
 import FolhaHeroRecord from './FolhaHeroRecord';
 
@@ -63,6 +64,8 @@ export default function FichasPagina() {
 
             <main className="fichas-main">
                 <section className="fichas-topo" ref={topoRef}>
+                    {/* Carta de sumô presa nos circuitos, quase escondida pela linha do topo */}
+                    <CartaSumo id="fichas" className="carta-sumo-escondida--fichas" rotacao={-9} />
                     <div>
                         <span className="fichas-etiqueta">BANCO DE DADOS TEMPORÁRIO // SESSÃO ATUAL</span>
                         <h1>Fichas Registradas</h1>
