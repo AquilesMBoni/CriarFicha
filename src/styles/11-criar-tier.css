@@ -6,6 +6,7 @@
     position: relative;
     width: 100%;
     min-height: 640px;
+    padding-block: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -15,8 +16,10 @@
 .tier-timeline-wrapper {
     position: absolute;
     left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    /* Preso no topo: a altura do palco muda com o texto do painel e a linha do tempo
+       não pode pular embaixo do mouse */
+    top: 30px;
+    transform: translateX(-50%);
     width: 390px;
 
     display: flex;
@@ -229,11 +232,15 @@
     text-shadow: 0 0 18px var(--tier-cor);
 }
 
-/* Painel Direito de Informações e Recompensas (125%) */
+/* Painel Direito de Informações e Recompensas (125%)
+   Fica no fluxo (não absoluto) para o palco crescer junto com o texto —
+   antes, textos longos vazavam para fora da aba e eram cortados. */
 .tier-painel {
-    position: absolute;
-    right: 1.5%;
+    position: relative;
+    margin-left: auto;
+    margin-right: 1.5%;
     width: 57%;
+    box-sizing: border-box;
     padding: 34px 36px;
 
     border: 1.5px solid var(--tier-cor, var(--verde-claro));
@@ -328,6 +335,7 @@
 
 .tier-tabela td {
     padding: 20px 12px;
+    white-space: nowrap;
     color: #ffffff;
     font-family: var(--fonte-titulo);
     font-size: 21px;
@@ -422,3 +430,35 @@
 
 
 
+
+/* Telas estreitas: linha do tempo em cima e painel embaixo (lado a lado não cabe) */
+@media (max-width: 1200px) {
+    .tier-palco {
+        flex-direction: column;
+        gap: 28px;
+        min-height: 0;
+    }
+
+    .tier-timeline-wrapper,
+    .tier-palco.painel-aberto .tier-timeline-wrapper {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+    }
+
+    .tier-painel {
+        width: min(100%, 820px);
+        margin: 0 auto;
+    }
+
+    .tier-palco:not(.painel-aberto) .tier-painel {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .tier-painel {
+        padding: 24px 20px;
+    }
+}

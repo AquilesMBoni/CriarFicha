@@ -4,6 +4,7 @@ import { useFicha } from '@/context/FichaContext';
 import { ATRIBUTOS, formatarModificador } from '@/data/atributos';
 import { CUSTO_ATRIBUTO, CUSTO_ENERGIA } from '@/lib/calculos';
 import { TextoExpansivel } from '@/components/ui/Paragrafos';
+import { tr } from '@/lib/idioma';
 
 const IconeEnergia = () => (
     <svg className="atr-derivado-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -27,13 +28,13 @@ const IconeIniciativa = () => (
 function Passo({ rotulo, valor, podeMenos, podeMais, aoMenos, aoMais, nome }) {
     return (
         <div className="atr-ctrl-botoes">
-            <button type="button" className="atr-step-btn" disabled={!podeMenos} onClick={aoMenos} aria-label={`Reduzir ${nome}`}>
+            <button type="button" className="atr-step-btn" disabled={!podeMenos} onClick={aoMenos} aria-label={tr(`Reduzir ${nome}`, `Decrease ${nome}`)}>
                 −
             </button>
             <strong className="atr-ctrl-valor" aria-label={rotulo}>
                 {valor}
             </strong>
-            <button type="button" className="atr-step-btn" disabled={!podeMais} onClick={aoMais} aria-label={`Aumentar ${nome}`}>
+            <button type="button" className="atr-step-btn" disabled={!podeMais} onClick={aoMais} aria-label={tr(`Aumentar ${nome}`, `Increase ${nome}`)}>
                 +
             </button>
         </div>
@@ -56,50 +57,50 @@ export default function PainelAtributos() {
         <section className="atributos-box">
             <div className="atributos-topo">
                 <span className="hud-micro-tag">
-                    ATRIBUTOS &amp; ENERGIA ({CUSTO_ATRIBUTO} PAX / +1 ATR • {CUSTO_ENERGIA} PAX / +1 EN)
+                    {tr('ATRIBUTOS & ENERGIA', 'ATTRIBUTES & ENERGY')} ({CUSTO_ATRIBUTO} PAX / +1 ATR • {CUSTO_ENERGIA} PAX / +1 EN)
                 </span>
                 <span className="atributos-limite-tag">
-                    TIER {tier.id} • LIMITE ATR: {formatarModificador(tier.limiteAtributo)}
+                    TIER {tier.id} • {tr('LIMITE ATR', 'ATR CAP')}: {formatarModificador(tier.limiteAtributo)}
                 </span>
             </div>
 
             <div className="atributos-lista">
                 <div className="atr-orcamento-bar">
                     <div className="atr-orcamento-item">
-                        <small>TIER ATIVO</small>
+                        <small>{tr('TIER ATIVO', 'ACTIVE TIER')}</small>
                         <strong>{tier.nome}</strong>
                     </div>
                     <div className="atr-orcamento-item">
-                        <small>PAX DISPONÍVEL</small>
+                        <small>{tr('PAX DISPONÍVEL', 'PAX AVAILABLE')}</small>
                         <strong style={{ color: resumo.paxDisponivel < 0 ? '#ff7c7c' : 'var(--verde-claro)' }}>
                             {resumo.paxDisponivel} / {tier.paxTotal} PAX
                         </strong>
                     </div>
                     <div className="atr-orcamento-item">
-                        <small>PONTO DE PARTIDA</small>
-                        <strong style={{ color: '#5ce1e6' }}>TODOS EM +0</strong>
+                        <small>{tr('PONTO DE PARTIDA', 'STARTING POINT')}</small>
+                        <strong style={{ color: '#5ce1e6' }}>{tr('TODOS EM +0', 'ALL AT +0')}</strong>
                     </div>
                 </div>
 
                 <div className="atr-derivados-bar">
-                    <div className="atr-derivado-pill" title="Energia base do Tier + Energia comprada">
+                    <div className="atr-derivado-pill" title={tr('Energia base do Tier + Energia comprada', 'Tier base Energy + purchased Energy')}>
                         <span className="atr-derivado-label">
                             <IconeEnergia />
-                            <span>ENERGIA MÁX.</span>
+                            <span>{tr('ENERGIA MÁX.', 'MAX ENERGY')}</span>
                         </span>
                         <strong>{resumo.energiaMax}</strong>
                     </div>
-                    <div className="atr-derivado-pill" title={`Defesa passiva do Tier • Bloqueio ativo ${resumo.bloqueioAtivo} (+RES) • Esquiva ativa ${resumo.esquivaAtiva} (+AGI)`}>
+                    <div className="atr-derivado-pill" title={tr(`Defesa passiva do Tier • Bloqueio ativo ${resumo.bloqueioAtivo} (+RES) • Esquiva ativa ${resumo.esquivaAtiva} (+AGI)`, `Tier passive Defense • Active Block ${resumo.bloqueioAtivo} (+RES) • Active Dodge ${resumo.esquivaAtiva} (+AGI)`)}>
                         <span className="atr-derivado-label">
                             <IconeDefesa />
-                            <span>DEFESA</span>
+                            <span>{tr('DEFESA', 'DEFENSE')}</span>
                         </span>
                         <strong>{resumo.defesaPassiva}</strong>
                     </div>
-                    <div className="atr-derivado-pill" title={resumo.arquetipo.id === 'o-tecnocerebro' ? '10 + AGI − MND (Pensar Demais)' : '10 + AGI'}>
+                    <div className="atr-derivado-pill" title={resumo.arquetipo.id === 'o-tecnocerebro' ? tr('10 + AGI − MND (Pensar Demais)', '10 + AGI − MND (Overthinking)') : '10 + AGI'}>
                         <span className="atr-derivado-label">
                             <IconeIniciativa />
-                            <span>INICIATIVA</span>
+                            <span>{tr('INICIATIVA', 'INITIATIVE')}</span>
                         </span>
                         <strong>{resumo.iniciativa}</strong>
                     </div>
@@ -110,7 +111,11 @@ export default function PainelAtributos() {
                         {planeta?.simbolo || '✦'}
                     </span>
                     <span>
-                        No QuickStart nenhuma espécie tem atributo base: todos começam em <span className="atr-nota-destaque">+0</span> e sobem com PAX. LIMITE POR ATRIBUTO NO TIER {tier.id}: <strong>{formatarModificador(tier.limiteAtributo)}</strong> (bônus de Aptidões não contam no limite).
+                        {tr('No QuickStart nenhuma espécie tem atributo base: todos começam em ', 'In the QuickStart no species has base attributes: they all start at ')}
+                        <span className="atr-nota-destaque">+0</span>
+                        {tr(' e sobem com PAX. LIMITE POR ATRIBUTO NO TIER ', ' and go up with PAX. PER-ATTRIBUTE CAP AT TIER ')}
+                        {tier.id}: <strong>{formatarModificador(tier.limiteAtributo)}</strong>
+                        {tr(' (bônus de Aptidões não contam no limite).', ' (Aptitude bonuses don\'t count toward the cap).')}
                     </span>
                 </div>
 
@@ -128,10 +133,10 @@ export default function PainelAtributos() {
                             </div>
                             <div className="atr-controles-inline">
                                 <div className="atr-ctrl-coluna">
-                                    <span className="atr-ctrl-topo">COMPRADO • {CUSTO_ATRIBUTO} PAX</span>
+                                    <span className="atr-ctrl-topo">{tr('COMPRADO', 'BOUGHT')} • {CUSTO_ATRIBUTO} PAX</span>
                                     <Passo
-                                        nome={`${atr.nome} com PAX`}
-                                        rotulo="Comprado"
+                                        nome={tr(`${atr.nome} com PAX`, `${atr.nome} with PAX`)}
+                                        rotulo={tr('Comprado', 'Bought')}
                                         valor={`+${pax}`}
                                         podeMenos={pax > 0}
                                         podeMais={resumo.paxDisponivel >= CUSTO_ATRIBUTO && !noLimite}
@@ -140,13 +145,13 @@ export default function PainelAtributos() {
                                     />
                                 </div>
                                 <div className="atr-ctrl-coluna atr-ctrl-coluna--apt">
-                                    <span className="atr-ctrl-topo">APTIDÕES</span>
-                                    <strong className={`atr-apt-valor${apt ? ' ativo' : ''}`} title="Bônus passivos de Aptidões compradas (ex.: Cérebro Maior +1 MND)">
+                                    <span className="atr-ctrl-topo">{tr('APTIDÕES', 'APTITUDES')}</span>
+                                    <strong className={`atr-apt-valor${apt ? ' ativo' : ''}`} title={tr('Bônus passivos de Aptidões compradas (ex.: Cérebro Maior +3 MND)', 'Passive bonuses from purchased Aptitudes (e.g. Bigger Brain +3 MND)')}>
                                         {apt ? formatarModificador(apt) : '—'}
                                     </strong>
                                 </div>
                             </div>
-                            <span className="atr-total-badge" title={`Comprado (+${pax})${apt ? ` + Aptidões (${formatarModificador(apt)})` : ''}`}>
+                            <span className="atr-total-badge" title={`${tr('Comprado', 'Bought')} (+${pax})${apt ? ` + ${tr('Aptidões', 'Aptitudes')} (${formatarModificador(apt)})` : ''}`}>
                                 {formatarModificador(total)}
                             </span>
                         </div>
@@ -155,21 +160,21 @@ export default function PainelAtributos() {
 
                 <div className="atr-energia-box">
                     <div className="atr-energia-box__titulo">
-                        <strong>RESERVA DE ENERGIA</strong>
+                        <strong>{tr('RESERVA DE ENERGIA', 'ENERGY POOL')}</strong>
                         <span>
                             TOTAL: <strong>{resumo.energiaMax} EN</strong>
                         </span>
                     </div>
                     <div className="atr-energia-controles-grid">
                         <div className="atr-energia-ctrl-item">
-                            <span>BASE DO TIER {tier.id}</span>
+                            <span>{tr('BASE DO TIER', 'TIER BASE')} {tier.id}</span>
                             <strong className="atr-energia-fixo">{tier.energiaBase} EN</strong>
                         </div>
                         <div className="atr-energia-ctrl-item">
-                            <span>+1 ENERGIA ({CUSTO_ENERGIA} PAX)</span>
+                            <span>+1 {tr('ENERGIA', 'ENERGY')} ({CUSTO_ENERGIA} PAX)</span>
                             <Passo
-                                nome="Energia com PAX"
-                                rotulo="Energia comprada"
+                                nome={tr('Energia com PAX', 'Energy with PAX')}
+                                rotulo={tr('Energia comprada', 'Purchased Energy')}
                                 valor={`+${energiaPax}`}
                                 podeMenos={energiaPax > 0}
                                 podeMais={resumo.paxDisponivel >= CUSTO_ENERGIA}
@@ -178,18 +183,18 @@ export default function PainelAtributos() {
                             />
                         </div>
                     </div>
-                    {energiaExtra > 0 && <p className="atr-energia-nota">+{energiaExtra} de Traços (Juventude Imprudente).</p>}
+                    {energiaExtra > 0 && <p className="atr-energia-nota">+{energiaExtra} {tr('de Traços (Juventude Imprudente).', 'from Traits (Reckless Youth).')}</p>}
                 </div>
 
                 <div className="biologia-tracos-box">
                     <div className="biologia-traco-card">
-                        <small>PERCEPÇÃO ÚNICA DA ESPÉCIE</small>
+                        <small>{tr('PERCEPÇÃO ÚNICA DA ESPÉCIE', 'SPECIES UNIQUE PERCEPTION')}</small>
                         <strong>{bio.percepcaoUnica.titulo}</strong>
                         <TextoExpansivel texto={bio.percepcaoUnica.descricao} />
                     </div>
                     {bio.complicacoes.map(c => (
                         <div className="biologia-traco-card biologia-traco-card--complicacao" key={c.titulo}>
-                            <small>COMPLICAÇÃO DA ESPÉCIE • ATIVE PARA GANHAR 1 PONTO DE HERÓI</small>
+                            <small>{tr('COMPLICAÇÃO DA ESPÉCIE • ATIVE PARA GANHAR 1 PONTO DE HERÓI', 'SPECIES COMPLICATION • TRIGGER IT TO GAIN 1 HERO POINT')}</small>
                             <strong>{c.titulo}</strong>
                             <TextoExpansivel texto={c.descricao} />
                         </div>

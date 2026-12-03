@@ -8,6 +8,7 @@ import { asset } from '@/lib/asset';
 import { iniciarMenuOmnitrix } from '@/lib/efeitos/omnitrixMenu3d';
 import { temaAtual } from '@/lib/tema';
 import { PAGINAS, indicePagina } from './paginas';
+import { tr } from '@/lib/idioma';
 
 /* Linha do tempo da transição do modo secreto (ms) */
 const SEGREDO = {
@@ -80,7 +81,7 @@ export default function OmnitrixMenu() {
         em(t + SEGREDO.pulsoFinal, () => {
             setPulso(null);
             motor.finalizarSegredo(() => setEmSegredo(false));
-            notificar(temaNovo === 'albedo' ? 'MODO ALBEDO ATIVADO' : 'OMNITRIX RESTAURADO', temaNovo === 'albedo' ? 'erro' : 'sucesso');
+            notificar(temaNovo === 'albedo' ? tr('MODO ALBEDO ATIVADO', 'ALBEDO MODE ACTIVATED') : tr('OMNITRIX RESTAURADO', 'OMNITRIX RESTORED'), temaNovo === 'albedo' ? 'erro' : 'sucesso');
         });
     }
     const executarSegredoRef = useRef(executarSegredo);
@@ -165,23 +166,23 @@ export default function OmnitrixMenu() {
                     className="omnitrix-menu"
                     role="navigation"
                     tabIndex={0}
-                    aria-label="Menu interativo 3D do Omnitrix — clique ou tecle Enter para abrir"
+                    aria-label={tr('Menu interativo 3D do Omnitrix — clique ou tecle Enter para abrir', 'Interactive 3D Omnitrix menu — click or press Enter to open')}
                 >
-                    <button ref={fecharRef} type="button" className="omnitrix-fechar" aria-label="Fechar menu">
+                    <button ref={fecharRef} type="button" className="omnitrix-fechar" aria-label={tr('Fechar menu', 'Close menu')}>
                         ✕
                     </button>
                     <div ref={hologramaRef} className="omnitrix-holograma">
                         <div className="omnitrix-feixe" />
                         <div className="omnitrix-hud">
-                            <button ref={anteriorRef} type="button" className="omnitrix-seta" aria-label="Página anterior">
+                            <button ref={anteriorRef} type="button" className="omnitrix-seta" aria-label={tr('Página anterior', 'Previous page')}>
                                 ◀
                             </button>
                             <button ref={cartaoRef} type="button" className="omnitrix-card-link" />
-                            <button ref={proximoRef} type="button" className="omnitrix-seta" aria-label="Próxima página">
+                            <button ref={proximoRef} type="button" className="omnitrix-seta" aria-label={tr('Próxima página', 'Next page')}>
                                 ▶
                             </button>
                         </div>
-                        <span className="omnitrix-dica">Role ou use as setas • Clique para abrir</span>
+                        <span className="omnitrix-dica">{tr('Role ou use as setas • Clique para abrir', 'Scroll or use the arrows • Click to open')}</span>
                     </div>
                     {/* O motor 3D cria e, se preciso, recria o <canvas> aqui dentro */}
                     <div ref={palcoRef} className="omnitrix-palco" />

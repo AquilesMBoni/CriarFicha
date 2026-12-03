@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
+import { tr } from '@/lib/idioma';
 
 export const normalizarTexto = texto =>
     String(texto || '')
@@ -47,11 +48,11 @@ export default function BarraPesquisa({ itens, termo, aoMudar, aoEscolher, rotul
                 <input
                     type="text"
                     className="detalhes-pesquisa__input"
-                    placeholder={`Pesquisar ${rotulo}...`}
+                    placeholder={tr(`Pesquisar ${rotulo}...`, `Search ${rotulo}...`)}
                     autoComplete="off"
                     aria-autocomplete="list"
                     aria-controls={`${id}-lista`}
-                    aria-label={`Pesquisar ${rotulo}`}
+                    aria-label={tr(`Pesquisar ${rotulo}`, `Search ${rotulo}`)}
                     value={termo}
                     onChange={e => {
                         aoMudar(e.target.value);
@@ -75,15 +76,15 @@ export default function BarraPesquisa({ itens, termo, aoMudar, aoEscolher, rotul
                     }}
                 />
                 {termo && (
-                    <button type="button" className="detalhes-pesquisa__limpar" aria-label="Limpar pesquisa" title="Limpar pesquisa" onClick={() => aoMudar('')}>
+                    <button type="button" className="detalhes-pesquisa__limpar" aria-label={tr('Limpar pesquisa', 'Clear search')} title={tr('Limpar pesquisa', 'Clear search')} onClick={() => aoMudar('')}>
                         ✕
                     </button>
                 )}
             </div>
 
-            <ul id={`${id}-lista`} className={`detalhes-pesquisa__dropdown${aberto && t ? '' : ' oculto'}`} role="listbox" aria-label={`Sugestões de ${rotulo}`}>
+            <ul id={`${id}-lista`} className={`detalhes-pesquisa__dropdown${aberto && t ? '' : ' oculto'}`} role="listbox" aria-label={tr(`Sugestões de ${rotulo}`, `${rotulo} suggestions`)}>
                 {resultados.length === 0 ? (
-                    <li className="detalhes-pesquisa__vazio">Nenhum resultado</li>
+                    <li className="detalhes-pesquisa__vazio">{tr('Nenhum resultado', 'No results')}</li>
                 ) : (
                     resultados.map((item, i) => (
                         <li

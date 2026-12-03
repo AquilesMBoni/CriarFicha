@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { asset } from '@/lib/asset';
 import { useInterface } from '@/context/InterfaceContext';
 import { imagemEspecieDoTema } from '@/data/planetas';
+import { tr } from '@/lib/idioma';
 
 /** Cartão holográfico da espécie (inclinação 3D) + modal em tela cheia. */
 export default function CartaoEspecie({ planeta }) {
@@ -28,14 +29,14 @@ export default function CartaoEspecie({ planeta }) {
 
     const conteudo =
         imagem && !erroImagem ? (
-            <img src={asset(imagem)} alt={`Imagem da espécie ${planeta.especie}`} loading="lazy" onError={() => setErroImagem(true)} />
+            <img src={asset(imagem)} alt={tr(`Imagem da espécie ${planeta.especie}`, `${planeta.especie} species image`)} loading="lazy" onError={() => setErroImagem(true)} />
         ) : (
             <div className="especie-holograma-placeholder">
                 <span className="especie-holograma-placeholder__simbolo" aria-hidden="true">
                     {planeta.simbolo || '✦'}
                 </span>
                 <strong>{planeta.especie}</strong>
-                <small>PROJEÇÃO HOLOGRÁFICA // ARQUIVO VISUAL PENDENTE</small>
+                <small>{tr('PROJEÇÃO HOLOGRÁFICA // ARQUIVO VISUAL PENDENTE', 'HOLOGRAPHIC PROJECTION // VISUAL FILE PENDING')}</small>
             </div>
         );
 
@@ -45,7 +46,7 @@ export default function CartaoEspecie({ planeta }) {
                 className="especie-imagem-card"
                 tabIndex={0}
                 role="button"
-                aria-label="Ampliar imagem da espécie"
+                aria-label={tr('Ampliar imagem da espécie', 'Enlarge species image')}
                 onClick={() => setAberto(true)}
                 onKeyDown={e => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -67,7 +68,7 @@ export default function CartaoEspecie({ planeta }) {
             >
                 <div className="especie-imagem-brilho" />
                 <div className="especie-imagem-conteudo">{conteudo}</div>
-                <span className="especie-imagem-dica">⌕ CLIQUE PARA TELA CHEIA</span>
+                <span className="especie-imagem-dica">{tr('⌕ CLIQUE PARA TELA CHEIA', '⌕ CLICK FOR FULL SCREEN')}</span>
             </div>
 
             {aberto &&
@@ -76,10 +77,10 @@ export default function CartaoEspecie({ planeta }) {
                         className="especie-modal-fullscreen"
                         role="dialog"
                         aria-modal="true"
-                        aria-label="Visualização ampliada da espécie"
+                        aria-label={tr('Visualização ampliada da espécie', 'Enlarged species view')}
                         onClick={e => e.target === e.currentTarget && setAberto(false)}
                     >
-                        <button type="button" className="especie-modal-fechar" aria-label="Fechar visualização" onClick={() => setAberto(false)} autoFocus>
+                        <button type="button" className="especie-modal-fechar" aria-label={tr('Fechar visualização', 'Close view')} onClick={() => setAberto(false)} autoFocus>
                             ✕
                         </button>
                         <div className="especie-modal-palco">{conteudo}</div>

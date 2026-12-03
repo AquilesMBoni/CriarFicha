@@ -12,10 +12,11 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useReducer,
 import { ATRIBUTOS } from '@/data/atributos';
 import { DADOS_TIERS } from '@/data/tiers';
 import { obterBiologia } from '@/data/especies';
-import { FICHAS_PRONTAS } from '@/data/fichasProntas';
+import { fichasProntas } from '@/data/fichasProntas';
 import { CONHECIMENTOS } from '@/data/conhecimentos';
 import { TRACOS } from '@/data/tracos';
 import { EQUIPAMENTOS } from '@/data/equipamentos';
+import { chaveDaHabilidade } from '@/data/arquetipos';
 import {
     tracoPermitido,
     CONHECIMENTO_TECNOCEREBRO,
@@ -28,6 +29,8 @@ import {
     rascunhoInicial
 } from '@/lib/calculos';
 import { useToast } from './ToastContext';
+import { useIdioma } from './IdiomaContext';
+import { tr } from '@/lib/idioma';
 
 /* v3: regras revisadas pelo QuickStart (sem Determinação / base racial) */
 const CHAVE_RASCUNHO = 'ben10_ficha_rascunho_v3';
@@ -54,6 +57,7 @@ function mesclarRascunho(salvo) {
         origem: {
             ...base.origem,
             ...(salvo.origem || {}),
+            habilidadesArquetipo: (salvo.origem?.habilidadesArquetipo || []).map(chaveDaHabilidade),
             atributosPax: { ...base.origem.atributosPax, ...(salvo.origem?.atributosPax || {}) }
         },
         detalhes: { ...base.detalhes, ...(salvo.detalhes || {}) }
@@ -195,7 +199,9 @@ export function FichaProvider({ children }) {
         }
     }, [estado]);
 
-    const resumo = useMemo(() => calcularResumo(estado.rascunho), [estado.rascunho]);
+    const { idioma } = useIdioma();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- os textos do resumo mudam com o idioma
+    const resumo = useMemo(() => calcularResumo(estado.rascunho), [estado.rascunho, idioma]);
 
     /* ---------- Ações com validação de regra + aviso ---------- */
     const acoes = useMemo(() => {
@@ -207,7 +213,7 @@ export function FichaProvider({ children }) {
         const podeGastar = (custo, res) => {
             if (custo <= 0) return true;
             if (res.paxDisponivel - custo < 0) {
-                notificar(`PAX insuficiente! Custo: ${custo} PAX • Disponível: ${Math.max(0, res.paxDisponivel)} PAX.`, 'erro');
+                notificar(tr(`PAX insuficiente! Custo: ${custo} PAX • Disponível: ${Math.max(0, res.paxDisponivel)} PAX.`, `Not enough PAX! Cost: ${custo} PAX • Available: ${Math.max(0, res.paxDisponivel)} PAX.`), 'erro');
                 return false;
             }
             return true;
@@ -232,7 +238,7 @@ export function FichaProvider({ children }) {
                 const { r } = atual();
                 const lista = r.origem.habilidadesArquetipo;
                 if (!lista.includes(habilidade) && lista.length >= HABILIDADES_POR_ARQUETIPO) {
-                    notificar(`Você já escolheu ${HABILIDADES_POR_ARQUETIPO} habilidades. Desmarque uma para trocar.`, 'erro');
+                    notificar(tr(`Você já escolheu ${HABILIDADES_POR_ARQUETIPO} habilidades. Desmarque uma para trocar.`, `You already picked ${HABILIDADES_POR_ARQUETIPO} abilities. Unselect one to swap.`), 'erro');
                     return;
                 }
                 dispatch({ tipo: 'ALTERNAR_HABILIDADE', habilidade });
@@ -242,7 +248,7 @@ export function FichaProvider({ children }) {
                 const { res } = atual();
                 if (delta > 0) {
                     if (res.atributosComprados[atributo] >= res.tier.limiteAtributo) {
-                        notificar(`Limite do Tier ${res.tier.id}: nenhum atributo passa de +${res.tier.limiteAtributo} (sem contar bônus de Aptidões).`, 'erro');
+                        notificar(tr(`Limite do Tier ${res.tier.id}: nenhum atributo passa de +${res.tier.limiteAtributo} (sem contar bônus de Aptidões).`, `Tier ${res.tier.id} cap: no Attribute can go above +${res.tier.limiteAtributo} (not counting Aptitude bonuses).`), 'erro');
                         return;
                     }
                     if (!podeGastar(CUSTO_ATRIBUTO, res)) return;
@@ -267,7 +273,7 @@ export function FichaProvider({ children }) {
             confirmarOrigem() {
                 const { r } = atual();
                 if (!r.origem.planetaId) {
-                    notificar('Selecione um sistema na galáxia antes de confirmar.', 'erro');
+                    notificar(tr('Selecione um sistema na galáxia antes de confirmar.', 'Select a system in the galaxy before confirming.'), 'erro');
                     return false;
                 }
                 dispatch({ tipo: 'CONFIRMAR_ORIGEM' });
@@ -280,7 +286,7 @@ export function FichaProvider({ children }) {
                 if (!r[categoria].includes(id)) {
                     const item = LISTAS[categoria].find(i => i.id === id);
                     if (categoria === 'tracos' && item && !tracoPermitido(item, r.origem.planetaId)) {
-                        notificar(`${item.nome} é só para Galvanianos ou outra espécie pequena.`, 'erro');
+                        notificar(tr(`${item.nome} é só para Galvanianos ou outra espécie pequena.`, `${item.nome} is only for Galvans or another small species.`), 'erro');
                         return;
                     }
                     /* Calcula o custo real considerando os bônus gratuitos */
@@ -296,7 +302,7 @@ export function FichaProvider({ children }) {
             /** Salva a ficha concluída e limpa o rascunho. Retorna a ficha ou null. */
             concluirFicha() {
                 const { r, res } = atual();
-                const bloqueantes = res.pendencias.filter(p => p.modulo === 'detalhes' || p.texto.includes('orçamento'));
+                const bloqueantes = res.pendencias.filter(p => p.bloqueia);
                 if (bloqueantes.length) {
                     notificar(bloqueantes[0].texto, 'erro');
                     return null;
@@ -304,18 +310,18 @@ export function FichaProvider({ children }) {
                 const ficha = montarFichaFinal(r, res);
                 dispatch({ tipo: 'ADICIONAR_FICHAS', fichas: [ficha] });
                 dispatch({ tipo: 'RESETAR_RASCUNHO' });
-                notificar(`Ficha "${ficha.heroName}" salva na aba FICHAS!`, 'sucesso');
+                notificar(tr(`Ficha "${ficha.heroName}" salva na aba FICHAS!`, `"${ficha.heroName}" saved to the SHEETS tab!`), 'sucesso');
                 return ficha;
             },
 
             resetarRascunho() {
                 dispatch({ tipo: 'RESETAR_RASCUNHO' });
-                notificar('Rascunho apagado. Comece uma nova ficha!', 'info');
+                notificar(tr('Rascunho apagado. Comece uma nova ficha!', 'Draft cleared. Start a new sheet!'), 'info');
             },
 
             carregarExemplos() {
-                dispatch({ tipo: 'ADICIONAR_FICHAS', fichas: FICHAS_PRONTAS.map(f => ({ ...f })) });
-                return FICHAS_PRONTAS[0].id;
+                dispatch({ tipo: 'ADICIONAR_FICHAS', fichas: fichasProntas() });
+                return 'pregen_skip';
             },
 
             atualizarFicha: (id, patch) => dispatch({ tipo: 'ATUALIZAR_FICHA', id, patch }),

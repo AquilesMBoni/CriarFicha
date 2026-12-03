@@ -12,6 +12,7 @@ import {
     TOTAL_LINHAS_HABILIDADES,
     TOTAL_SLOTS_TRACOS
 } from '@/lib/pdf/referencias';
+import { tr } from '@/lib/idioma';
 
 const TIERS_ORDEM = ['D', 'C', 'B', 'A', 'S'];
 
@@ -134,14 +135,14 @@ const FolhaHeroRecord = forwardRef(function FolhaHeroRecord({ ficha, aoEditar },
                     <Logo />
                     <section className="hr-bloco">
                         <div className="hr-bloco-header">
-                            <span>HERO IDENTITY (IDENTIDADE DO HERÓI)</span>
+                            <span>{tr('HERO IDENTITY (IDENTIDADE DO HERÓI)', 'HERO IDENTITY')}</span>
                         </div>
                         <div className="hr-identidade-grid">
                             {[
-                                ['hero_name', 'Hero Name (Nome do Herói):'],
-                                ['species', 'Species (Espécie):'],
-                                ['player', 'Player (Jogador):'],
-                                ['homeworld', 'Homeworld (Planeta Natal):']
+                                ['hero_name', tr('Hero Name (Nome do Herói):', 'Hero Name:')],
+                                ['species', tr('Species (Espécie):', 'Species:')],
+                                ['player', tr('Player (Jogador):', 'Player:')],
+                                ['homeworld', tr('Homeworld (Planeta Natal):', 'Homeworld:')]
                             ].map(([campo, rotulo]) => (
                                 <div className="hr-campo-inline" key={campo}>
                                     <label>{rotulo}</label>
@@ -152,7 +153,7 @@ const FolhaHeroRecord = forwardRef(function FolhaHeroRecord({ ficha, aoEditar },
                     </section>
                     <section className="hr-bloco">
                         <div className="hr-bloco-header">
-                            <span>PROGRESSION (PROGRESSÃO)</span>
+                            <span>{tr('PROGRESSION (PROGRESSÃO)', 'PROGRESSION')}</span>
                         </div>
                         <div className="hr-prog-corpo">
                             <div className="hr-tiers-row">
@@ -192,12 +193,12 @@ const FolhaHeroRecord = forwardRef(function FolhaHeroRecord({ ficha, aoEditar },
                                 </div>
                             ))}
                         </div>
-                        <div className="hr-attr-nota">+1 por PAX até o limite do Tier</div>
+                        <div className="hr-attr-nota">{tr('+1 por PAX até o limite do Tier', '+1 per PAX up to the Tier cap')}</div>
                     </section>
 
                     <section className="hr-bloco">
                         <div className="hr-bloco-header">
-                            <span>COMBAT &amp; VITALS (COMBATE &amp; VITAIS)</span>
+                            <span>{tr('COMBAT & VITALS (COMBATE & VITAIS)', 'COMBAT & VITALS')}</span>
                         </div>
                         <div className="hr-vitals-corpo">
                             <div className="hr-vitals-top">
@@ -242,7 +243,7 @@ const FolhaHeroRecord = forwardRef(function FolhaHeroRecord({ ficha, aoEditar },
 
                     <section className="hr-bloco">
                         <div className="hr-bloco-header">
-                            <span>CONDITIONS (CONDIÇÕES)</span>
+                            <span>{tr('CONDITIONS (CONDIÇÕES)', 'CONDITIONS')}</span>
                         </div>
                         <div className="hr-condicoes-lista">
                             {CONDICOES_FICHA.map(c => (
@@ -261,13 +262,13 @@ const FolhaHeroRecord = forwardRef(function FolhaHeroRecord({ ficha, aoEditar },
                 <div className="hr-row-3">
                     <section className="hr-bloco">
                         <div className="hr-bloco-header">
-                            <span>SPECIES PROFILE (PERFIL DA ESPÉCIE)</span>
+                            <span>{tr('SPECIES PROFILE (PERFIL DA ESPÉCIE)', 'SPECIES PROFILE')}</span>
                         </div>
                         <div className="hr-stack-campos">
                             {[
-                                ['unique_perception', 'Unique Perception (Percepção Única)'],
+                                ['unique_perception', tr('Unique Perception (Percepção Única)', 'Unique Perception')],
                                 ['species_complication', 'Complication (Trigger for 1 Hero Point)'],
-                                ['evolution_path', 'Evolution Path (Caminho Evolutivo)']
+                                ['evolution_path', tr('Evolution Path (Caminho Evolutivo)', 'Evolution Path')]
                             ].map(([campo, rotulo]) => (
                                 <div className="hr-campo-box" key={campo}>
                                     <label>{rotulo}</label>
@@ -278,13 +279,13 @@ const FolhaHeroRecord = forwardRef(function FolhaHeroRecord({ ficha, aoEditar },
                     </section>
                     <section className="hr-bloco">
                         <div className="hr-bloco-header">
-                            <span>ARCHETYPE (ARQUÉTIPO)</span>
+                            <span>{tr('ARCHETYPE (ARQUÉTIPO)', 'ARCHETYPE')}</span>
                         </div>
                         <div className="hr-stack-campos">
                             {[
-                                ['archetype_name', 'Archetype Name (Nome do Arquétipo):'],
-                                ['archetype_flaw', 'Archetype Flaw/Code (Falha / Código)'],
-                                ['archetype_bonus', 'Archetype Bonus (Bônus do Arquétipo)']
+                                ['archetype_name', tr('Archetype Name (Nome do Arquétipo):', 'Archetype Name:')],
+                                ['archetype_flaw', tr('Archetype Flaw/Code (Falha / Código)', 'Archetype Flaw/Code')],
+                                ['archetype_bonus', tr('Archetype Bonus (Bônus do Arquétipo)', 'Archetype Bonus')]
                             ].map(([campo, rotulo]) => (
                                 <div className="hr-campo-box" key={campo}>
                                     <label>{rotulo}</label>
@@ -306,8 +307,8 @@ const FolhaHeroRecord = forwardRef(function FolhaHeroRecord({ ficha, aoEditar },
                 <div className="hr-row-4">
                     <section className="hr-bloco">
                         <div className="hr-bloco-header">
-                            <span>SKILLS (CONHECIMENTOS)</span>
-                            <small>4 PAX CADA</small>
+                            <span>{tr('SKILLS (CONHECIMENTOS)', 'SKILLS')}</span>
+                            <small>{tr('4 PAX CADA', '4 PAX EACH')}</small>
                         </div>
                         <div className="hr-skills-grid">
                             {SKILLS_FICHA.map(s => (
@@ -320,8 +321,8 @@ const FolhaHeroRecord = forwardRef(function FolhaHeroRecord({ ficha, aoEditar },
                     </section>
                     <section className="hr-bloco">
                         <div className="hr-bloco-header">
-                            <span>TRAITS (TRAÇOS)</span>
-                            <small>BÁSICO: 2 | INTERM.: 4 | AVANÇ.: 6 PAX</small>
+                            <span>{tr('TRAITS (TRAÇOS)', 'TRAITS')}</span>
+                            <small>{tr('BÁSICO: 2 | INTERM.: 4 | AVANÇ.: 6 PAX', 'BASIC: 2 | INTERM.: 4 | ADV.: 6 PAX')}</small>
                         </div>
                         <div className="hr-tracos-lista">
                             {Array.from({ length: TOTAL_SLOTS_TRACOS }, (_, i) => (
@@ -333,7 +334,7 @@ const FolhaHeroRecord = forwardRef(function FolhaHeroRecord({ ficha, aoEditar },
 
                 <footer className="hr-rodape">
                     <span>BEN 10 BEYOND: THE ROLEPLAYING GAME — HERO RECORD</span>
-                    <span>PÁGINA 01 / 02</span>
+                    <span>{tr('PÁGINA 01 / 02', 'PAGE 01 / 02')}</span>
                 </footer>
             </article>
 
@@ -343,7 +344,7 @@ const FolhaHeroRecord = forwardRef(function FolhaHeroRecord({ ficha, aoEditar },
                     <Logo />
                     <section className="hr-bloco">
                         <div className="hr-bloco-header">
-                            <span>HERO NAME (NOME DO HERÓI)</span>
+                            <span>{tr('HERO NAME (NOME DO HERÓI)', 'HERO NAME')}</span>
                         </div>
                         <div className="hr-stack-campos" style={{ justifyContent: 'center' }}>
                             <div className="hr-campo-box">
@@ -355,10 +356,13 @@ const FolhaHeroRecord = forwardRef(function FolhaHeroRecord({ ficha, aoEditar },
 
                 <section className="hr-bloco">
                     <div className="hr-bloco-header">
-                        <span>EVOLUTIONARY APTITUDES &amp; MUTATIONS (APTIDÕES EVOLUTIVAS &amp; MUTAÇÕES)</span>
+                        <span>{tr('EVOLUTIONARY APTITUDES & MUTATIONS (APTIDÕES EVOLUTIVAS & MUTAÇÕES)', 'EVOLUTIONARY APTITUDES & MUTATIONS')}</span>
                     </div>
                     <div className="hr-aptidoes-sub">
-                        CREATIVE USES (Grade 0): Permissões biológicas fora de combate por 0 Energia. &nbsp;|&nbsp; GRADE COSTS: Custo de Energia igual ao Grau ativado (1 a 5).
+                        {tr(
+                            'CREATIVE USES (Grade 0): Permissões biológicas fora de combate por 0 Energia.  |  GRADE COSTS: Custo de Energia igual ao Grau ativado (1 a 5).',
+                            'CREATIVE USES (Grade 0): Biological permissions outside combat for 0 Energy.  |  GRADE COSTS: Energy cost equals the activated Grade (1-5).'
+                        )}
                     </div>
                     <table className="hr-tabela">
                         <thead>
@@ -385,7 +389,7 @@ const FolhaHeroRecord = forwardRef(function FolhaHeroRecord({ ficha, aoEditar },
                 <div className="hr-row-3">
                     <section className="hr-bloco">
                         <div className="hr-bloco-header">
-                            <span>WEAPONS &amp; GEAR (ARMAS &amp; EQUIPAMENTOS)</span>
+                            <span>{tr('WEAPONS & GEAR (ARMAS & EQUIPAMENTOS)', 'WEAPONS & GEAR')}</span>
                         </div>
                         <div className="hr-stack-campos">
                             {[
@@ -402,7 +406,7 @@ const FolhaHeroRecord = forwardRef(function FolhaHeroRecord({ ficha, aoEditar },
                     </section>
                     <section className="hr-bloco">
                         <div className="hr-bloco-header">
-                            <span>BACKGROUND &amp; CONTACT (ANTECEDENTES &amp; CONTATO)</span>
+                            <span>{tr('BACKGROUND & CONTACT (ANTECEDENTES & CONTATO)', 'BACKGROUND & CONTACT')}</span>
                         </div>
                         <div className="hr-stack-campos">
                             {[
@@ -445,7 +449,7 @@ const FolhaHeroRecord = forwardRef(function FolhaHeroRecord({ ficha, aoEditar },
 
                 <footer className="hr-rodape">
                     <span>BEN 10 BEYOND: THE ROLEPLAYING GAME — HERO RECORD</span>
-                    <span>PÁGINA 02 / 02</span>
+                    <span>{tr('PÁGINA 02 / 02', 'PAGE 02 / 02')}</span>
                 </footer>
             </article>
         </div>

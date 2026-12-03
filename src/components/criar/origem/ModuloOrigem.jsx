@@ -9,6 +9,7 @@ import { useViagemEspacial } from '../ViagemEspacial';
 import MapaGalaxia from './MapaGalaxia';
 import DossiePlaneta from './DossiePlaneta';
 import { TooltipProvider } from './TooltipFlutuante';
+import { tr } from '@/lib/idioma';
 
 /**
  * MÓDULO 02 — ORIGEM & ARQUÉTIPO
@@ -30,10 +31,10 @@ export default function ModuloOrigem({ aoTrocar }) {
     const abrirDossie = p => {
         viagem.iniciar({
             setor: p.setor,
-            tituloInicial: `SALTANDO PARA ${p.planeta.toUpperCase()}...`,
-            detalheInicial: 'TRAÇANDO ROTA ORBITAL',
-            tituloMeio: `ORBITANDO ${p.planeta.toUpperCase()}...`,
-            detalheMeio: 'CARREGANDO MODELO 3D E ESPÉCIE',
+            tituloInicial: tr(`SALTANDO PARA ${p.planeta.toUpperCase()}...`, `JUMPING TO ${p.planeta.toUpperCase()}...`),
+            detalheInicial: tr('TRAÇANDO ROTA ORBITAL', 'PLOTTING ORBITAL ROUTE'),
+            tituloMeio: tr(`ORBITANDO ${p.planeta.toUpperCase()}...`, `ORBITING ${p.planeta.toUpperCase()}...`),
+            detalheMeio: tr('CARREGANDO MODELO 3D E ESPÉCIE', 'LOADING 3D MODEL AND SPECIES'),
             assets: [p.imagemPlaneta, imagemEspecieDoTema(p, modoAlbedo)].filter(Boolean),
             tempoMinimoMs: 650,
             aoRevelar() {
@@ -57,7 +58,7 @@ export default function ModuloOrigem({ aoTrocar }) {
             aoTrocar('conhecimento');
             return;
         }
-        if (confirmarOrigem()) notificar(`${planeta.especie}: origem, atributos e aptidões registrados na ficha.`, 'sucesso');
+        if (confirmarOrigem()) notificar(tr(`${planeta.especie}: origem, atributos e aptidões registrados na ficha.`, `${planeta.especie}: origin, attributes, and aptitudes saved to your sheet.`), 'sucesso');
     };
 
     return (

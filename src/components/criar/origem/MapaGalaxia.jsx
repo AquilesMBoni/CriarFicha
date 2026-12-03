@@ -6,8 +6,9 @@ import { useCartasSumo } from '@/context/CartasSumoContext';
 import CartaSumo from '@/components/ui/CartaSumo';
 import { asset } from '@/lib/asset';
 import { iniciarGalaxia } from '@/lib/efeitos/galaxia';
+import { tr } from '@/lib/idioma';
 
-const COORD_PADRAO = 'SETOR GALÁCTICO // SELECIONE UM PLANETA';
+const coordPadrao = () => tr('SETOR GALÁCTICO // SELECIONE UM PLANETA', 'GALACTIC SECTOR // SELECT A PLANET');
 
 /* Carta de sumô perdida no espaço, na borda da galáxia (mesmas coordenadas dos planetas) */
 const POSICAO_CARTA = { x: 0.965, y: 0.07 };
@@ -21,7 +22,7 @@ export default function MapaGalaxia({ planetaSelecionado, aoEscolher }) {
     const motorRef = useRef(null);
     const projetarRef = useRef(null);
     const visiveisRef = useRef([]);
-    const [coord, setCoord] = useState(COORD_PADRAO);
+    const [coord, setCoord] = useState(coordPadrao);
     const { arburiaDesbloqueado } = useCartasSumo();
 
     const planetas = planetasVisiveis(arburiaDesbloqueado);
@@ -67,23 +68,23 @@ export default function MapaGalaxia({ planetaSelecionado, aoEscolher }) {
     }, [arburiaDesbloqueado]);
 
     return (
-        <section className="galaxia-tela" ref={telaRef} aria-label="Mapa galáctico interativo">
+        <section className="galaxia-tela" ref={telaRef} aria-label={tr('Mapa galáctico interativo', 'Interactive galaxy map')}>
             <canvas id="canvas-galaxia" ref={canvasRef} aria-hidden="true" />
 
             <div className="galaxia-hud-topo">
                 <span className="galaxia-coord" aria-live="polite">
                     {coord}
                 </span>
-                <p>Arraste para explorar, use a roda do mouse para aproximar e selecione um mundo para iniciar o salto hiperespacial.</p>
+                <p>{tr('Arraste para explorar, use a roda do mouse para aproximar e selecione um mundo para iniciar o salto hiperespacial.', 'Drag to explore, use the mouse wheel to zoom, and select a world to start the hyperspace jump.')}</p>
             </div>
 
-            <div className="galaxia-planetas-layer" aria-label="Sistemas planetários detectados">
+            <div className="galaxia-planetas-layer" aria-label={tr('Sistemas planetários detectados', 'Detected planetary systems')}>
                 <div className="galaxia-carta-perdida" ref={cartaRef}>
                     <CartaSumo id="galaxia" className="carta-sumo-escondida--galaxia" rotacao={-20} />
                 </div>
 
                 {planetas.map(p => {
-                    const escanear = () => setCoord(`ESCANEANDO // ${p.codigo} // ${p.especieCurta}`);
+                    const escanear = () => setCoord(`${tr('ESCANEANDO', 'SCANNING')} // ${p.codigo} // ${p.especieCurta}`);
                     return (
                         <button
                             key={p.id}
@@ -92,14 +93,14 @@ export default function MapaGalaxia({ planetaSelecionado, aoEscolher }) {
                             className={`planeta-marcador${planetaSelecionado === p.id ? ' selecionado' : ''}${p.novo ? ' planeta-marcador--novo' : ''}`}
                             style={{ '--planeta-cor': p.cor }}
                             aria-pressed={planetaSelecionado === p.id}
-                            aria-label={`Abrir dossiê: ${p.planeta} — ${p.especie}`}
+                            aria-label={`${tr('Abrir dossiê', 'Open dossier')}: ${p.planeta} — ${p.especie}`}
                             onPointerEnter={escanear}
                             onFocus={escanear}
-                            onPointerLeave={() => setCoord(COORD_PADRAO)}
-                            onBlur={() => setCoord(COORD_PADRAO)}
+                            onPointerLeave={() => setCoord(coordPadrao())}
+                            onBlur={() => setCoord(coordPadrao())}
                             onClick={e => {
                                 e.stopPropagation();
-                                setCoord(`SALTO HIPERESPACIAL // ${p.codigo}`);
+                                setCoord(`${tr('SALTO HIPERESPACIAL', 'HYPERSPACE JUMP')} // ${p.codigo}`);
                                 aoEscolher(p);
                             }}
                         >
@@ -112,8 +113,8 @@ export default function MapaGalaxia({ planetaSelecionado, aoEscolher }) {
                             <span className="planeta-marcador__etiqueta">
                                 <strong>
                                     {p.planeta}
-                                    {p.novo && <em className="planeta-marcador__novo">NOVO</em>}
-                                    {p.secreto && <em className="planeta-marcador__secreto">SECRETO</em>}
+                                    {p.novo && <em className="planeta-marcador__novo">{tr('NOVO', 'NEW')}</em>}
+                                    {p.secreto && <em className="planeta-marcador__secreto">{tr('SECRETO', 'SECRET')}</em>}
                                 </strong>
                                 <small>{p.codigo}</small>
                             </span>
@@ -124,18 +125,18 @@ export default function MapaGalaxia({ planetaSelecionado, aoEscolher }) {
 
             <div className="galaxia-hud-rodape">
                 <span>
-                    SISTEMAS DETECTADOS: {String(planetas.length - secretos).padStart(2, '0')} MUNDOS DO QUICKSTART
-                    {secretos > 0 && ` + ${String(secretos).padStart(2, '0')} SECRETO`}
+                    {tr('SISTEMAS DETECTADOS', 'SYSTEMS DETECTED')}: {String(planetas.length - secretos).padStart(2, '0')} {tr('MUNDOS DO QUICKSTART', 'QUICKSTART WORLDS')}
+                    {secretos > 0 && ` + ${String(secretos).padStart(2, '0')} ${tr('SECRETO', 'SECRET')}`}
                 </span>
-                <div className="galaxia-controles" aria-label="Controles do mapa">
-                    <button type="button" className="galaxia-btn-reset galaxia-btn-zoom" aria-label="Diminuir zoom" onClick={() => motorRef.current?.zoomMenos()}>
+                <div className="galaxia-controles" aria-label={tr('Controles do mapa', 'Map controls')}>
+                    <button type="button" className="galaxia-btn-reset galaxia-btn-zoom" aria-label={tr('Diminuir zoom', 'Zoom out')} onClick={() => motorRef.current?.zoomMenos()}>
                         −
                     </button>
-                    <button type="button" className="galaxia-btn-reset galaxia-btn-zoom" aria-label="Aumentar zoom" onClick={() => motorRef.current?.zoomMais()}>
+                    <button type="button" className="galaxia-btn-reset galaxia-btn-zoom" aria-label={tr('Aumentar zoom', 'Zoom in')} onClick={() => motorRef.current?.zoomMais()}>
                         +
                     </button>
                     <button type="button" className="galaxia-btn-reset" onClick={() => motorRef.current?.centralizar()}>
-                        CENTRALIZAR ÓRBITA
+                        {tr('CENTRALIZAR ÓRBITA', 'CENTER ORBIT')}
                     </button>
                 </div>
             </div>

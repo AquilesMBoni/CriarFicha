@@ -47,16 +47,19 @@
 .parallax-carta-ceu {
     position: absolute;
     inset: 0;
-    z-index: 1;
+    /* Acima da estação (z 2): em telas ultralargas ela cobre quase todo o céu */
+    z-index: 3;
     pointer-events: none;
     will-change: transform;
 }
 
 .carta-sumo-escondida--ceu {
-    top: 31%;
-    left: 7%;
-    --carta-largura: 15px;
-    --carta-opacidade: .62;
+    /* Bem no alto: em telas 16:9 a estação espacial (camada da frente) sobe e
+       cobria a carta quando ela ficava a 31% da altura */
+    top: 13%;
+    left: 9%;
+    --carta-largura: 18px;
+    --carta-opacidade: .72;
 }
 
 /* 2. Início — flutuando entre as bolhas da Man of Action */

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { dividirParagrafos } from '@/lib/texto';
+import { tr } from '@/lib/idioma';
 
 /** Texto longo dividido em parágrafos. */
 export default function Paragrafos({ texto, className }) {
@@ -44,8 +45,8 @@ export function TextoExpansivel({ texto, className = '' }) {
                 </div>
             </div>
             <span className="texto-expansivel__dica" aria-hidden="true">
-                <span className="dica-mouse">+ PASSE O MOUSE PARA LER TUDO</span>
-                <span className="dica-toque">{aberto ? '− TOQUE PARA RECOLHER' : '+ TOQUE PARA LER TUDO'}</span>
+                <span className="dica-mouse">{tr('+ PASSE O MOUSE PARA LER TUDO', '+ HOVER TO READ IT ALL')}</span>
+                <span className="dica-toque">{aberto ? tr('− TOQUE PARA RECOLHER', '− TAP TO COLLAPSE') : tr('+ TOQUE PARA LER TUDO', '+ TAP TO READ IT ALL')}</span>
             </span>
         </div>
     );

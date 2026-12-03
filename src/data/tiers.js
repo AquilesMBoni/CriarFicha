@@ -4,7 +4,9 @@
    de referência da Hero Sheet como "em breve".
 ========================================================= */
 
-export const DADOS_TIERS = {
+import { aoTrocarIdioma } from '@/lib/idioma';
+
+const DADOS_TIERS_PT = {
     E: {
         id: 'E',
         titulo: 'Tier E',
@@ -88,6 +90,64 @@ export const DADOS_TIERS = {
         descricao: 'O ápice cósmico do universo de Ben 10 (Cosmic Legends no Core Rulebook), concedendo Tier Bonus +5 e acesso a Aptidões Evolutivas de Grau 5. Os parâmetros completos serão adicionados em breve.'
     }
 };
+
+/* Inglês: mesmos números, textos do livro (p. 15–17 e 44–47) */
+const TEXTOS_EN = {
+    E: {
+        titulo: 'Tier E',
+        subtitulo: 'THREATS // QUICKSTART',
+        descricao: 'In the official QuickStart, Tier E is reserved for basic threats (Minions): 1 Action per turn, a 1d6 Tier Die, and no Condition Boxes.\n\nRules for player characters at this level are coming with the Core Rulebook.'
+    },
+    D: {
+        titulo: 'Tier D – Year One',
+        subtitulo: 'OFFICIAL // STARTING HERO',
+        descricao: 'Every new QuickStart Hero starts at Tier D with 30 PAX.\n\nAttributes start at 0 (+1 costs 3 PAX, max +3 not counting Aptitude bonuses), +1 Energy costs 2 PAX, Grade 1 Evolutionary Aptitudes cost the listed amount, Skills 4 PAX, Traits 2 or 4 PAX, and gear its listed cost. The Plumber Badge is free.',
+        regrasExtras: [
+            'Energy 10 + purchased • Defense 12 • Initiative 10 + Agility • Attack Bonus +0 • Tier Die 1d6',
+            "Pick 2 of 4 Archetype Abilities; Creative Uses (Grade 0) of your species' Aptitudes are free",
+            '1 Omni Die (d10) per Episode • 3 Condition Boxes (Tired, Wounded, Defeated) • Hero Points: none, unless from an ability or Trait'
+        ],
+        limiteAptidao: 'Grade 1'
+    },
+    C: {
+        titulo: 'Tier C – Local Hero',
+        subtitulo: 'OFFICIAL // ADVANCEMENT (50 PAX)',
+        descricao: 'The QuickStart only has full rules for Tier D; Tier C values come from the Hero Sheet progression table: 50 total PAX, base Energy 15, base Defense 14, Attack Bonus +1, and Aptitudes up to Grade 2 (Grade 2 abilities arrive with the Core Rulebook).',
+        regrasExtras: [
+            'Values from the Hero Sheet progression table (not detailed in the QuickStart)',
+            'Tier Bonus +2 ("consider +1 per Tier D, +2 per Tier C" — QuickStart)',
+            'Grade 2 Aptitudes and the Tier C Attribute cap will be defined in the Core Rulebook'
+        ],
+        limiteAptidao: 'Grade 2'
+    },
+    B: {
+        titulo: 'Tier B',
+        subtitulo: 'COMING SOON // CORE RULEBOOK',
+        descricao: 'Advanced intermediate scale from the Core Rulebook, granting Tier Bonus +3 and access to Grade 3 Evolutionary Aptitudes. Full parameters will be added with the core book.'
+    },
+    A: {
+        titulo: 'Tier A',
+        subtitulo: 'COMING SOON // CORE RULEBOOK',
+        descricao: 'High-level scale from the Core Rulebook, granting Tier Bonus +4 and access to Grade 4 Evolutionary Aptitudes. Full parameters will be added with the core book.'
+    },
+    S: {
+        titulo: 'Tier S',
+        subtitulo: 'COMING SOON // CORE RULEBOOK',
+        descricao: 'The cosmic peak of the Ben 10 universe (Cosmic Legends in the Core Rulebook), granting Tier Bonus +5 and access to Grade 5 Evolutionary Aptitudes. Full parameters coming soon.'
+    }
+};
+
+const DADOS_TIERS_EN = Object.fromEntries(
+    Object.entries(DADOS_TIERS_PT).map(([id, t]) => {
+        const { limiteAptidao, ...en } = TEXTOS_EN[id];
+        return [id, { ...t, ...en, ...(t.stats && { stats: { ...t.stats, limiteAptidao } }) }];
+    })
+);
+
+export let DADOS_TIERS = DADOS_TIERS_PT;
+aoTrocarIdioma(idioma => {
+    DADOS_TIERS = idioma === 'en' ? DADOS_TIERS_EN : DADOS_TIERS_PT;
+});
 
 /* Tabela de progressão da Hero Sheet (GM Tool). */
 export const TABELA_TIERS = {

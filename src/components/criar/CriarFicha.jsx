@@ -15,6 +15,7 @@ import ModuloTier from './tier/ModuloTier';
 import ModuloOrigem from './origem/ModuloOrigem';
 import ModuloConhecimento from './conhecimento/ModuloConhecimento';
 import ModuloDetalhes from './detalhes/ModuloDetalhes';
+import { tr } from '@/lib/idioma';
 
 const COMPONENTES = {
     tier: ModuloTier,
@@ -27,17 +28,17 @@ const COMPONENTES = {
 function badgeDoModulo(id, rascunho, resumo) {
     switch (id) {
         case 'tier':
-            return rascunho.tier ? `SELECIONADO: ${DADOS_TIERS[rascunho.tier].titulo.toUpperCase()} (${resumo.tier.paxTotal} PAX)` : null;
+            return rascunho.tier ? `${tr('SELECIONADO', 'SELECTED')}: ${DADOS_TIERS[rascunho.tier].titulo.toUpperCase()} (${resumo.tier.paxTotal} PAX)` : null;
         case 'origem':
             if (!resumo.planeta) return null;
-            return `${rascunho.origem.confirmada ? 'ORIGEM' : 'EM ANDAMENTO'}: ${resumo.planeta.especieCurta} • ${resumo.arquetipo.nome.toUpperCase()}`;
+            return `${rascunho.origem.confirmada ? tr('ORIGEM', 'ORIGIN') : tr('EM ANDAMENTO', 'IN PROGRESS')}: ${resumo.planeta.especieCurta} • ${resumo.arquetipo.nome.toUpperCase()}`;
         case 'conhecimento': {
             const c = rascunho.conhecimentos.length;
             const t = rascunho.tracos.length;
-            return c || t ? `${c} CONHECIMENTO${c === 1 ? '' : 'S'} • ${t} TRAÇO${t === 1 ? '' : 'S'}` : null;
+            return c || t ? tr(`${c} CONHECIMENTO${c === 1 ? '' : 'S'} • ${t} TRAÇO${t === 1 ? '' : 'S'}`, `${c} SKILL${c === 1 ? '' : 'S'} • ${t} TRAIT${t === 1 ? '' : 'S'}`) : null;
         }
         case 'detalhes':
-            return rascunho.detalhes.heroName.trim() ? `HERÓI: ${rascunho.detalhes.heroName.trim().toUpperCase()}` : null;
+            return rascunho.detalhes.heroName.trim() ? `${tr('HERÓI', 'HERO')}: ${rascunho.detalhes.heroName.trim().toUpperCase()}` : null;
         default:
             return null;
     }
@@ -188,8 +189,8 @@ export default function CriarFicha() {
 
             <main className="criar-main">
                 <div className={`criar-cabecalho${ativo ? ' oculto' : ''}`} ref={cabecalhoRef}>
-                    <h1>Criar Ficha</h1>
-                    <p>ESCOLHA AS ETAPAS ABAIXO PARA CONSTRUIR SEU PERSONAGEM</p>
+                    <h1>{tr('Criar Ficha', 'Create Sheet')}</h1>
+                    <p>{tr('ESCOLHA AS ETAPAS ABAIXO PARA CONSTRUIR SEU PERSONAGEM', 'CHOOSE THE STEPS BELOW TO BUILD YOUR CHARACTER')}</p>
 
                     {hidratado && (
                         <div className="criar-progresso">
@@ -197,7 +198,7 @@ export default function CriarFicha() {
                                 <span style={{ width: `${(concluidos / MODULOS.length) * 100}%` }} />
                             </div>
                             <span className="criar-progresso__texto">
-                                {concluidos}/{MODULOS.length} MÓDULOS • {resumo.paxDisponivel} DE {resumo.tier.paxTotal} PAX DISPONÍVEIS
+                                {tr(`${concluidos}/${MODULOS.length} MÓDULOS • ${resumo.paxDisponivel} DE ${resumo.tier.paxTotal} PAX DISPONÍVEIS`, `${concluidos}/${MODULOS.length} MODULES • ${resumo.paxDisponivel} OF ${resumo.tier.paxTotal} PAX AVAILABLE`)}
                             </span>
                             {(concluidos > 0 || resumo.planeta) && (
                                 <button
@@ -213,14 +214,14 @@ export default function CriarFicha() {
                                         resetarRascunho();
                                     }}
                                 >
-                                    {confirmarReset ? 'CLIQUE DE NOVO PARA APAGAR' : '↺ RECOMEÇAR FICHA'}
+                                    {confirmarReset ? tr('CLIQUE DE NOVO PARA APAGAR', 'CLICK AGAIN TO ERASE') : tr('↺ RECOMEÇAR FICHA', '↺ RESTART SHEET')}
                                 </button>
                             )}
                         </div>
                     )}
                 </div>
 
-                <section className={`cartoes-grade${ativo ? ' oculto' : ''}`} aria-label="Etapas da ficha">
+                <section className={`cartoes-grade${ativo ? ' oculto' : ''}`} aria-label={tr('Etapas da ficha', 'Sheet steps')}>
                     {MODULOS.map((m, i) => (
                         <CartaoEtapa
                             key={m.id}
@@ -239,10 +240,10 @@ export default function CriarFicha() {
                         <>
                             <div className="aba-expandida__topo">
                                 <button type="button" className="botao-voltar-hub" onClick={fechar}>
-                                    ← VOLTAR AOS MÓDULOS
+                                    {tr('← VOLTAR AOS MÓDULOS', '← BACK TO MODULES')}
                                 </button>
                                 <StepperModulos ativo={ativo} aoTrocar={trocar} />
-                                {ativo !== 'tier' ? <PaxHud /> : <span className="aba-expandida__status">MÓDULO ATIVO // {obterModulo(ativo).titulo.toUpperCase()}</span>}
+                                {ativo !== 'tier' ? <PaxHud /> : <span className="aba-expandida__status">{tr('MÓDULO ATIVO', 'ACTIVE MODULE')} // {obterModulo(ativo).titulo.toUpperCase()}</span>}
                             </div>
 
                             <div className="aba-conteudo ativo" data-conteudo={ativo} key={ativo}>

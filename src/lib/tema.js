@@ -32,15 +32,20 @@ export const ehAlbedo = () => temaAtual() === 'albedo';
 export function aplicarTema(tema) {
     if (typeof document === 'undefined') return;
     document.documentElement.dataset.tema = tema;
+    /* Só nesta aba: toda visita nova começa no Omnitrix normal (o Albedo é segredo) */
     try {
-        localStorage.setItem(CHAVE_TEMA, tema);
+        if (tema === 'albedo') sessionStorage.setItem(CHAVE_TEMA, tema);
+        else sessionStorage.removeItem(CHAVE_TEMA);
     } catch {
         /* armazenamento indisponível (modo privado): só não persiste */
     }
 }
 
-/* Script inline que roda antes da pintura e evita o "piscar" verde ao recarregar no Albedo */
-export const SCRIPT_TEMA_INICIAL = `try{if(localStorage.getItem('${CHAVE_TEMA}')==='albedo')document.documentElement.dataset.tema='albedo'}catch(e){}`;
+/*
+ * Script inline que roda antes da pintura e evita o "piscar" verde ao recarregar no Albedo.
+ * Também apaga a chave antiga do localStorage, que fazia o site sempre abrir no Albedo.
+ */
+export const SCRIPT_TEMA_INICIAL = `try{localStorage.removeItem('${CHAVE_TEMA}');if(sessionStorage.getItem('${CHAVE_TEMA}')==='albedo')document.documentElement.dataset.tema='albedo'}catch(e){}`;
 
 function rgbParaHsl(r, g, b) {
     r /= 255;

@@ -6,6 +6,7 @@ import ModelViewer from '@/components/ui/ModelViewer';
 import TituloBolhas from '@/components/ui/TituloBolhas';
 import { useRevelarAoRolar } from '@/components/ui/useRevelarAoRolar';
 import { animarSequencia, criarControladorCanvas } from '@/lib/efeitos/bolhas';
+import { tr } from '@/lib/idioma';
 
 export default function HeroBeyond() {
     const secaoRef = useRef(null);
@@ -31,22 +32,22 @@ export default function HeroBeyond() {
             <canvas ref={canvasRef} className="canvas-bolhas-secao" aria-hidden="true" />
 
             <div className="hero-beyond__conteudo">
-                <TituloBolhas ref={tituloRef} as="h1" texto="Sua Lenda" />
+                <TituloBolhas ref={tituloRef} as="h1" texto={tr('Sua Lenda', 'Your Legend')} />
 
                 <p className="hero-beyond__descricao">
-                    O RPG oficial de Ben 10 é um jogo de mesa de fantasia científica criado pela{' '}
+                    {tr('O RPG oficial de Ben 10 é um jogo de mesa de fantasia científica criado pela', 'The official Ben 10 RPG is a science-fantasy tabletop game created by')}{' '}
                     <a href="https://d20culture.com.br/#d20-midia" target="_blank" rel="noopener noreferrer">
                         D20 Culture
                     </a>{' '}
-                    em parceria com a{' '}
+                    {tr('em parceria com a', 'in partnership with')}{' '}
                     <a href="https://wbdforbrands.com.br/portfolio/" target="_blank" rel="noopener noreferrer">
                         Warner Bros. Discovery
                     </a>
-                    . Crie seu personagem, descubra seus poderes e construa sua própria aventura.
+                    {tr('. Crie seu personagem, descubra seus poderes e construa sua própria aventura.', '. Create your character, discover your powers, and build your own adventure.')}
                 </p>
 
                 <Link className="botao-criar" href="/criar-fichas/">
-                    Crie sua ficha
+                    {tr('Crie sua ficha', 'Create your sheet')}
                     <span>↗</span>
                 </Link>
             </div>
@@ -54,14 +55,14 @@ export default function HeroBeyond() {
             <div className="hero-beyond__modelo">
                 <ModelViewer
                     src="/modelos_3d/GameCase2.glb"
-                    alt="Case de jogo Ben 10 Beyond em 3D"
+                    alt={tr('Case de jogo Ben 10 Beyond em 3D', 'Ben 10 Beyond game case in 3D')}
                     rotacao="18deg"
                     exposure="1"
                     environment-image="neutral"
                     interaction-prompt="auto"
                     loading="lazy"
                 />
-                <span className="modelo-legenda">INTERAJA COM O MODELO</span>
+                <span className="modelo-legenda">{tr('INTERAJA COM O MODELO', 'INTERACT WITH THE MODEL')}</span>
             </div>
         </section>
     );

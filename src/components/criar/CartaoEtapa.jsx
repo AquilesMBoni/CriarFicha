@@ -1,6 +1,7 @@
 'use client';
 
 import { forwardRef } from 'react';
+import { tr } from '@/lib/idioma';
 
 /** Cartão HUD de um módulo no hub, com inclinação 3D seguindo o mouse. */
 const CartaoEtapa = forwardRef(function CartaoEtapa({ modulo, badge, concluido, bloqueado, aoAbrir, aoHover }, ref) {
@@ -46,13 +47,13 @@ const CartaoEtapa = forwardRef(function CartaoEtapa({ modulo, badge, concluido, 
             <div className="cartao-etapa__conteudo">
                 <span className="cartao-etapa__numero">
                     {modulo.numero}
-                    {concluido && <span className="cartao-etapa__check"> ✓ CONCLUÍDO</span>}
+                    {concluido && <span className="cartao-etapa__check"> ✓ {tr('CONCLUÍDO', 'DONE')}</span>}
                 </span>
                 <div className="cartao-etapa__icone">{modulo.icone}</div>
                 <h2>{modulo.titulo}</h2>
                 <p>{modulo.descricao}</p>
                 {badge && <span className="cartao-badge-salvo">{badge}</span>}
-                <span className="cartao-etapa__acao">{concluido ? 'REVISAR >' : 'CLIQUE PARA INICIAR >'}</span>
+                <span className="cartao-etapa__acao">{concluido ? tr('REVISAR >', 'REVIEW >') : tr('CLIQUE PARA INICIAR >', 'CLICK TO START >')}</span>
             </div>
         </article>
     );
