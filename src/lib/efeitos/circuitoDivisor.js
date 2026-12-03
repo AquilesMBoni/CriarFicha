@@ -2,6 +2,7 @@
    DIVISOR DE CIRCUITO ENTRE AS SESSÕES DO DOSSIÊ
 ========================================================= */
 import { prefereMenosMovimento } from '@/lib/movimento';
+import { corTema, corTemaHex } from '@/lib/tema';
 
 export function iniciarDivisorCircuito(canvas, semente = 0) {
     const ctx = canvas.getContext('2d');
@@ -54,13 +55,13 @@ export function iniciarDivisorCircuito(canvas, semente = 0) {
     function desenhar(tempo) {
         const t = tempo * 0.001;
         ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = 'rgba(185, 255, 53, 0.22)';
+        ctx.fillStyle = corTema(185, 255, 53, 0.22);
         for (const p of pontos) ctx.fillRect(p.x, p.y, 1.5, 1.5);
 
         for (const tr of trilhas) {
             ctx.save();
-            ctx.strokeStyle = 'rgba(140, 235, 45, 0.42)';
-            ctx.shadowColor = '#9dff2e';
+            ctx.strokeStyle = corTema(140, 235, 45, 0.42);
+            ctx.shadowColor = corTemaHex('#9dff2e');
             ctx.shadowBlur = 8;
             ctx.lineWidth = 2;
             ctx.lineCap = 'round';
@@ -74,13 +75,13 @@ export function iniciarDivisorCircuito(canvas, semente = 0) {
             ctx.beginPath();
             ctx.arc(fim.x, fim.y, 3.6, 0, Math.PI * 2);
             if (tr.anel) {
-                ctx.fillStyle = '#050a05';
+                ctx.fillStyle = corTemaHex('#050a05');
                 ctx.fill();
-                ctx.strokeStyle = '#b9ff35';
+                ctx.strokeStyle = corTemaHex('#b9ff35');
                 ctx.lineWidth = 1.8;
                 ctx.stroke();
             } else {
-                ctx.fillStyle = '#b9ff35';
+                ctx.fillStyle = corTemaHex('#b9ff35');
                 ctx.fill();
             }
 
@@ -91,7 +92,7 @@ export function iniciarDivisorCircuito(canvas, semente = 0) {
                 const local = pos - s;
                 const a = tr.pts[s];
                 const b = tr.pts[s + 1];
-                ctx.fillStyle = '#eaffb8';
+                ctx.fillStyle = corTemaHex('#eaffb8');
                 ctx.shadowBlur = 12;
                 ctx.beginPath();
                 ctx.arc(a.x + (b.x - a.x) * local, a.y + (b.y - a.y) * local, 2.6, 0, Math.PI * 2);

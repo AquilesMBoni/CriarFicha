@@ -28,6 +28,7 @@ export const PLANETAS = [
             atmosfera: { cor: '#6fc3ff', forca: 0.9 }
         },
         imagemEspecie: '/img/racas/Humano.webp',
+        imagemEspecieAlbedo: '/img/racas/Humano_Albedo.webp',
         designacao: 'FORMA BASE // HUMANO'
     },
     {
@@ -53,6 +54,7 @@ export const PLANETAS = [
             luz: { cor: '#e6f7ff', intensidade: 1.5 }
         },
         imagemEspecie: '/img/racas/Necrofigiano.webp',
+        imagemEspecieAlbedo: '/img/racas/Necrofigiano_Albedo.webp',
         designacao: 'FORMA BASE // NECROFRIGIANO'
     },
     {
@@ -75,6 +77,7 @@ export const PLANETAS = [
             atmosfera: { cor: '#ff9b64', forca: 0.7 }
         },
         imagemEspecie: '/img/racas/Tetramando.webp',
+        imagemEspecieAlbedo: '/img/racas/Tetramando_Albedo.webp',
         designacao: 'FORMA BASE // TETRAMANDO'
     },
     {
@@ -100,6 +103,7 @@ export const PLANETAS = [
             luz: { cor: '#ffd2a0', intensidade: 1.3 }
         },
         imagemEspecie: '/img/racas/Pyronita.webp',
+        imagemEspecieAlbedo: '/img/racas/Pyronita_Albedo.webp',
         designacao: 'FORMA BASE // PYRONITA'
     },
     {
@@ -126,6 +130,7 @@ export const PLANETAS = [
             exposicao: 1.0
         },
         imagemEspecie: '/img/racas/Kinecelerano.webp',
+        imagemEspecieAlbedo: '/img/racas/Kinecelerano_Albedo.webp',
         designacao: 'FORMA BASE // KINECELERANO'
     },
     {
@@ -148,6 +153,7 @@ export const PLANETAS = [
             atmosfera: { cor: '#7ce850', forca: 0.75 }
         },
         imagemEspecie: '/img/racas/Galvaniano.webp',
+        imagemEspecieAlbedo: '/img/racas/Galvaniano_Albedo.webp',
         designacao: 'FORMA BASE // GALVANIANO'
     },
     {
@@ -178,12 +184,18 @@ export const PLANETAS = [
             ]
         },
         imagemEspecie: '/img/racas/Auguraviano.webp',
+        imagemEspecieAlbedo: '/img/racas/Auguraviano_Albedo.webp',
         designacao: 'FORMA BASE // AUGURAVIANO (CLADO SPURIAN)'
     }
 ];
 
 export function obterPlaneta(id) {
     return PLANETAS.find(p => p.id === id) || null;
+}
+
+/* Imagem da espécie conforme o tema: no modo Albedo usa a versão do Albedo, quando existir. */
+export function imagemEspecieDoTema(planeta, modoAlbedo) {
+    return (modoAlbedo && planeta?.imagemEspecieAlbedo) || planeta?.imagemEspecie || null;
 }
 
 /* Todas as imagens usadas no módulo Origem (pré-carregadas na viagem espacial). */

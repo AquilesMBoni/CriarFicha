@@ -171,7 +171,7 @@
         padding: 25px;
 
         border-radius: 12px;
-        background: rgba(3, 20, 2, .22);
+        background: hsl(calc(var(--tema-h) + 35.9deg * var(--tema-k)) 81.8% 4.3% / .22);
     }
 
     .man_conteudo h2 {

@@ -87,7 +87,7 @@ export default function FichasPagina() {
                             guardadas até você fechar esta aba.
                         </p>
                         <div className="fichas-vazio__botoes">
-                            <Link href="/criar-fichas/" className="tier-botao-selecionar" style={{ '--tier-cor': '#b9ff35' }}>
+                            <Link href="/criar-fichas/" className="tier-botao-selecionar" style={{ '--tier-cor': 'var(--verde-claro)' }}>
                                 IR PARA CRIAR FICHAS
                             </Link>
                             <button type="button" className="botao-hud-secundario" onClick={exemplos}>
@@ -116,7 +116,7 @@ export default function FichasPagina() {
                                 <small>Os campos continuam editáveis aqui e dentro do PDF baixado. Suas edições ficam salvas nesta sessão.</small>
                             </div>
                             <div className="ficha-acoes-barra__botoes">
-                                <button type="button" className="tier-botao-selecionar" style={{ '--tier-cor': '#b9ff35' }} onClick={baixarPdf} disabled={gerando}>
+                                <button type="button" className="tier-botao-selecionar" style={{ '--tier-cor': 'var(--verde-claro)' }} onClick={baixarPdf} disabled={gerando}>
                                     {gerando ? 'GERANDO PDF EDITÁVEL...' : '⬇ BAIXAR PDF EDITÁVEL (2 PÁGINAS)'}
                                 </button>
                                 <button

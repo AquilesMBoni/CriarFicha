@@ -3,11 +3,38 @@
    CONFIGURAÇÕES GERAIS
 ========================= */
 
+/*
+ * TEMA DE CORES
+ * Todas as cores esverdeadas do site são escritas como
+ *   hsl(calc(var(--tema-h) + Δ * var(--tema-k)) S% L%)
+ * onde Δ é a distância de matiz até o neon (#b9ff35, matiz 80.8°).
+ * - Tema normal (Ben):   --tema-h: 80.8deg e --tema-k: 1  → cores originais, idênticas.
+ * - Tema Albedo:         --tema-h: 0deg e --tema-k: -0.12 → o neon vira #FF3131 e os
+ *   verdes escuros viram vinho (≈ #6E0D15), mantendo saturação e brilho de cada cor.
+ * O [data-tema] também permite forçar um tema num elemento só (ex.: o flash vermelho).
+ */
+:root,
+[data-tema='normal'] {
+    --tema-h: 80.8deg;
+    --tema-k: 1;
+}
+
+html[data-tema='albedo'],
+[data-tema='albedo'] {
+    --tema-h: 0deg;
+    --tema-k: -0.12;
+}
+
+:root,
+[data-tema] {
+    --neon-hsl: var(--tema-h) 100% 60.4%;
+}
+
 :root {
-    --verde: #8acb38;
-    --verde-claro: #b9ff35;
-    --verde-escuro: #176b0b;
-    --preto: #050805;
+    --verde:hsl(calc(var(--tema-h) + 5.7deg * var(--tema-k)) 58.6% 50.8%);
+    --verde-claro: hsl(var(--neon-hsl));
+    --verde-escuro: hsl(calc(var(--tema-h) + 31.7deg * var(--tema-k)) 81.4% 23.1%);
+    --preto: hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 23.1% 2.5%);
 
     --fonte-titulo: 'Grobold', sans-serif;
     --fonte-texto: 'Galpon', Arial, sans-serif;
@@ -106,10 +133,10 @@ a {
 
     background: radial-gradient(
         circle at 50% 115px,
-        #f4ffd9 0%,
-        #b9ff35 26%,
-        #55d600 62%,
-        #176b0b 100%
+        hsl(calc(var(--tema-h) + -3.4deg * var(--tema-k)) 100% 92.5%) 0%,
+        hsl(var(--neon-hsl)) 26%,
+        hsl(calc(var(--tema-h) + 15.4deg * var(--tema-k)) 100% 42%) 62%,
+        hsl(calc(var(--tema-h) + 31.7deg * var(--tema-k)) 81.4% 23.1%) 100%
     );
 
     opacity: 0;
@@ -132,5 +159,82 @@ a {
     opacity: 0;
     clip-path: circle(150% at 50% 115px);
     pointer-events: none;
+}
+
+/* =========================
+   MODO SECRETO (ALBEDO): PULSOS DO FLASH
+   Mesmo efeito da troca de página, mas sem navegar: o círculo se
+   expande a partir do relógio (no centro da tela) e se dissipa.
+   O último pulso usa data-tema do tema novo (vermelho ao entrar no Albedo).
+========================= */
+.omnitrix-flash.pulso {
+    background: radial-gradient(
+        circle at 50% 50%,
+        hsl(calc(var(--tema-h) + -3.4deg * var(--tema-k)) 100% 92.5%) 0%,
+        hsl(var(--neon-hsl)) 26%,
+        hsl(calc(var(--tema-h) + 15.4deg * var(--tema-k)) 100% 42%) 62%,
+        hsl(calc(var(--tema-h) + 31.7deg * var(--tema-k)) 81.4% 23.1%) 100%
+    );
+    pointer-events: auto;
+    transition: none;
+    animation: omnitrix-pulso var(--pulso-duracao, 0.72s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.omnitrix-flash.pulso.final {
+    --pulso-duracao: 1.5s;
+    animation-name: omnitrix-pulso-final;
+}
+
+@keyframes omnitrix-pulso {
+    0% { opacity: 1; clip-path: circle(0% at 50% 50%); }
+    42% { opacity: 1; clip-path: circle(150% at 50% 50%); }
+    100% { opacity: 0; clip-path: circle(150% at 50% 50%); }
+}
+
+/* Pulso final: cobre a tela por mais tempo para esconder a troca de tema */
+@keyframes omnitrix-pulso-final {
+    0% { opacity: 1; clip-path: circle(0% at 50% 50%); }
+    22% { opacity: 1; clip-path: circle(150% at 50% 50%); }
+    55% { opacity: 1; clip-path: circle(150% at 50% 50%); }
+    100% { opacity: 0; clip-path: circle(150% at 50% 50%); }
+}
+
+/* Durante o modo secreto o relógio fica acima do flash, no centro da tela */
+.header.header-segredo {
+    z-index: 100000;
+    background: none;
+}
+
+.omnitrix-menu.ativo.centro {
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(480px, 88vmin);
+    height: min(480px, 88vmin);
+    transition:
+        top 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Volta suave do centro para o topo antes de fechar */
+.omnitrix-menu.ativo.retornando {
+    transition:
+        top 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.omnitrix-menu.centro .omnitrix-fechar,
+.omnitrix-menu.retornando .omnitrix-fechar {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .omnitrix-flash.pulso {
+        --pulso-duracao: 0.5s;
+    }
 }
 

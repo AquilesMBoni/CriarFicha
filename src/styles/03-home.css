@@ -58,13 +58,13 @@
     user-select: none;
     will-change: transform;
 
-    -webkit-text-stroke: 2px #071205;
+    -webkit-text-stroke: 2px hsl(calc(var(--tema-h) + 30deg * var(--tema-k)) 56.5% 4.5%);
     paint-order: stroke fill;
     text-shadow:
-        0 5px 0 #071205,
+        0 5px 0 hsl(calc(var(--tema-h) + 30deg * var(--tema-k)) 56.5% 4.5%),
         0 10px 26px rgba(0, 0, 0, 0.95),
-        0 0 28px rgba(185, 255, 53, 0.65),
-        0 0 54px rgba(138, 203, 56, 0.4);
+        0 0 28px hsl(var(--neon-hsl) / 0.65),
+        0 0 54px hsl(calc(var(--tema-h) + 5.7deg * var(--tema-k)) 58.6% 50.8% / 0.4);
 }
 
 .titulo-letra {
@@ -147,7 +147,7 @@
     background: linear-gradient(
         180deg,
         transparent 0%,
-        rgba(5, 8, 5, 0.72) 62%,
+        hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 23.1% 2.5% / 0.72) 62%,
         var(--preto) 100%
     );
 }
@@ -207,14 +207,14 @@
     background:
         radial-gradient(
             ellipse at 78% 48%,
-            rgba(45, 116, 16, .2),
+            hsl(calc(var(--tema-h) + 21.8deg * var(--tema-k)) 75.8% 25.9% / .2),
             transparent 42%
         ),
         linear-gradient(
             135deg,
-            #050805,
-            #101a0b 60%,
-            #050805
+            hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 23.1% 2.5%),
+            hsl(calc(var(--tema-h) + 19.2deg * var(--tema-k)) 40.5% 7.3%) 60%,
+            hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 23.1% 2.5%)
         );
 }
 
@@ -271,7 +271,7 @@
     max-width: 650px;
     margin-top: 32px;
 
-    color: #e4efd9;
+    color: hsl(calc(var(--tema-h) + 9.2deg * var(--tema-k)) 40.7% 89.4%);
     font-size: clamp(18px, 1.65vw, 24px);
     line-height: 1.65;
 }
@@ -299,7 +299,7 @@
 
     border-radius: 34px 34px 34px 0;
 
-    color: #081006;
+    color: hsl(calc(var(--tema-h) + 27.2deg * var(--tema-k)) 45.5% 4.3%);
     background: var(--verde-claro);
 
     font-size: 21px;
@@ -313,8 +313,8 @@
 
 .botao-criar:hover {
     transform: translateY(-4px);
-    background: #d0ff72;
-    box-shadow: 0 10px 30px rgba(142, 255, 41, .22);
+    background: hsl(calc(var(--tema-h) + -0.8deg * var(--tema-k)) 100% 72.4%);
+    box-shadow: 0 10px 30px hsl(calc(var(--tema-h) + 10.9deg * var(--tema-k)) 100% 58% / .22);
 }
 
 .botao-criar span {
@@ -347,7 +347,7 @@
     left: 50%;
     transform: translateX(-50%);
 
-    color: rgba(185, 255, 53, .75);
+    color: hsl(var(--neon-hsl) / .75);
     font-size: 11.5px;
     letter-spacing: .16em;
     white-space: nowrap;
@@ -382,9 +382,9 @@
 
     background: linear-gradient(
         to bottom,
-        #176900,
-        #39a900,
-        #70d000
+        hsl(calc(var(--tema-h) + 26.1deg * var(--tema-k)) 100% 20.6%),
+        hsl(calc(var(--tema-h) + 19deg * var(--tema-k)) 100% 33.1%),
+        hsl(calc(var(--tema-h) + 6.9deg * var(--tema-k)) 100% 40.8%)
     );
 
     clip-path: polygon(
@@ -418,7 +418,7 @@
     width: min(50%, 690px);
     padding: 24px;
 
-    color: var(--verde-claro, #8eff29);
+    color: var(--verde-claro, hsl(calc(var(--tema-h) + 10.9deg * var(--tema-k)) 100% 58%));
     text-align: center;
 }
 

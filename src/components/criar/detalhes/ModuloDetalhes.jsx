@@ -113,7 +113,7 @@ export default function ModuloDetalhes({ aoTrocar }) {
             <div className="painel-resumo-final">
                 <div className="resumo-cabecalho">
                     <h3>Síntese do Dossiê do Personagem</h3>
-                    <button type="button" className="tier-botao-selecionar" style={{ '--tier-cor': '#b9ff35' }} onClick={concluir}>
+                    <button type="button" className="tier-botao-selecionar" style={{ '--tier-cor': 'var(--verde-claro)' }} onClick={concluir}>
                         CONCLUIR &amp; GERAR FICHA
                     </button>
                 </div>

@@ -4,7 +4,7 @@
 ========================================================= */
 
 .origem-container {
-    --planeta-destaque: var(--verde-claro, #b9ff35);
+    --planeta-destaque: var(--verde-claro, hsl(var(--neon-hsl)));
     width: 100%;
     min-height: 66vh;
     color: #fff;
@@ -29,14 +29,14 @@
     height: clamp(580px, 74vh, 880px);
     min-height: 580px;
     overflow: hidden;
-    border: 1.5px solid rgba(185, 255, 53, .48);
+    border: 1.5px solid hsl(var(--neon-hsl) / .48);
     border-radius: 26px;
     background:
-        radial-gradient(ellipse at 50% 48%, rgba(22, 46, 24, .54), transparent 48%),
-        radial-gradient(circle at 50% 50%, #071009 0%, #020503 68%, #010201 100%);
+        radial-gradient(ellipse at 50% 48%, hsl(calc(var(--tema-h) + 44.2deg * var(--tema-k)) 35.3% 13.3% / .54), transparent 48%),
+        radial-gradient(circle at 50% 50%, hsl(calc(var(--tema-h) + 52.5deg * var(--tema-k)) 39.1% 4.5%) 0%, hsl(calc(var(--tema-h) + 59.2deg * var(--tema-k)) 42.9% 1.4%) 68%, hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 33.3% 0.6%) 100%);
     box-shadow:
         inset 0 0 70px rgba(0, 0, 0, .86),
-        0 0 30px rgba(185, 255, 53, .13);
+        0 0 30px hsl(var(--neon-hsl) / .13);
     cursor: grab;
     user-select: none;
     touch-action: none;
@@ -91,21 +91,21 @@
     min-height: 40px;
     max-width: 100%;
     padding: 8px 18px;
-    border: 1px solid rgba(185, 255, 53, .58);
+    border: 1px solid hsl(var(--neon-hsl) / .58);
     border-radius: 999px;
-    background: rgba(2, 8, 4, .86);
-    color: var(--verde-claro, #b9ff35);
+    background: hsl(calc(var(--tema-h) + 59.2deg * var(--tema-k)) 60% 2% / .86);
+    color: var(--verde-claro, hsl(var(--neon-hsl)));
     font-size: 14px;
     font-weight: 800;
     letter-spacing: .13em;
     line-height: 1.3;
-    box-shadow: 0 0 16px rgba(185, 255, 53, .2);
+    box-shadow: 0 0 16px hsl(var(--neon-hsl) / .2);
     backdrop-filter: blur(8px);
 }
 
 .galaxia-hud-topo p {
     max-width: min(820px, 92%);
-    color: #d7e7d0;
+    color: hsl(calc(var(--tema-h) + 20.9deg * var(--tema-k)) 32.4% 86.1%);
     font-family: var(--fonte-texto, Arial, sans-serif);
     font-size: 17px;
     line-height: 1.5;
@@ -122,7 +122,7 @@
 }
 
 .galaxia-hud-rodape > span {
-    color: rgba(185, 255, 53, .84);
+    color: hsl(var(--neon-hsl) / .84);
     font-size: 13px;
     font-weight: 700;
     letter-spacing: .12em;
@@ -141,10 +141,10 @@
 .galaxia-btn-reset {
     min-height: 46px;
     padding: 10px 18px;
-    border: 1px solid rgba(185, 255, 53, .48);
+    border: 1px solid hsl(var(--neon-hsl) / .48);
     border-radius: 12px;
-    background: rgba(3, 10, 5, .9);
-    color: var(--verde-claro, #b9ff35);
+    background: hsl(calc(var(--tema-h) + 56.3deg * var(--tema-k)) 53.8% 2.5% / .9);
+    color: var(--verde-claro, hsl(var(--neon-hsl)));
     font-family: var(--fonte-texto, Arial, sans-serif);
     font-size: 13px;
     font-weight: 800;
@@ -156,9 +156,9 @@
 
 .galaxia-btn-reset:hover,
 .galaxia-btn-reset:focus-visible {
-    border-color: var(--verde-claro, #b9ff35);
-    background: var(--verde-claro, #b9ff35);
-    color: #050805;
+    border-color: var(--verde-claro, hsl(var(--neon-hsl)));
+    background: var(--verde-claro, hsl(var(--neon-hsl)));
+    color: hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 23.1% 2.5%);
     outline: none;
 }
 
@@ -215,10 +215,10 @@
     flex: 0 0 32px;
     border: 1.5px solid rgba(255, 255, 255, .85);
     border-radius: 50%;
-    background: radial-gradient(circle at 32% 28%, #fff 0 5%, var(--planeta-cor, #b9ff35) 35%, #071008 100%);
+    background: radial-gradient(circle at 32% 28%, #fff 0 5%, var(--planeta-cor, hsl(var(--neon-hsl))) 35%, hsl(calc(var(--tema-h) + 45.9deg * var(--tema-k)) 39.1% 4.5%) 100%);
     box-shadow:
-        0 0 16px var(--planeta-cor, #b9ff35),
-        0 0 34px color-mix(in srgb, var(--planeta-cor, #b9ff35) 58%, transparent);
+        0 0 16px var(--planeta-cor, hsl(var(--neon-hsl))),
+        0 0 34px color-mix(in srgb, var(--planeta-cor, hsl(var(--neon-hsl))) 58%, transparent);
     transition: transform .22s ease, box-shadow .22s ease;
 }
 
@@ -227,7 +227,7 @@
     content: "";
     position: absolute;
     inset: -9px;
-    border: 1.5px dashed var(--planeta-cor, #b9ff35);
+    border: 1.5px dashed var(--planeta-cor, hsl(var(--neon-hsl)));
     border-radius: 50%;
     opacity: .7;
     animation: orbitaMarcador 10s linear infinite;
@@ -236,7 +236,7 @@
 .planeta-marcador__orbe::after {
     inset: -16px;
     border-style: solid;
-    border-color: color-mix(in srgb, var(--planeta-cor, #b9ff35) 45%, transparent);
+    border-color: color-mix(in srgb, var(--planeta-cor, hsl(var(--neon-hsl))) 45%, transparent);
     opacity: .32;
     animation-duration: 16s;
     animation-direction: reverse;
@@ -247,8 +247,8 @@
 .planeta-marcador.selecionado .planeta-marcador__orbe {
     transform: scale(1.28);
     box-shadow:
-        0 0 22px var(--planeta-cor, #b9ff35),
-        0 0 48px color-mix(in srgb, var(--planeta-cor, #b9ff35) 70%, transparent);
+        0 0 22px var(--planeta-cor, hsl(var(--neon-hsl))),
+        0 0 48px color-mix(in srgb, var(--planeta-cor, hsl(var(--neon-hsl))) 70%, transparent);
 }
 
 @keyframes orbitaMarcador {
@@ -269,7 +269,7 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
-    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--planeta-cor, #b9ff35) 65%, transparent));
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--planeta-cor, hsl(var(--neon-hsl))) 65%, transparent));
     transition: filter .22s ease;
 }
 
@@ -282,7 +282,7 @@
 .planeta-marcador:hover .planeta-marcador__orbe--imagem img,
 .planeta-marcador:focus-visible .planeta-marcador__orbe--imagem img,
 .planeta-marcador.selecionado .planeta-marcador__orbe--imagem img {
-    filter: drop-shadow(0 0 16px var(--planeta-cor, #b9ff35));
+    filter: drop-shadow(0 0 16px var(--planeta-cor, hsl(var(--neon-hsl))));
 }
 
 .planeta-marcador__etiqueta {
@@ -292,9 +292,9 @@
     gap: 4px;
     max-width: 240px;
     padding: 8px 14px;
-    border: 1px solid color-mix(in srgb, var(--planeta-cor, #b9ff35) 62%, transparent);
+    border: 1px solid color-mix(in srgb, var(--planeta-cor, hsl(var(--neon-hsl))) 62%, transparent);
     border-radius: 10px;
-    background: rgba(2, 7, 4, .88);
+    background: hsl(calc(var(--tema-h) + 63.2deg * var(--tema-k)) 55.6% 1.8% / .88);
     box-shadow: 0 5px 14px rgba(0, 0, 0, .55);
     backdrop-filter: blur(7px);
     white-space: nowrap;
@@ -304,9 +304,9 @@
 .planeta-marcador:hover .planeta-marcador__etiqueta,
 .planeta-marcador:focus-visible .planeta-marcador__etiqueta,
 .planeta-marcador.selecionado .planeta-marcador__etiqueta {
-    border-color: var(--planeta-cor, #b9ff35);
-    background: rgba(5, 14, 7, .96);
-    box-shadow: 0 0 18px color-mix(in srgb, var(--planeta-cor, #b9ff35) 35%, transparent);
+    border-color: var(--planeta-cor, hsl(var(--neon-hsl)));
+    background: hsl(calc(var(--tema-h) + 52.5deg * var(--tema-k)) 47.4% 3.7% / .96);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--planeta-cor, hsl(var(--neon-hsl))) 35%, transparent);
 }
 
 .planeta-marcador__etiqueta strong {
@@ -320,7 +320,7 @@
 }
 
 .planeta-marcador__etiqueta small {
-    color: var(--planeta-cor, #b9ff35);
+    color: var(--planeta-cor, hsl(var(--neon-hsl)));
     font-size: 11.5px;
     font-weight: 800;
     letter-spacing: .12em;
@@ -369,11 +369,11 @@
     height: 110px;
     margin: 8px 0;
     overflow: hidden;
-    border-top: 1px solid rgba(185, 255, 53, .16);
-    border-bottom: 1px solid rgba(185, 255, 53, .16);
+    border-top: 1px solid hsl(var(--neon-hsl) / .16);
+    border-bottom: 1px solid hsl(var(--neon-hsl) / .16);
     border-radius: 18px;
     background:
-        radial-gradient(ellipse at center, rgba(185, 255, 53, .08), rgba(2, 6, 3, .88) 70%);
+        radial-gradient(ellipse at center, hsl(var(--neon-hsl) / .08), hsl(calc(var(--tema-h) + 54.2deg * var(--tema-k)) 50% 1.6% / .88) 70%);
 }
 
 .canvas-circuito-divisor {
@@ -389,20 +389,20 @@
     position: relative;
     z-index: 2;
     padding: 8px 20px;
-    border: 1px solid rgba(185, 255, 53, .52);
+    border: 1px solid hsl(var(--neon-hsl) / .52);
     border-radius: 999px;
-    background: rgba(3, 9, 4, .92);
-    color: var(--verde-claro, #b9ff35);
+    background: hsl(calc(var(--tema-h) + 49.2deg * var(--tema-k)) 50% 2.4% / .92);
+    color: var(--verde-claro, hsl(var(--neon-hsl)));
     font-size: 13px;
     font-weight: 800;
     letter-spacing: .16em;
-    box-shadow: 0 0 18px rgba(185, 255, 53, .18);
+    box-shadow: 0 0 18px hsl(var(--neon-hsl) / .18);
     backdrop-filter: blur(6px);
 }
 
 .arquetipo-intro {
     margin-top: 10px;
-    color: #9fb894;
+    color: hsl(calc(var(--tema-h) + 20.9deg * var(--tema-k)) 20.2% 65.1%);
     font-family: var(--fonte-texto, Arial, sans-serif);
     font-size: 16px;
     line-height: 1.55;
@@ -424,10 +424,10 @@
 .botao-voltar-galaxia {
     min-height: 52px;
     padding: 12px 24px;
-    border: 1.5px solid var(--verde-claro, #b9ff35);
+    border: 1.5px solid var(--verde-claro, hsl(var(--neon-hsl)));
     border-radius: 14px;
-    background: rgba(185, 255, 53, .1);
-    color: var(--verde-claro, #b9ff35);
+    background: hsl(var(--neon-hsl) / .1);
+    color: var(--verde-claro, hsl(var(--neon-hsl)));
     font-family: var(--fonte-texto, Arial, sans-serif);
     font-size: 14.5px;
     font-weight: 800;
@@ -439,15 +439,15 @@
 .botao-voltar-galaxia:hover,
 .botao-voltar-galaxia:focus-visible {
     transform: translateX(-3px);
-    background: var(--verde-claro, #b9ff35);
-    color: #050805;
+    background: var(--verde-claro, hsl(var(--neon-hsl)));
+    color: hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 23.1% 2.5%);
     outline: none;
 }
 
 .planeta-setor-tag,
 .hud-micro-tag {
     display: inline-block;
-    color: var(--verde-claro, #b9ff35);
+    color: var(--verde-claro, hsl(var(--neon-hsl)));
     font-size: 13px;
     font-weight: 800;
     letter-spacing: .15em;
@@ -478,8 +478,8 @@
     padding: clamp(24px, 2.8vw, 34px);
     border: 1px solid color-mix(in srgb, var(--planeta-destaque) 36%, transparent);
     border-radius: 24px;
-    background: linear-gradient(155deg, rgba(12, 24, 11, .93), rgba(3, 7, 4, .97));
-    box-shadow: inset 0 0 25px rgba(185, 255, 53, .035), 0 12px 32px rgba(0, 0, 0, .2);
+    background: linear-gradient(155deg, hsl(calc(var(--tema-h) + 34.6deg * var(--tema-k)) 37.1% 6.9% / .93), hsl(calc(var(--tema-h) + 54.2deg * var(--tema-k)) 40% 2% / .97));
+    box-shadow: inset 0 0 25px hsl(var(--neon-hsl) / .035), 0 12px 32px rgba(0, 0, 0, .2);
 }
 
 .planeta-titulo-box h2,
@@ -504,7 +504,7 @@
     border-radius: 20px;
     background:
         radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--planeta-destaque) 15%, transparent), transparent 47%),
-        radial-gradient(ellipse at center, rgba(16, 31, 18, .55), rgba(2, 5, 3, .98) 72%);
+        radial-gradient(ellipse at center, hsl(calc(var(--tema-h) + 47.2deg * var(--tema-k)) 31.9% 9.2% / .55), hsl(calc(var(--tema-h) + 59.2deg * var(--tema-k)) 42.9% 1.4% / .98) 72%);
 }
 
 .planeta-3d-palco::before {
@@ -562,8 +562,8 @@
 .planeta-esfera-provisoria--terra,
 .planeta-esfera--terra {
     background:
-        radial-gradient(ellipse at 62% 38%, #78c85b 0 12%, transparent 13%),
-        radial-gradient(ellipse at 34% 62%, #a2b75e 0 13%, transparent 14%),
+        radial-gradient(ellipse at 62% 38%, hsl(calc(var(--tema-h) + 23.2deg * var(--tema-k)) 49.8% 57.1%) 0 12%, transparent 13%),
+        radial-gradient(ellipse at 34% 62%, hsl(calc(var(--tema-h) + -6.6deg * var(--tema-k)) 38.2% 54.3%) 0 13%, transparent 14%),
         radial-gradient(ellipse at 48% 43%, #3189bb 0 35%, #0a365f 70%);
 }
 
@@ -605,17 +605,17 @@
 .planeta-esfera-provisoria--galvan-prime,
 .planeta-esfera--galvan-prime {
     background:
-        radial-gradient(circle at 42% 42%, #c9ff9e 0 11%, transparent 12%),
-        repeating-linear-gradient(35deg, rgba(124, 232, 80, .28) 0 6px, transparent 7px 22px),
-        linear-gradient(145deg, #7ce850, #2f6e27 56%, #0c2210);
+        radial-gradient(circle at 42% 42%, hsl(calc(var(--tema-h) + 12.6deg * var(--tema-k)) 100% 81%) 0 11%, transparent 12%),
+        repeating-linear-gradient(35deg, hsl(calc(var(--tema-h) + 21.8deg * var(--tema-k)) 76.8% 61.2% / .28) 0 6px, transparent 7px 22px),
+        linear-gradient(145deg, hsl(calc(var(--tema-h) + 21.8deg * var(--tema-k)) 76.8% 61.2%), hsl(calc(var(--tema-h) + 32.4deg * var(--tema-k)) 47.7% 29.2%) 56%, hsl(calc(var(--tema-h) + 50.1deg * var(--tema-k)) 47.8% 9%));
 }
 
 .planeta-esfera-provisoria--indefinido,
 .planeta-esfera--indefinido {
     background:
         radial-gradient(circle at 38% 36%, #d7d1a6, transparent 20%),
-        repeating-linear-gradient(25deg, rgba(219, 225, 174, .23) 0 7px, transparent 8px 25px),
-        linear-gradient(145deg, #7c8c54, #39452d 55%, #161f18);
+        repeating-linear-gradient(25deg, hsl(calc(var(--tema-h) + -13.7deg * var(--tema-k)) 45.9% 78.2% / .23) 0 7px, transparent 8px 25px),
+        linear-gradient(145deg, hsl(calc(var(--tema-h) + -3.7deg * var(--tema-k)) 25% 43.9%), hsl(calc(var(--tema-h) + 9.2deg * var(--tema-k)) 21.1% 22.4%) 55%, hsl(calc(var(--tema-h) + 52.5deg * var(--tema-k)) 17% 10.4%));
 }
 
 .planeta-esfera-provisoria--classificado,
@@ -642,10 +642,10 @@
     bottom: 14px;
     z-index: 2;
     padding: 6px 12px;
-    border: 1px solid rgba(185, 255, 53, .35);
+    border: 1px solid hsl(var(--neon-hsl) / .35);
     border-radius: 8px;
     background: rgba(0, 0, 0, .76);
-    color: rgba(185, 255, 53, .85);
+    color: hsl(var(--neon-hsl) / .85);
     font-size: 11.5px;
     font-weight: 700;
     letter-spacing: .1em;
@@ -654,7 +654,7 @@
 .planeta-info-inferior p,
 .especie-descricao {
     margin-top: 8px;
-    color: #d9e6d1;
+    color: hsl(calc(var(--tema-h) + 16.3deg * var(--tema-k)) 29.6% 86.1%);
     font-family: var(--fonte-texto, Arial, sans-serif);
     font-size: 18.5px;
     line-height: 1.72;
@@ -669,7 +669,7 @@
     border: 1px solid color-mix(in srgb, var(--planeta-destaque) 48%, transparent);
     border-radius: 999px;
     background: rgba(255, 255, 255, .035);
-    color: #dcebd3;
+    color: hsl(calc(var(--tema-h) + 16.7deg * var(--tema-k)) 37.5% 87.5%);
     font-size: 13px;
     font-weight: 800;
     letter-spacing: .1em;
@@ -695,7 +695,7 @@
     border-radius: 20px;
     background:
         radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--planeta-destaque) 17%, transparent), transparent 58%),
-        linear-gradient(145deg, rgba(13, 26, 12, .95), rgba(2, 5, 3, .98));
+        linear-gradient(145deg, hsl(calc(var(--tema-h) + 34.9deg * var(--tema-k)) 36.8% 7.5% / .95), hsl(calc(var(--tema-h) + 59.2deg * var(--tema-k)) 42.9% 1.4% / .98));
     cursor: zoom-in;
     transform-style: preserve-3d;
     transition: transform .16s ease, border-color .22s ease, box-shadow .22s ease;
@@ -784,10 +784,10 @@
     bottom: 12px;
     z-index: 3;
     padding: 6px 13px;
-    border: 1px solid rgba(185, 255, 53, .34);
+    border: 1px solid hsl(var(--neon-hsl) / .34);
     border-radius: 999px;
     background: rgba(0, 0, 0, .76);
-    color: var(--verde-claro, #b9ff35);
+    color: var(--verde-claro, hsl(var(--neon-hsl)));
     font-size: 11.5px;
     font-weight: 800;
     letter-spacing: .08em;
@@ -815,10 +815,10 @@
 .evolutivo-secao {
     min-width: 0;
     padding: clamp(22px, 2.5vw, 32px);
-    border: 1px solid rgba(185, 255, 53, .3);
+    border: 1px solid hsl(var(--neon-hsl) / .3);
     border-radius: 22px;
-    background: linear-gradient(155deg, rgba(10, 21, 9, .94), rgba(3, 7, 4, .97));
-    box-shadow: inset 0 0 22px rgba(185, 255, 53, .025);
+    background: linear-gradient(155deg, hsl(calc(var(--tema-h) + 34.2deg * var(--tema-k)) 40% 5.9% / .94), hsl(calc(var(--tema-h) + 54.2deg * var(--tema-k)) 40% 2% / .97));
+    box-shadow: inset 0 0 22px hsl(var(--neon-hsl) / .025);
 }
 
 .arquetipo-seletor {
@@ -839,10 +839,10 @@
     width: 100%;
     min-height: 56px;
     padding: 13px 18px;
-    border: 1.5px solid rgba(185, 255, 53, .5);
+    border: 1.5px solid hsl(var(--neon-hsl) / .5);
     border-radius: 13px;
-    background: #050b05;
-    color: var(--verde-claro, #b9ff35);
+    background: hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 37.5% 3.1%);
+    color: var(--verde-claro, hsl(var(--neon-hsl)));
     font-family: var(--fonte-texto, Arial, sans-serif);
     font-size: 17.5px;
     font-weight: 700;
@@ -850,12 +850,12 @@
 }
 
 .arquetipo-seletor select:focus-visible {
-    outline: 2px solid var(--verde-claro, #b9ff35);
+    outline: 2px solid var(--verde-claro, hsl(var(--neon-hsl)));
     outline-offset: 2px;
 }
 
 .raca-info-texto {
-    color: #d4e2cb;
+    color: hsl(calc(var(--tema-h) + 15.7deg * var(--tema-k)) 28.4% 84.1%);
     font-family: var(--fonte-texto, Arial, sans-serif);
     font-size: 17px;
     line-height: 1.68;
@@ -872,10 +872,10 @@
 
 .atributos-limite-tag {
     padding: 7px 14px;
-    border: 1px solid rgba(185, 255, 53, .55);
+    border: 1px solid hsl(var(--neon-hsl) / .55);
     border-radius: 999px;
-    background: rgba(185, 255, 53, .1);
-    color: var(--verde-claro, #b9ff35);
+    background: hsl(var(--neon-hsl) / .1);
+    color: var(--verde-claro, hsl(var(--neon-hsl)));
     font-size: 12px;
     font-weight: 800;
     letter-spacing: .09em;
@@ -898,21 +898,21 @@
     min-height: 140px;
     gap: 10px;
     padding: 22px;
-    border: 1px dashed rgba(185, 255, 53, .28);
+    border: 1px dashed hsl(var(--neon-hsl) / .28);
     border-radius: 15px;
     background: rgba(0, 0, 0, .2);
     text-align: center;
 }
 
 .atributos-vazio strong {
-    color: var(--verde-claro, #b9ff35);
+    color: var(--verde-claro, hsl(var(--neon-hsl)));
     font-size: 13.5px;
     letter-spacing: .12em;
 }
 
 .atributos-vazio span {
     max-width: 560px;
-    color: #aebfa5;
+    color: hsl(calc(var(--tema-h) + 18.4deg * var(--tema-k)) 16.9% 69.8%);
     font-size: 16px;
     line-height: 1.55;
 }
@@ -922,7 +922,7 @@
 ========================================================= */
 .evolutivo-cabecalho h3 {
     margin-top: 8px;
-    color: var(--verde-claro, #b9ff35);
+    color: var(--verde-claro, hsl(var(--neon-hsl)));
     font-family: var(--fonte-titulo, sans-serif);
     font-size: clamp(30px, 3vw, 44px);
 }
@@ -930,7 +930,7 @@
 .evolutivo-cabecalho p {
     max-width: 960px;
     margin-top: 10px;
-    color: #cbdcc1;
+    color: hsl(calc(var(--tema-h) + 17deg * var(--tema-k)) 27.8% 81%);
     font-family: var(--fonte-texto, Arial, sans-serif);
     font-size: 16px;
     line-height: 1.65;
@@ -951,9 +951,9 @@
     gap: 9px;
     min-height: 168px;
     padding: 22px;
-    border: 1px solid rgba(185, 255, 53, .3);
+    border: 1px solid hsl(var(--neon-hsl) / .3);
     border-radius: 18px;
-    background: linear-gradient(145deg, rgba(16, 31, 13, .96), rgba(3, 7, 4, .98));
+    background: linear-gradient(145deg, hsl(calc(var(--tema-h) + 29.2deg * var(--tema-k)) 40.9% 8.6% / .96), hsl(calc(var(--tema-h) + 54.2deg * var(--tema-k)) 40% 2% / .98));
     color: #fff;
     text-align: left;
     cursor: pointer;
@@ -964,14 +964,14 @@
 .evo-banner-btn:focus-visible,
 .evo-banner-btn.ativo {
     transform: translateY(-3px);
-    border-color: var(--verde-claro, #b9ff35);
-    background: linear-gradient(145deg, rgba(29, 57, 17, .96), rgba(4, 9, 4, .98));
-    box-shadow: 0 0 22px rgba(185, 255, 53, .17);
+    border-color: var(--verde-claro, hsl(var(--neon-hsl)));
+    background: linear-gradient(145deg, hsl(calc(var(--tema-h) + 21.2deg * var(--tema-k)) 54.1% 14.5% / .96), hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 38.5% 2.5% / .98));
+    box-shadow: 0 0 22px hsl(var(--neon-hsl) / .17);
     outline: none;
 }
 
 .evo-banner-btn small {
-    color: var(--verde-claro, #b9ff35);
+    color: var(--verde-claro, hsl(var(--neon-hsl)));
     font-size: 11.5px;
     font-weight: 800;
     letter-spacing: .13em;
@@ -985,7 +985,7 @@
 
 .evo-banner-btn > span {
     width: 100%;
-    color: #afc2a5;
+    color: hsl(calc(var(--tema-h) + 18.5deg * var(--tema-k)) 19.2% 70.4%);
     font-size: 14.5px;
     line-height: 1.48;
 }
@@ -997,9 +997,9 @@
     gap: 22px;
     margin-top: 22px;
     padding: 22px;
-    border: 1px solid rgba(185, 255, 53, .22);
+    border: 1px solid hsl(var(--neon-hsl) / .22);
     border-radius: 19px;
-    background: rgba(1, 4, 2, .62);
+    background: hsl(calc(var(--tema-h) + 59.2deg * var(--tema-k)) 60% 1% / .62);
 }
 
 .evolutivo-arvore {
@@ -1019,8 +1019,8 @@
     left: 12px;
     width: 3px;
     border-radius: 99px;
-    background: linear-gradient(180deg, var(--verde-claro, #b9ff35), rgba(185, 255, 53, .12));
-    box-shadow: 0 0 10px rgba(185, 255, 53, .35);
+    background: linear-gradient(180deg, var(--verde-claro, hsl(var(--neon-hsl))), hsl(var(--neon-hsl) / .12));
+    box-shadow: 0 0 10px hsl(var(--neon-hsl) / .35);
 }
 
 .evo-no-item {
@@ -1031,9 +1031,9 @@
     width: 100%;
     min-height: 82px;
     padding: 15px 18px;
-    border: 1px solid rgba(185, 255, 53, .27);
+    border: 1px solid hsl(var(--neon-hsl) / .27);
     border-radius: 14px;
-    background: rgba(10, 20, 9, .92);
+    background: hsl(calc(var(--tema-h) + 33.7deg * var(--tema-k)) 37.9% 5.7% / .92);
     color: #fff;
     text-align: left;
     cursor: pointer;
@@ -1047,10 +1047,10 @@
     top: 50%;
     width: 13px;
     height: 13px;
-    border: 2.5px solid var(--verde-claro, #b9ff35);
+    border: 2.5px solid var(--verde-claro, hsl(var(--neon-hsl)));
     border-radius: 50%;
-    background: #050805;
-    box-shadow: 0 0 9px rgba(185, 255, 53, .65);
+    background: hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 23.1% 2.5%);
+    box-shadow: 0 0 9px hsl(var(--neon-hsl) / .65);
     transform: translateY(-50%);
 }
 
@@ -1058,14 +1058,14 @@
 .evo-no-item:focus-visible,
 .evo-no-item.ativo {
     transform: translateX(4px);
-    border-color: var(--verde-claro, #b9ff35);
-    background: rgba(26, 48, 16, .92);
+    border-color: var(--verde-claro, hsl(var(--neon-hsl)));
+    background: hsl(calc(var(--tema-h) + 20.5deg * var(--tema-k)) 50% 12.5% / .92);
     outline: none;
 }
 
 .evo-no-item:hover::before,
 .evo-no-item.ativo::before {
-    background: var(--verde-claro, #b9ff35);
+    background: var(--verde-claro, hsl(var(--neon-hsl)));
 }
 
 .evo-no-nivel {
@@ -1074,9 +1074,9 @@
     width: 42px;
     height: 42px;
     flex: 0 0 42px;
-    border: 1.5px solid var(--verde-claro, #b9ff35);
+    border: 1.5px solid var(--verde-claro, hsl(var(--neon-hsl)));
     border-radius: 50%;
-    color: var(--verde-claro, #b9ff35);
+    color: var(--verde-claro, hsl(var(--neon-hsl)));
     font-family: var(--fonte-titulo, sans-serif);
     font-size: 17px;
 }
@@ -1095,7 +1095,7 @@
 }
 
 .evo-no-info small {
-    color: #a9c69a;
+    color: hsl(calc(var(--tema-h) + 18.7deg * var(--tema-k)) 27.8% 69%);
     font-size: 11.5px;
     letter-spacing: .1em;
 }
@@ -1108,19 +1108,19 @@
     padding: 26px;
     border: 1px solid color-mix(in srgb, var(--planeta-destaque) 35%, transparent);
     border-radius: 17px;
-    background: linear-gradient(145deg, rgba(14, 27, 11, .94), rgba(3, 7, 4, .98));
+    background: linear-gradient(145deg, hsl(calc(var(--tema-h) + 28deg * var(--tema-k)) 42.1% 7.5% / .94), hsl(calc(var(--tema-h) + 54.2deg * var(--tema-k)) 40% 2% / .98));
 }
 
 .evolutivo-detalhe-direita h4 {
     margin: 10px 0 14px;
-    color: var(--verde-claro, #b9ff35);
+    color: var(--verde-claro, hsl(var(--neon-hsl)));
     font-family: var(--fonte-titulo, sans-serif);
     font-size: clamp(25px, 2.8vw, 33px);
     line-height: 1.2;
 }
 
 .evolutivo-detalhe-direita p {
-    color: #d4e1cc;
+    color: hsl(calc(var(--tema-h) + 16.3deg * var(--tema-k)) 25.9% 84.1%);
     font-family: var(--fonte-texto, Arial, sans-serif);
     font-size: 16px;
     line-height: 1.72;
@@ -1129,10 +1129,10 @@
 .evo-detalhe-bonus {
     margin-top: 20px;
     padding: 13px 16px;
-    border-left: 4px solid var(--verde-claro, #b9ff35);
+    border-left: 4px solid var(--verde-claro, hsl(var(--neon-hsl)));
     border-radius: 0 10px 10px 0;
-    background: rgba(185, 255, 53, .08);
-    color: var(--verde-claro, #b9ff35);
+    background: hsl(var(--neon-hsl) / .08);
+    color: var(--verde-claro, hsl(var(--neon-hsl)));
     font-size: 13px;
     font-weight: 800;
     letter-spacing: .08em;
@@ -1152,7 +1152,7 @@
 
 .origem-feedback {
     margin: 0;
-    color: #c7d9be;
+    color: hsl(calc(var(--tema-h) + 19.2deg * var(--tema-k)) 26.2% 79.8%);
     font-family: var(--fonte-texto, Arial, sans-serif);
     font-size: 15.5px;
     line-height: 1.5;
@@ -1175,7 +1175,7 @@
     padding: 24px;
     overflow: hidden;
 
-    background: rgba(1, 4, 2, .96);
+    background: hsl(calc(var(--tema-h) + 59.2deg * var(--tema-k)) 60% 1% / .96);
     backdrop-filter: blur(12px);
     animation: revelarModalEspecie .22s ease both;
 }
@@ -1194,10 +1194,10 @@
     place-items: center;
     width: 54px;
     height: 54px;
-    border: 1.5px solid var(--verde-claro, #b9ff35);
+    border: 1.5px solid var(--verde-claro, hsl(var(--neon-hsl)));
     border-radius: 50%;
-    background: rgba(7, 16, 7, .94);
-    color: var(--verde-claro, #b9ff35);
+    background: hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 39.1% 4.5% / .94);
+    color: var(--verde-claro, hsl(var(--neon-hsl)));
     font-size: 25px;
     cursor: pointer;
     transition: background .2s ease, color .2s ease, transform .2s ease;
@@ -1205,8 +1205,8 @@
 
 .especie-modal-fechar:hover,
 .especie-modal-fechar:focus-visible {
-    background: var(--verde-claro, #b9ff35);
-    color: #050805;
+    background: var(--verde-claro, hsl(var(--neon-hsl)));
+    color: hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 23.1% 2.5%);
     transform: scale(1.06);
     outline: none;
 }
@@ -1218,9 +1218,9 @@
     width: min(92vw, 1280px);
     height: calc(100dvh - 130px);
     padding: 24px;
-    border: 1px solid color-mix(in srgb, var(--planeta-destaque, #b9ff35) 38%, transparent);
+    border: 1px solid color-mix(in srgb, var(--planeta-destaque, hsl(var(--neon-hsl))) 38%, transparent);
     border-radius: 22px;
-    background: radial-gradient(circle at center, rgba(185, 255, 53, .08), rgba(0, 0, 0, .42));
+    background: radial-gradient(circle at center, hsl(var(--neon-hsl) / .08), rgba(0, 0, 0, .42));
 }
 
 .especie-modal-palco img {
@@ -1249,7 +1249,7 @@
 .especie-modal-legenda {
     max-width: 90vw;
     margin: 0;
-    color: var(--verde-claro, #b9ff35);
+    color: var(--verde-claro, hsl(var(--neon-hsl)));
     font-family: var(--fonte-titulo, sans-serif);
     font-size: clamp(22px, 2.6vw, 32px);
     letter-spacing: .05em;

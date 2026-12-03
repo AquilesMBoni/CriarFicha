@@ -142,8 +142,8 @@ export default function CriarFicha() {
                     left: `${(window.innerWidth - w) / 2}px`,
                     width: `${w}px`,
                     height: '340px',
-                    borderColor: '#b9ff35',
-                    boxShadow: '0 0 60px rgba(185, 255, 53, 0.65)'
+                    borderColor: 'var(--verde-claro)',
+                    boxShadow: '0 0 60px hsl(var(--neon-hsl) / 0.65)'
                 });
             });
             setTimeout(() => {

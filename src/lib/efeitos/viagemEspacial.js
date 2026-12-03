@@ -2,6 +2,7 @@
    TÚNEL DE ESTRELAS (DOBRA ESPACIAL)
    Só desenha — o controle de progresso fica no React.
 ========================================================= */
+import { corTemaHex } from '@/lib/tema';
 export function iniciarTunelEstrelas(canvas) {
     const ctx = canvas.getContext('2d');
     let largura = window.innerWidth;
@@ -30,7 +31,7 @@ export function iniciarTunelEstrelas(canvas) {
         x: (Math.random() - 0.5) * largura * 1.6,
         y: (Math.random() - 0.5) * altura * 1.6,
         z: Math.random() * largura,
-        cor: Math.random() < 0.35 ? '#b9ff35' : Math.random() < 0.65 ? '#00e5ff' : '#ffffff'
+        cor: Math.random() < 0.35 ? corTemaHex('#b9ff35') : Math.random() < 0.65 ? '#00e5ff' : '#ffffff'
     });
     const estrelas = Array.from({ length: 180 }, () => {
         const e = novaEstrela();

@@ -6,12 +6,12 @@ import { CUSTO_ATRIBUTO, CUSTO_ENERGIA } from '@/lib/calculos';
 
 const IconeEnergia = () => (
     <svg className="atr-derivado-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2" fill="rgba(185, 255, 53, 0.25)" />
+        <polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2" style={{ fill: 'hsl(var(--neon-hsl) / 0.25)' }} />
     </svg>
 );
 const IconeDefesa = () => (
     <svg className="atr-derivado-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 2.5L4.5 5.8v5.7c0 4.9 3.2 9.4 7.5 10.8 4.3-1.4 7.5-5.9 7.5-10.8V5.8L12 2.5z" fill="rgba(185, 255, 53, 0.16)" />
+        <path d="M12 2.5L4.5 5.8v5.7c0 4.9 3.2 9.4 7.5 10.8 4.3-1.4 7.5-5.9 7.5-10.8V5.8L12 2.5z" style={{ fill: 'hsl(var(--neon-hsl) / 0.16)' }} />
         <path d="M12 7v8M8.5 10.5h7" />
     </svg>
 );
@@ -70,7 +70,7 @@ export default function PainelAtributos() {
                     </div>
                     <div className="atr-orcamento-item">
                         <small>PAX DISPONÍVEL</small>
-                        <strong style={{ color: resumo.paxDisponivel < 0 ? '#ff7c7c' : '#b9ff35' }}>
+                        <strong style={{ color: resumo.paxDisponivel < 0 ? '#ff7c7c' : 'var(--verde-claro)' }}>
                             {resumo.paxDisponivel} / {tier.paxTotal} PAX
                         </strong>
                     </div>
