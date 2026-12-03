@@ -7,6 +7,7 @@
    Cada função devolve um "destruir()" para o cleanup do React.
 ========================================================= */
 import { prefereMenosMovimento } from '@/lib/movimento';
+import { corTema, corTemaHex } from '@/lib/tema';
 
 const dprLimitado = () => Math.min(window.devicePixelRatio || 1, 2);
 
@@ -50,17 +51,17 @@ export class BolhaMaterializacao {
         ctx.arc(this.x, this.y, this.raio, 0, Math.PI * 2);
 
         if (this.estilo === 'neon') {
-            ctx.fillStyle = `rgba(185, 255, 53, ${this.opacidade * 0.85})`;
-            ctx.strokeStyle = `rgba(235, 255, 190, ${this.opacidade})`;
+            ctx.fillStyle = corTema(185, 255, 53, this.opacidade * 0.85);
+            ctx.strokeStyle = corTema(235, 255, 190, this.opacidade);
         } else if (this.estilo === 'escura') {
-            ctx.fillStyle = `rgba(7, 18, 5, ${this.opacidade * 0.9})`;
-            ctx.strokeStyle = `rgba(138, 203, 56, ${this.opacidade})`;
+            ctx.fillStyle = corTema(7, 18, 5, this.opacidade * 0.9);
+            ctx.strokeStyle = corTema(138, 203, 56, this.opacidade);
         } else {
-            ctx.fillStyle = `rgba(57, 255, 20, ${this.opacidade * 0.5})`;
-            ctx.strokeStyle = `rgba(185, 255, 53, ${this.opacidade})`;
+            ctx.fillStyle = corTema(57, 255, 20, this.opacidade * 0.5);
+            ctx.strokeStyle = corTema(185, 255, 53, this.opacidade);
         }
 
-        ctx.shadowColor = '#b9ff35';
+        ctx.shadowColor = corTemaHex('#b9ff35');
         ctx.shadowBlur = 12;
         ctx.fill();
         ctx.lineWidth = 1.5;
@@ -202,8 +203,8 @@ export function iniciarRastroMouse(canvas) {
             }
             ctx.beginPath();
             ctx.arc(b.x, b.y, b.tamanho, 0, Math.PI * 2);
-            ctx.fillStyle = b.verde ? `rgba(57, 255, 20, ${b.opacidade})` : `rgba(30, 30, 30, ${b.opacidade})`;
-            ctx.strokeStyle = b.verde ? `rgba(255, 255, 255, ${b.opacidade * 0.5})` : `rgba(57, 255, 20, ${b.opacidade})`;
+            ctx.fillStyle = b.verde ? corTema(57, 255, 20, b.opacidade) : `rgba(30, 30, 30, ${b.opacidade})`;
+            ctx.strokeStyle = b.verde ? `rgba(255, 255, 255, ${b.opacidade * 0.5})` : corTema(57, 255, 20, b.opacidade);
             ctx.fill();
             ctx.lineWidth = 1.5;
             ctx.stroke();

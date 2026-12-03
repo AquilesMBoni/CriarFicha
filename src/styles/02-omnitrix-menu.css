@@ -50,6 +50,11 @@ header.header-oculto {
     pointer-events: none;
 }
 
+.omnitrix-palco {
+    width: 100%;
+    height: 100%;
+}
+
 .omnitrix-menu canvas {
     display: block;
     width: 100%;
@@ -66,9 +71,9 @@ header.header-oculto {
     z-index: 5;
     width: 30px;
     height: 30px;
-    border: 1px solid rgba(185, 255, 53, 0.55);
+    border: 1px solid hsl(var(--neon-hsl) / 0.55);
     border-radius: 50%;
-    background: rgba(5, 8, 5, 0.75);
+    background: hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 23.1% 2.5% / 0.75);
     color: var(--verde-claro);
     font-size: 13px;
     font-weight: bold;
@@ -124,8 +129,8 @@ header.header-oculto {
     height: 100%;
     background: linear-gradient(
         to top,
-        rgba(185, 255, 53, 0.45) 0%,
-        rgba(138, 203, 56, 0.14) 58%,
+        hsl(var(--neon-hsl) / 0.45) 0%,
+        hsl(calc(var(--tema-h) + 5.7deg * var(--tema-k)) 58.6% 50.8% / 0.14) 58%,
         transparent 100%
     );
     clip-path: polygon(36% 100%, 64% 100%, 96% 0%, 4% 0%);
@@ -147,11 +152,11 @@ header.header-oculto {
     height: 34px;
     border-radius: 50%;
     border: 1.5px solid var(--verde-claro);
-    background: rgba(5, 8, 5, 0.85);
+    background: hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 23.1% 2.5% / 0.85);
     color: var(--verde-claro);
     font-size: 12px;
     cursor: pointer;
-    box-shadow: 0 0 12px rgba(185, 255, 53, 0.35);
+    box-shadow: 0 0 12px hsl(var(--neon-hsl) / 0.35);
     transition: background 0.2s ease, transform 0.15s ease;
 }
 
@@ -166,10 +171,10 @@ header.header-oculto {
     padding: 14px 20px;
     border: 2px solid var(--verde-claro);
     border-radius: 14px 14px 14px 0;
-    background: rgba(7, 16, 6, 0.92);
+    background: hsl(calc(var(--tema-h) + 33.2deg * var(--tema-k)) 45.5% 4.3% / 0.92);
     box-shadow:
-        0 0 24px rgba(185, 255, 53, 0.5),
-        inset 0 0 12px rgba(185, 255, 53, 0.22);
+        0 0 24px hsl(var(--neon-hsl) / 0.5),
+        inset 0 0 12px hsl(var(--neon-hsl) / 0.22);
     color: var(--verde-claro);
     font-family: var(--fonte-titulo);
     font-size: 19px;
@@ -180,9 +185,9 @@ header.header-oculto {
 }
 
 .omnitrix-card-link:hover {
-    background: rgba(23, 107, 11, 0.65);
+    background: hsl(calc(var(--tema-h) + 31.7deg * var(--tema-k)) 81.4% 23.1% / 0.65);
     transform: scale(1.06);
-    box-shadow: 0 0 34px rgba(185, 255, 53, 0.8);
+    box-shadow: 0 0 34px hsl(var(--neon-hsl) / 0.8);
 }
 
 .omnitrix-dica {
@@ -190,8 +195,8 @@ header.header-oculto {
     z-index: 2;
     padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(5, 8, 5, 0.65);
-    color: rgba(228, 239, 217, 0.9);
+    background: hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 23.1% 2.5% / 0.65);
+    color: hsl(calc(var(--tema-h) + 9.2deg * var(--tema-k)) 40.7% 89.4% / 0.9);
     font-size: 10px;
     font-weight: bold;
     letter-spacing: 0.14em;

@@ -1,19 +1,50 @@
 /* =========================================================
    MENU 3D INTERATIVO DO OMNITRIX (Three.js)
-   Estados: REPOUSO → HOVER → ATIVO → FECHANDO
+   Estados: REPOUSO → HOVER → ATIVO → FECHANDO  (+ SEGREDO)
    - Inclina na direção do mouse
    - Clique: sobe o núcleo e abre o holograma com as páginas
    - Roda do mouse / setas: gira só o Rotator (90° por página)
    - Clicar no nome da página: fecha, dispara o flash e navega
+
+   MODO SECRETO (ALBEDO)
+   Com o menu aberto, gire: 1× direita, 2× esquerda, 4× direita,
+   1× esquerda (8 giros) e clique para ativar/desativar.
+   A sequência zera ao mudar de página e a cada 8 giros.
 ========================================================= */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { CORES_ALBEDO, CORES_NORMAL } from '@/lib/tema';
 
-export function iniciarMenuOmnitrix({ container, canvas, holograma, cartao, btnFechar, btnAnterior, btnProximo, urlModelo, paginas, indiceInicial = 0, aoNavegar }) {
+/* +1 = direita (próxima página / ▶), -1 = esquerda (página anterior / ◀) */
+export const COMBINACAO_SECRETA = [1, -1, -1, 1, 1, 1, 1, -1];
+
+const CORES_TEMA = {
+    normal: { emissivo: CORES_NORMAL.emissivo, luz: CORES_NORMAL.neon },
+    albedo: { emissivo: CORES_ALBEDO.neon, luz: CORES_ALBEDO.neon }
+};
+
+export function iniciarMenuOmnitrix({
+    container,
+    palco,
+    holograma,
+    cartao,
+    btnFechar,
+    btnAnterior,
+    btnProximo,
+    urlModelo,
+    urlModeloAlbedo,
+    temaInicial = 'normal',
+    paginas,
+    indiceInicial = 0,
+    aoNavegar,
+    aoSegredo
+}) {
     let indiceAtual = indiceInicial;
     let estado = 'REPOUSO';
     let menuOculto = false;
     let vivo = true;
+    let temaModelo = temaInicial;
+    let sequencia = [];
     const timers = new Set();
     const agendar = (fn, ms) => {
         const t = setTimeout(() => {
@@ -33,21 +64,59 @@ export function iniciarMenuOmnitrix({ container, canvas, holograma, cartao, btnF
     let alvoGiroRotator = 0;
     let alvoBrilhoVerde = 0.7;
     let alvoCameraZ = 4.5;
+    let pulsoBrilho = 0;
 
     const cena = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
     camera.position.set(0, 0, alvoCameraZ);
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    /*
+     * O motor cria o próprio <canvas> dentro do "palco". Se o navegador derrubar o
+     * contexto WebGL (limite de ~16 contextos, reset da GPU etc.) e não devolver,
+     * um canvas novo é criado — um canvas que perdeu o contexto não ganha outro.
+     */
+    let renderer = null;
+    let contextoPerdido = false;
+
+    function criarRenderer() {
+        const canvas = document.createElement('canvas');
+        canvas.addEventListener('webglcontextlost', aoPerderContexto);
+        canvas.addEventListener('webglcontextrestored', aoRestaurarContexto);
+        palco.replaceChildren(canvas);
+        const novo = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        novo.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        novo.toneMapping = THREE.ACESFilmicToneMapping;
+        novo.toneMappingExposure = 1.25;
+        if (container.clientWidth && container.clientHeight) novo.setSize(container.clientWidth, container.clientHeight, false);
+        return novo;
+    }
+
+    function aoPerderContexto(e) {
+        e.preventDefault(); /* pede ao navegador para restaurar, se puder */
+        contextoPerdido = true;
+        agendar(() => contextoPerdido && recriarRenderer(), 700);
+    }
+    function aoRestaurarContexto() {
+        contextoPerdido = false;
+    }
+    function recriarRenderer() {
+        const antigo = renderer;
+        antigo.domElement.removeEventListener('webglcontextlost', aoPerderContexto);
+        antigo.domElement.removeEventListener('webglcontextrestored', aoRestaurarContexto);
+        antigo.dispose();
+        /* Geometrias e texturas são reenviadas sozinhas para a GPU pelo renderer novo */
+        renderer = criarRenderer();
+        contextoPerdido = false;
+    }
+    const contextoEstaPerdido = () => contextoPerdido || renderer.getContext().isContextLost();
+
+    renderer = criarRenderer();
 
     cena.add(new THREE.AmbientLight(0xffffff, 1.3));
     const luzPrincipal = new THREE.DirectionalLight(0xffffff, 2.2);
     luzPrincipal.position.set(3, 5, 4);
     cena.add(luzPrincipal);
-    const luzVerde = new THREE.PointLight(0xb9ff35, 1.5, 6);
+    const luzVerde = new THREE.PointLight(CORES_TEMA[temaModelo].luz, 1.5, 6);
     luzVerde.position.set(0, 0.6, 1.5);
     cena.add(luzVerde);
 
@@ -55,12 +124,17 @@ export function iniciarMenuOmnitrix({ container, canvas, holograma, cartao, btnF
     pivo.rotation.x = ROT_FRENTE_X;
     cena.add(pivo);
 
+    /* Peças do modelo em uso (trocadas quando o tema muda) */
+    let modeloAtual = null;
     let objRotator = null;
-    const pecasQueSobem = [];
-    const materiaisVerdes = [];
+    let pecasQueSobem = [];
+    let materiaisVerdes = [];
 
-    new GLTFLoader().load(urlModelo, gltf => {
-        if (!vivo) return;
+    /**
+     * Prepara um modelo carregado: escala, centraliza e calcula os eixos de subida/giro
+     * num grupo neutro (mostrador para cima), sem mexer no pivô que está animando.
+     */
+    function prepararModelo(gltf, tema) {
         const modelo = gltf.scene;
         const caixa = new THREE.Box3().setFromObject(modelo);
         const tamanho = caixa.getSize(new THREE.Vector3());
@@ -70,43 +144,68 @@ export function iniciarMenuOmnitrix({ container, canvas, holograma, cartao, btnF
         modelo.position.sub(centro.multiplyScalar(escala));
 
         let objMostrador = null;
+        let rotator = null;
         let objTecnologico = null;
+        const materiais = [];
         modelo.traverse(child => {
             const nome = child.name.toLowerCase();
             if (!objMostrador && nome.includes('mostrador')) objMostrador = child;
-            else if (!objRotator && nome.includes('rotator')) objRotator = child;
+            else if (!rotator && nome.includes('rotator')) rotator = child;
             else if (!objTecnologico && nome.includes('tecnologico')) objTecnologico = child;
 
             if (child.isMesh && child.material) {
-                child.material.emissive = new THREE.Color(0x8eff29);
+                child.material.emissive = new THREE.Color(CORES_TEMA[tema].emissivo);
                 child.material.emissiveIntensity = alvoBrilhoVerde;
-                materiaisVerdes.push(child.material);
+                materiais.push(child.material);
             }
         });
 
-        pivo.add(modelo);
-        /* Calcula os eixos com o mostrador apontado para cima */
-        pivo.rotation.set(0, 0, 0);
-        pivo.updateMatrixWorld(true);
+        const neutro = new THREE.Group();
+        neutro.add(modelo);
+        neutro.updateMatrixWorld(true);
 
-        [objMostrador, objRotator, objTecnologico].forEach(peca => {
+        const pecas = [];
+        [objMostrador, rotator, objTecnologico].forEach(peca => {
             if (!peca) return;
             const posMundo = peca.parent.localToWorld(peca.position.clone());
             const posLocalSubida = peca.parent.worldToLocal(posMundo.add(new THREE.Vector3(0, 0.3, 0)));
             peca.userData.posInicial = peca.position.clone();
             peca.userData.deltaSubida = posLocalSubida.sub(peca.position);
-            pecasQueSobem.push(peca);
+            pecas.push(peca);
         });
 
-        if (objRotator) {
-            const quatPai = objRotator.parent.getWorldQuaternion(new THREE.Quaternion());
-            objRotator.userData.eixoGiro = new THREE.Vector3(0, 1, 0).applyQuaternion(quatPai.invert()).normalize();
-            objRotator.userData.quatInicial = objRotator.quaternion.clone();
+        if (rotator) {
+            const quatPai = rotator.parent.getWorldQuaternion(new THREE.Quaternion());
+            rotator.userData.eixoGiro = new THREE.Vector3(0, 1, 0).applyQuaternion(quatPai.invert()).normalize();
+            rotator.userData.quatInicial = rotator.quaternion.clone();
         }
+        neutro.remove(modelo);
+        return { modelo, rotator, pecas, materiais };
+    }
 
-        pivo.rotation.set(ROT_FRENTE_X, 0, 0);
-        pivo.updateMatrixWorld(true);
-    });
+    const urls = { normal: urlModelo, albedo: urlModeloAlbedo || urlModelo };
+    const carregados = {};
+    function carregarModelo(tema) {
+        if (!carregados[tema]) {
+            carregados[tema] = new Promise((resolve, reject) => {
+                new GLTFLoader().load(urls[tema], gltf => resolve(prepararModelo(gltf, tema)), undefined, reject);
+            });
+        }
+        return carregados[tema];
+    }
+
+    function montarModelo(pronto) {
+        if (modeloAtual) pivo.remove(modeloAtual);
+        modeloAtual = pronto.modelo;
+        objRotator = pronto.rotator;
+        pecasQueSobem = pronto.pecas;
+        materiaisVerdes = pronto.materiais;
+        pivo.add(modeloAtual);
+    }
+
+    carregarModelo(temaModelo)
+        .then(pronto => vivo && montarModelo(pronto))
+        .catch(() => {});
 
     const observador = new ResizeObserver(() => {
         const w = container.clientWidth;
@@ -119,7 +218,7 @@ export function iniciarMenuOmnitrix({ container, canvas, holograma, cartao, btnF
     observador.observe(container);
 
     function aoMoverPonteiro(e) {
-        if (menuOculto || estado === 'ATIVO' || estado === 'FECHANDO') return;
+        if (menuOculto || estado === 'ATIVO' || estado === 'FECHANDO' || estado === 'SEGREDO') return;
         const rect = container.getBoundingClientRect();
         const dx = (e.clientX - (rect.left + rect.width / 2)) / 260;
         const dy = (e.clientY - (rect.top + rect.height / 2)) / 260;
@@ -177,10 +276,29 @@ export function iniciarMenuOmnitrix({ container, canvas, holograma, cartao, btnF
         alvoBrilhoVerde = 0.7;
         container.classList.remove('ativo');
         estado = 'REPOUSO';
+        sequencia = [];
+    }
+
+    /* ---------- Combinação secreta ---------- */
+    function registrarGiro(direcao) {
+        /* 8 é o número-chave: depois de 8 giros a sequência recomeça do zero */
+        if (sequencia.length >= COMBINACAO_SECRETA.length) sequencia = [];
+        sequencia.push(direcao);
+    }
+
+    const combinacaoCompleta = () =>
+        sequencia.length === COMBINACAO_SECRETA.length && sequencia.every((d, i) => d === COMBINACAO_SECRETA[i]);
+
+    function tentarSegredo() {
+        if (!aoSegredo || !combinacaoCompleta()) return false;
+        sequencia = [];
+        aoSegredo();
+        return true;
     }
 
     function trocarPagina(direcao) {
         if (estado !== 'ATIVO') return;
+        registrarGiro(direcao);
         indiceAtual = (indiceAtual + direcao + paginas.length) % paginas.length;
         alvoGiroRotator += direcao * (Math.PI / 2);
         cartao.style.transform = 'scale(0.84)';
@@ -192,7 +310,7 @@ export function iniciarMenuOmnitrix({ container, canvas, holograma, cartao, btnF
 
     const aoClicarCanvas = () => {
         if (estado === 'REPOUSO' || estado === 'HOVER') ativar();
-        else if (estado === 'ATIVO') trocarPagina(1);
+        else if (estado === 'ATIVO' && !tentarSegredo()) trocarPagina(1);
     };
     const aoAnterior = e => {
         e.stopPropagation();
@@ -210,6 +328,7 @@ export function iniciarMenuOmnitrix({ container, canvas, holograma, cartao, btnF
     const aoClicarCartao = e => {
         e.stopPropagation();
         if (estado !== 'ATIVO') return;
+        if (tentarSegredo()) return;
         const destino = paginas[indiceAtual];
         fechar(() => aoNavegar(destino, resetarAposNavegar));
     };
@@ -223,16 +342,19 @@ export function iniciarMenuOmnitrix({ container, canvas, holograma, cartao, btnF
     const aoTecla = e => {
         if (e.key === 'Escape' && estado === 'ATIVO') fechar();
     };
-    /* Acessibilidade: Enter/Espaço no relógio abre o menu */
+    /* Acessibilidade: Enter/Espaço no relógio abre o menu; setas giram o Rotator */
     const aoTeclaContainer = e => {
         if ((e.key === 'Enter' || e.key === ' ') && e.target === container) {
             e.preventDefault();
             aoClicarCanvas();
+        } else if (estado === 'ATIVO' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+            e.preventDefault();
+            trocarPagina(e.key === 'ArrowRight' ? 1 : -1);
         }
     };
 
     window.addEventListener('pointermove', aoMoverPonteiro, { passive: true });
-    canvas.addEventListener('click', aoClicarCanvas);
+    palco.addEventListener('click', aoClicarCanvas);
     btnAnterior.addEventListener('click', aoAnterior);
     btnProximo.addEventListener('click', aoProximo);
     container.addEventListener('wheel', aoRoda, { passive: false });
@@ -250,6 +372,7 @@ export function iniciarMenuOmnitrix({ container, canvas, holograma, cartao, btnF
     function animar() {
         rafId = requestAnimationFrame(animar);
         if (menuOculto && estado === 'REPOUSO') return; /* economiza GPU enquanto escondido */
+        if (contextoPerdido) return; /* aguardando restauração ou canvas novo */
         const t = (performance.now() - inicio) / 1000;
         const lerp = THREE.MathUtils.lerp;
 
@@ -275,6 +398,12 @@ export function iniciarMenuOmnitrix({ container, canvas, holograma, cartao, btnF
             const respiracao = (Math.sin(t * 2.5) + 1) * 0.5;
             brilhoAlvo = 0.35 + respiracao * 0.85;
             luzVerde.intensity = 0.9 + respiracao * 1.3;
+        } else if (estado === 'SEGREDO') {
+            /* Leve balanço para exibir o relógio + picos de brilho a cada pulso */
+            alvoRotacaoCorpo.y = Math.sin(t * 1.4) * 0.22;
+            pulsoBrilho *= 0.93;
+            brilhoAlvo = alvoBrilhoVerde + pulsoBrilho;
+            luzVerde.intensity = 1.6 + pulsoBrilho * 1.6;
         }
         materiaisVerdes.forEach(mat => {
             mat.emissiveIntensity = lerp(mat.emissiveIntensity, brilhoAlvo, 0.12);
@@ -287,22 +416,76 @@ export function iniciarMenuOmnitrix({ container, canvas, holograma, cartao, btnF
     return {
         definirVisivel(visivel) {
             menuOculto = !visivel;
+            /* Voltando de um módulo: se o contexto caiu enquanto estava escondido, refaz o canvas */
+            if (visivel && contextoEstaPerdido()) recriarRenderer();
             if (!visivel && estado === 'ATIVO') fechar();
             container.classList.toggle('oculto-modulo', !visivel);
         },
         sincronizarPagina(indice) {
-            if (indice < 0 || estado === 'ATIVO') return;
+            /* Mudou de página: a combinação secreta recomeça */
+            sequencia = [];
+            if (indice < 0 || estado === 'ATIVO' || estado === 'SEGREDO') return;
             alvoGiroRotator += (indice - indiceAtual) * (Math.PI / 2);
             indiceAtual = indice;
             cartao.textContent = paginas[indiceAtual].titulo;
         },
+
+        /* ---------- Sequência do modo secreto (orquestrada pelo React) ---------- */
+        /** Leva o relógio para o centro da tela, de frente, e pré-carrega o modelo do tema novo. */
+        iniciarSegredo(temaNovo) {
+            estado = 'SEGREDO';
+            sequencia = [];
+            holograma.classList.remove('visivel');
+            container.classList.add('ativo', 'centro');
+            container.classList.remove('retornando');
+            alvoCameraZ = 4.4;
+            alvoRotacaoCorpo.set(ROT_FRENTE_X, 0, 0);
+            alvoPosicaoCorpo.set(0, 0, 0);
+            alvoElevacaoNucleo = 0.28;
+            alvoBrilhoVerde = 1.2;
+            carregarModelo(temaNovo).catch(() => {});
+        },
+        /** Pico de brilho sincronizado com cada flash da tela. */
+        pulsar(forca = 3) {
+            pulsoBrilho = Math.max(pulsoBrilho, forca);
+        },
+        /** Troca o modelo e as cores do relógio (normal ↔ Albedo). */
+        async trocarTema(tema) {
+            if (tema === temaModelo) return;
+            temaModelo = tema;
+            luzVerde.color.set(CORES_TEMA[tema].luz);
+            pulsoBrilho = 6;
+            try {
+                const pronto = await carregarModelo(tema);
+                if (!vivo || temaModelo !== tema) return;
+                pronto.materiais.forEach(m => (m.emissiveIntensity = alvoBrilhoVerde + pulsoBrilho));
+                montarModelo(pronto);
+            } catch {
+                /* Sem o modelo do Albedo: mantém o atual, só com as cores novas */
+                materiaisVerdes.forEach(m => m.emissive.set(CORES_TEMA[tema].emissivo));
+            }
+        },
+        /** Devolve o relógio ao topo e ao repouso. */
+        finalizarSegredo(aoTerminar) {
+            alvoElevacaoNucleo = 0;
+            alvoBrilhoVerde = 0.7;
+            alvoRotacaoCorpo.set(ROT_FRENTE_X, 0, 0);
+            container.classList.add('retornando');
+            container.classList.remove('centro');
+            agendar(() => {
+                container.classList.remove('retornando');
+                resetarAposNavegar();
+                aoTerminar?.();
+            }, 620);
+        },
+
         destruir() {
             vivo = false;
             cancelAnimationFrame(rafId);
             timers.forEach(clearTimeout);
             observador.disconnect();
             window.removeEventListener('pointermove', aoMoverPonteiro);
-            canvas.removeEventListener('click', aoClicarCanvas);
+            palco.removeEventListener('click', aoClicarCanvas);
             btnAnterior.removeEventListener('click', aoAnterior);
             btnProximo.removeEventListener('click', aoProximo);
             container.removeEventListener('wheel', aoRoda);
@@ -311,11 +494,19 @@ export function iniciarMenuOmnitrix({ container, canvas, holograma, cartao, btnF
             btnFechar.removeEventListener('click', aoFechar);
             document.removeEventListener('pointerdown', aoClicarFora);
             document.removeEventListener('keydown', aoTecla);
-            cena.traverse(obj => {
-                obj.geometry?.dispose?.();
-                if (obj.material) [].concat(obj.material).forEach(m => m.dispose?.());
-            });
+            Object.values(carregados).forEach(p =>
+                p
+                    .then(({ modelo }) =>
+                        modelo.traverse(obj => {
+                            obj.geometry?.dispose?.();
+                            if (obj.material) [].concat(obj.material).forEach(m => m.dispose?.());
+                        })
+                    )
+                    .catch(() => {})
+            );
             renderer.dispose();
+            renderer.forceContextLoss();
+            palco.replaceChildren();
         }
     };
 }

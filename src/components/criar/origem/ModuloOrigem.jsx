@@ -3,7 +3,8 @@
 import { useCallback, useRef, useState } from 'react';
 import { useFicha } from '@/context/FichaContext';
 import { useToast } from '@/context/ToastContext';
-import { obterPlaneta } from '@/data/planetas';
+import { imagemEspecieDoTema, obterPlaneta } from '@/data/planetas';
+import { useInterface } from '@/context/InterfaceContext';
 import { useViagemEspacial } from '../ViagemEspacial';
 import MapaGalaxia from './MapaGalaxia';
 import DossiePlaneta from './DossiePlaneta';
@@ -18,6 +19,7 @@ export default function ModuloOrigem({ aoTrocar }) {
     const { rascunho, selecionarPlaneta, confirmarOrigem } = useFicha();
     const { notificar } = useToast();
     const viagem = useViagemEspacial();
+    const { modoAlbedo } = useInterface();
     const [tela, setTela] = useState(rascunho.origem.planetaId ? 'planeta' : 'galaxia');
     const carregamento3d = useRef(null);
 
@@ -32,7 +34,7 @@ export default function ModuloOrigem({ aoTrocar }) {
             detalheInicial: 'TRAÇANDO ROTA ORBITAL',
             tituloMeio: `ORBITANDO ${p.planeta.toUpperCase()}...`,
             detalheMeio: 'CARREGANDO MODELO 3D E ESPÉCIE',
-            assets: [p.imagemPlaneta, p.imagemEspecie].filter(Boolean),
+            assets: [p.imagemPlaneta, imagemEspecieDoTema(p, modoAlbedo)].filter(Boolean),
             tempoMinimoMs: 650,
             aoRevelar() {
                 /* A barra da viagem espera o modelo 3D (até o limite de 4,2 s) */

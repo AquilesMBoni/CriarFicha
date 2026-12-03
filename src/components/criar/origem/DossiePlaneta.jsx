@@ -86,7 +86,7 @@ export default function DossiePlaneta({ planeta, aoVoltar, aoModeloCarregado, ao
                 <button
                     type="button"
                     className={`tier-botao-selecionar${confirmada ? ' ja-selecionado' : ''}`}
-                    style={{ '--tier-cor': '#b9ff35' }}
+                    style={{ '--tier-cor': 'var(--verde-claro)' }}
                     onClick={aoConfirmar}
                 >
                     {confirmada ? '✓ ORIGEM REGISTRADA // IR PARA CONHECIMENTO' : 'CONFIRMAR ORIGEM & ARQUÉTIPO NA FICHA'}

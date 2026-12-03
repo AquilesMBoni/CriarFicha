@@ -3,13 +3,17 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { asset } from '@/lib/asset';
+import { useInterface } from '@/context/InterfaceContext';
+import { imagemEspecieDoTema } from '@/data/planetas';
 
 /** Cartão holográfico da espécie (inclinação 3D) + modal em tela cheia. */
 export default function CartaoEspecie({ planeta }) {
     const [aberto, setAberto] = useState(false);
     const [erroImagem, setErroImagem] = useState(false);
+    const { modoAlbedo } = useInterface();
+    const imagem = imagemEspecieDoTema(planeta, modoAlbedo);
 
-    useEffect(() => setErroImagem(false), [planeta.id]);
+    useEffect(() => setErroImagem(false), [imagem]);
 
     useEffect(() => {
         if (!aberto) return;
@@ -23,8 +27,8 @@ export default function CartaoEspecie({ planeta }) {
     }, [aberto]);
 
     const conteudo =
-        planeta.imagemEspecie && !erroImagem ? (
-            <img src={asset(planeta.imagemEspecie)} alt={`Imagem da espécie ${planeta.especie}`} loading="lazy" onError={() => setErroImagem(true)} />
+        imagem && !erroImagem ? (
+            <img src={asset(imagem)} alt={`Imagem da espécie ${planeta.especie}`} loading="lazy" onError={() => setErroImagem(true)} />
         ) : (
             <div className="especie-holograma-placeholder">
                 <span className="especie-holograma-placeholder__simbolo" aria-hidden="true">

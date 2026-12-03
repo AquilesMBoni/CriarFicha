@@ -6,19 +6,19 @@
     background:
         radial-gradient(
             ellipse at 20% 25%,
-            rgba(45, 116, 16, .16),
+            hsl(calc(var(--tema-h) + 21.8deg * var(--tema-k)) 75.8% 25.9% / .16),
             transparent 45%
         ),
         radial-gradient(
             ellipse at 80% 75%,
-            rgba(45, 116, 16, .16),
+            hsl(calc(var(--tema-h) + 21.8deg * var(--tema-k)) 75.8% 25.9% / .16),
             transparent 45%
         ),
         linear-gradient(
             180deg,
-            #050805,
-            #0c1409 50%,
-            #050805
+            hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 23.1% 2.5%),
+            hsl(calc(var(--tema-h) + 22.8deg * var(--tema-k)) 37.9% 5.7%) 50%,
+            hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 23.1% 2.5%)
         );
 }
 
@@ -66,17 +66,17 @@
     align-items: center;
     justify-content: center;
 
-    border: 2px solid rgba(185, 255, 53, .45);
+    border: 2px solid hsl(var(--neon-hsl) / .45);
     border-radius: 28px 28px 28px 0;
     overflow: hidden;
 
     background:
         radial-gradient(
             circle at center,
-            rgba(138, 203, 56, .12),
-            rgba(5, 8, 5, .92)
+            hsl(calc(var(--tema-h) + 5.7deg * var(--tema-k)) 58.6% 50.8% / .12),
+            hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 23.1% 2.5% / .92)
         );
-    box-shadow: 0 0 30px rgba(110, 255, 25, .10);
+    box-shadow: 0 0 30px hsl(calc(var(--tema-h) + 17deg * var(--tema-k)) 100% 54.9% / .10);
 
     opacity: 1;
     will-change: opacity;
@@ -90,7 +90,7 @@
     display: grid;
     place-items: center;
 
-    color: rgba(185, 255, 53, .45);
+    color: hsl(var(--neon-hsl) / .45);
     font-size: 13px;
     letter-spacing: .16em;
 }
@@ -105,7 +105,7 @@
 /* Bloco de texto e título em verde */
 .sobre-texto {
     width: 47%;
-    color: #e4efd9;
+    color: hsl(calc(var(--tema-h) + 9.2deg * var(--tema-k)) 40.7% 89.4%);
     font-size: clamp(18px, 1.7vw, 23px);
     line-height: 1.72;
     text-align: justify;
@@ -123,7 +123,7 @@
     line-height: 1.1;
     letter-spacing: .03em;
     text-align: left;
-    text-shadow: 0 0 22px rgba(185, 255, 53, .16);
+    text-shadow: 0 0 22px hsl(var(--neon-hsl) / .16);
 }
 
 .sobre-texto p + p {

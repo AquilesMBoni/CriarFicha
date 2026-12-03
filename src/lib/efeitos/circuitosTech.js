@@ -5,6 +5,7 @@
    obterEstado() devolve { cabecalho, cartoes[], cartaoHover, foco, simples }
 ========================================================= */
 import { prefereMenosMovimento } from '@/lib/movimento';
+import { corTema, corTemaHex } from '@/lib/tema';
 
 export function iniciarFundoTech(canvas, obterEstado) {
     const ctx = canvas.getContext('2d');
@@ -31,9 +32,9 @@ export function iniciarFundoTech(canvas, obterEstado) {
         ctx.beginPath();
         ctx.moveTo(pontos[0][0], pontos[0][1]);
         for (let i = 1; i < pontos.length; i++) ctx.lineTo(pontos[i][0], pontos[i][1]);
-        ctx.strokeStyle = `rgba(148, 255, 38, ${Math.min(1, 0.28 + intensidade * 0.72)})`;
+        ctx.strokeStyle = corTema(148, 255, 38, Math.min(1, 0.28 + intensidade * 0.72));
         ctx.lineWidth = espessura + intensidade * 2.2;
-        ctx.shadowColor = '#8eff29';
+        ctx.shadowColor = corTemaHex('#8eff29');
         ctx.shadowBlur = 10 + intensidade * 22;
         ctx.stroke();
 
@@ -41,7 +42,7 @@ export function iniciarFundoTech(canvas, obterEstado) {
             ctx.beginPath();
             ctx.moveTo(pontos[0][0], pontos[0][1]);
             for (let i = 1; i < pontos.length; i++) ctx.lineTo(pontos[i][0], pontos[i][1]);
-            ctx.strokeStyle = `rgba(225, 255, 175, ${intensidade * 0.75})`;
+            ctx.strokeStyle = corTema(225, 255, 175, intensidade * 0.75);
             ctx.lineWidth = Math.max(1.2, (espessura + intensidade) * 0.35);
             ctx.stroke();
         }
@@ -63,8 +64,8 @@ export function iniciarFundoTech(canvas, obterEstado) {
                     const t = alvo / s.len;
                     ctx.beginPath();
                     ctx.arc(s.x + s.dx * t, s.y + s.dy * t, 3.2 + intensidade * 2.5, 0, Math.PI * 2);
-                    ctx.fillStyle = '#e8ffbe';
-                    ctx.shadowColor = '#b9ff35';
+                    ctx.fillStyle = corTemaHex('#e8ffbe');
+                    ctx.shadowColor = corTemaHex('#b9ff35');
                     ctx.shadowBlur = 18;
                     ctx.fill();
                     break;
@@ -79,16 +80,16 @@ export function iniciarFundoTech(canvas, obterEstado) {
         ctx.save();
         ctx.beginPath();
         ctx.arc(x, y, raio, 0, Math.PI * 2);
-        ctx.shadowColor = '#8eff29';
+        ctx.shadowColor = corTemaHex('#8eff29');
         ctx.shadowBlur = 14 + intensidade * 18;
         if (vazado) {
-            ctx.fillStyle = '#030603';
+            ctx.fillStyle = corTemaHex('#030603');
             ctx.fill();
             ctx.lineWidth = espessura;
-            ctx.strokeStyle = `rgba(175, 255, 65, ${Math.min(1, 0.55 + intensidade * 0.45)})`;
+            ctx.strokeStyle = corTema(175, 255, 65, Math.min(1, 0.55 + intensidade * 0.45));
             ctx.stroke();
         } else {
-            ctx.fillStyle = `rgba(175, 255, 65, ${Math.min(1, 0.6 + intensidade * 0.4)})`;
+            ctx.fillStyle = corTema(175, 255, 65, Math.min(1, 0.6 + intensidade * 0.4));
             ctx.fill();
         }
         ctx.restore();
@@ -149,7 +150,7 @@ export function iniciarFundoTech(canvas, obterEstado) {
         const est = obterEstado();
         ctx.clearRect(0, 0, largura, altura);
 
-        ctx.fillStyle = est.foco ? 'rgba(185, 255, 53, 0.22)' : est.cartaoHover ? 'rgba(185, 255, 53, 0.16)' : 'rgba(185, 255, 53, 0.10)';
+        ctx.fillStyle = est.foco ? corTema(185, 255, 53, 0.22) : est.cartaoHover ? corTema(185, 255, 53, 0.16) : corTema(185, 255, 53, 0.10);
         for (let x = 42; x < largura; x += 42) {
             for (let y = 42; y < altura; y += 42) ctx.fillRect(x, y, 2, 2);
         }

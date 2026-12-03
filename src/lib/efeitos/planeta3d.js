@@ -474,6 +474,9 @@ export function iniciarPlaneta3d(container, cfg, aoCarregar) {
         ambiente.dispose();
         pmrem.dispose();
         renderer.dispose();
+        /* dispose() não devolve o contexto WebGL ao navegador: sem isso, depois de ~16
+           planetas o Chrome derruba o contexto mais antigo (o do menu do Omnitrix). */
+        renderer.forceContextLoss();
         renderer.domElement.remove();
     };
 }

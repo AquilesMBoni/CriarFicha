@@ -19,7 +19,7 @@ export default function PaxHud() {
     const { rascunho, resumo } = useFicha();
     const { paxDisponivel, tier, pax } = resumo;
     const pct = Math.min(100, Math.max(0, ((tier.paxTotal - paxDisponivel) / tier.paxTotal) * 100));
-    const cor = paxDisponivel < 0 ? '#ff7c7c' : paxDisponivel === 0 ? '#fbbf24' : '#b9ff35';
+    const cor = paxDisponivel < 0 ? '#ff7c7c' : paxDisponivel === 0 ? '#fbbf24' : 'var(--verde-claro)';
 
     return (
         <div className="hud-pax-global hud-pax-global--detalhado" tabIndex={0} aria-label={`PAX disponível: ${paxDisponivel} de ${tier.paxTotal}`}>

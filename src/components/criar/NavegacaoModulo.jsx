@@ -19,7 +19,7 @@ export default function NavegacaoModulo({ atual, aoTrocar, children }) {
             )}
             {children}
             {proximo ? (
-                <button type="button" className="tier-botao-selecionar navegacao-modulo__proximo" style={{ '--tier-cor': '#b9ff35' }} onClick={() => aoTrocar(proximo.id)}>
+                <button type="button" className="tier-botao-selecionar navegacao-modulo__proximo" style={{ '--tier-cor': 'var(--verde-claro)' }} onClick={() => aoTrocar(proximo.id)}>
                     PRÓXIMO: {obterModulo(proximo.id).titulo.toUpperCase()} →
                 </button>
             ) : (

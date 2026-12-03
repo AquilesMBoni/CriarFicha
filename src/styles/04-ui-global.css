@@ -29,7 +29,7 @@
 
 .voltar-topo:hover {
     transform: translateY(-4px);
-    background: rgba(40, 120, 10, .9);
+    background: hsl(calc(var(--tema-h) + 22.8deg * var(--tema-k)) 84.6% 25.5% / .9);
 }
 
 
