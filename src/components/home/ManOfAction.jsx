@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import TituloBolhas from '@/components/ui/TituloBolhas';
+import CartaSumo from '@/components/ui/CartaSumo';
 import { useRevelarAoRolar } from '@/components/ui/useRevelarAoRolar';
 import { animarSequencia, criarControladorCanvas, iniciarBolhasFundo } from '@/lib/efeitos/bolhas';
 
@@ -44,6 +45,11 @@ export default function ManOfAction() {
         <section className="man_of_action" id="man-of-action" ref={secaoRef}>
             <canvas id="bolhas-fundo" ref={fundoRef} aria-hidden="true" />
             <canvas ref={canvasRef} className="canvas-bolhas-secao" aria-hidden="true" />
+
+            {/* Carta de sumô à deriva no meio das bolhas */}
+            <div className="man-carta-deriva">
+                <CartaSumo id="bolhas-man-of-action" className="carta-sumo-escondida--bolhas" rotacao={22} />
+            </div>
 
             <div className="man_conteudo">
                 <TituloBolhas ref={citacaoRef} as="h2" texto={CITACAO} />

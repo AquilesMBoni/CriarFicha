@@ -2,14 +2,18 @@
 
 import { useEffect, useRef } from 'react';
 import { asset } from '@/lib/asset';
+import CartaSumo from '@/components/ui/CartaSumo';
+import Paragrafos from '@/components/ui/Paragrafos';
 
 const SECOES = [
     {
         titulo: 'D20 CULTURE',
         imagem: '/img/d20_logo.webp',
         alt: 'Logo da D20',
+        /* Carta de sumô escondida numa face do dado */
+        carta: 'dado-d20',
         texto:
-            'A D20 Culture é uma empresa brasileira dedicada à criação e ao desenvolvimento de experiências no universo geek. Com atuação no mercado de jogos e entretenimento, a empresa transforma grandes universos em novas experiências, conectando histórias, criatividade e jogadores. Neste projeto, assume o desenvolvimento do RPG de mesa de Ben 10, levando esse universo para uma nova forma de aventura e exploração.'
+            'A D20 Culture é uma empresa brasileira dedicada à criação e ao desenvolvimento de experiências no universo geek. Com atuação no mercado de jogos e entretenimento, a empresa transforma grandes universos em novas experiências, conectando histórias, criatividade e jogadores.\n\nNeste projeto, assume o desenvolvimento do RPG de mesa de Ben 10, levando esse universo para uma nova forma de aventura e exploração.'
     },
     {
         titulo: 'MAN OF ACTION',
@@ -17,7 +21,7 @@ const SECOES = [
         alt: 'Logo Man of Action',
         invertido: true,
         texto:
-            'Man of Action Entertainment é o coletivo criativo responsável pela criação de Ben 10, formado pelos quadrinistas e roteiristas Joe Casey, Joe Kelly, Duncan Rouleau e Steven T. Seagle. Desde sua fundação, em 2000, o grupo desenvolve histórias e personagens que conquistaram públicos ao redor do mundo. Sua participação neste projeto conecta o RPG às origens e à identidade criativa do universo de Ben 10.'
+            'Man of Action Entertainment é o coletivo criativo responsável pela criação de Ben 10, formado pelos quadrinistas e roteiristas Joe Casey, Joe Kelly, Duncan Rouleau e Steven T. Seagle. Desde sua fundação, em 2000, o grupo desenvolve histórias e personagens que conquistaram públicos ao redor do mundo.\n\nSua participação neste projeto conecta o RPG às origens e à identidade criativa do universo de Ben 10.'
     }
 ];
 
@@ -60,11 +64,14 @@ export default function SobreSecoes() {
                 <section key={s.titulo} className="sobre-secao" ref={el => (secoesRef.current[i] = el)}>
                     <div className={`sobre-conteudo${s.invertido ? ' sobre-conteudo--invertido' : ''}`}>
                         <div className="sobre-imagem fade-image">
-                            <img src={asset(s.imagem)} alt={s.alt} />
+                            <span className="sobre-imagem-quadro">
+                                <img src={asset(s.imagem)} alt={s.alt} />
+                                {s.carta && <CartaSumo id={s.carta} className="carta-sumo-escondida--d20" rotacao={28} />}
+                            </span>
                         </div>
                         <div className="sobre-texto fade-text">
                             <h2>{s.titulo}</h2>
-                            <p>{s.texto}</p>
+                            <Paragrafos texto={s.texto} />
                         </div>
                     </div>
                 </section>

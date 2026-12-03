@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useFicha } from '@/context/FichaContext';
 import { useTooltip } from './TooltipFlutuante';
+import Paragrafos from '@/components/ui/Paragrafos';
 
 /**
  * Módulo 03 do dossiê (QuickStart p. 56):
@@ -123,7 +124,9 @@ export default function SecaoEvolucao() {
                             </span>
                             <h4>{exibido.titulo}</h4>
                             <p>{exibido.descricao}</p>
-                            <div className="evo-detalhe-bonus">{exibido.beneficio}</div>
+                            <div className="evo-detalhe-bonus">
+                                <Paragrafos texto={exibido.beneficio} />
+                            </div>
                         </>
                     )}
                 </aside>

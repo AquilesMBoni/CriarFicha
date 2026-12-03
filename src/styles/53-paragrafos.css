@@ -1,0 +1,141 @@
+/* =========================================================
+   TEXTOS LONGOS: parágrafos e cartões que expandem
+   (componentes Paragrafos e TextoExpansivel)
+========================================================= */
+
+/* Espaço entre parágrafos dos textos longos */
+.especie-descricao + .especie-descricao,
+.planeta-info-inferior p + p {
+    margin-top: 14px;
+}
+
+.tier-painel__descricao:has(+ .tier-painel__descricao) {
+    margin-bottom: 12px;
+}
+
+.evo-detalhe-bonus p + p {
+    margin-top: 10px;
+}
+
+/* ---------- Cartões de Percepção Única e Complicação ---------- */
+.biologia-traco-card {
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.texto-expansivel {
+    cursor: pointer;
+    outline: none;
+}
+
+.texto-expansivel p + p,
+.texto-expansivel__resto p {
+    margin-top: 9px;
+}
+
+/* O resto do texto fica recolhido (altura 0) até o cartão ser aberto */
+.texto-expansivel__resto {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows .35s cubic-bezier(0.22, 1, 0.36, 1), opacity .25s ease;
+}
+
+.texto-expansivel__resto > div {
+    overflow: hidden;
+}
+
+.texto-expansivel__dica {
+    display: block;
+    margin-top: 8px;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    opacity: .6;
+    transition: opacity .2s ease;
+}
+
+.biologia-traco-card .texto-expansivel__dica {
+    color: #7cd4ff;
+}
+
+.biologia-traco-card--complicacao .texto-expansivel__dica {
+    color: #ff9c80;
+}
+
+.dica-toque {
+    display: none;
+}
+
+@media (hover: none) {
+    .dica-mouse {
+        display: none;
+    }
+
+    .dica-toque {
+        display: inline;
+    }
+}
+
+/* Aberto: mouse em cima do cartão, foco pelo teclado ou toque */
+@media (hover: hover) {
+    .biologia-traco-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
+        position: relative;
+        z-index: 2;
+    }
+
+    .biologia-traco-card:hover .texto-expansivel__resto {
+        grid-template-rows: 1fr;
+        opacity: 1;
+    }
+
+    .biologia-traco-card:hover .texto-expansivel__dica {
+        opacity: 0;
+    }
+}
+
+.texto-expansivel:focus-visible .texto-expansivel__resto,
+.texto-expansivel.aberto .texto-expansivel__resto {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.texto-expansivel:focus-visible .texto-expansivel__dica {
+    opacity: 0;
+}
+
+.biologia-traco-card:has(.texto-expansivel:focus-visible) {
+    box-shadow: 0 0 0 2px hsl(var(--neon-hsl) / .5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .biologia-traco-card,
+    .texto-expansivel__resto {
+        transition: none;
+    }
+}
+
+.texto-expansivel.aberto .dica-mouse {
+    display: none;
+}
+
+/* A dica some sem deixar espaço vazio quando o texto abre */
+.texto-expansivel__dica {
+    max-height: 2em;
+    overflow: hidden;
+    transition: opacity .2s ease, max-height .3s ease, margin-top .3s ease;
+}
+
+.texto-expansivel:focus-visible .texto-expansivel__dica {
+    max-height: 0;
+    margin-top: 0;
+}
+
+@media (hover: hover) {
+    .biologia-traco-card:hover .texto-expansivel__dica,
+    .texto-expansivel.aberto .texto-expansivel__dica {
+        max-height: 0;
+        margin-top: 0;
+    }
+}

@@ -13,6 +13,7 @@ import { APTIDOES } from '@/data/aptidoes';
 import { CONHECIMENTOS } from '@/data/conhecimentos';
 import { TRACOS } from '@/data/tracos';
 import { EQUIPAMENTOS } from '@/data/equipamentos';
+import { textoCorrido } from '@/lib/texto';
 
 export const CUSTO_ATRIBUTO = 3;
 export const CUSTO_ENERGIA = 2;
@@ -235,7 +236,7 @@ export function montarFichaFinal(r, resumo = calcularResumo(r)) {
         .filter(h => r.origem.habilidadesArquetipo.includes(h.textoCompleto))
         .map(h => `${h.textoCompleto}: ${h.descricao}`);
 
-    const complicacoes = bio.complicacoes.map(c => `${c.titulo}: ${c.descricao}`);
+    const complicacoes = bio.complicacoes.map(c => `${c.titulo}: ${textoCorrido(c.descricao)}`);
     if (d.limitacaoNome.trim()) complicacoes.push(`${d.limitacaoNome.trim()}${d.limitacaoDesc.trim() ? ` — ${d.limitacaoDesc.trim()}` : ''}`);
 
     const motivacao = [d.motivacao.trim(), d.bordao.trim() ? `Bordão: "${d.bordao.trim()}"` : ''].filter(Boolean).join(' • ');
@@ -266,9 +267,9 @@ export function montarFichaFinal(r, resumo = calcularResumo(r)) {
         condicoes: { tired: false, wounded: false, defeated: false },
         statusTracking: '',
         pontosHeroi: resumo.pontosHeroi,
-        percepcaoUnica: planeta ? `${bio.percepcaoUnica.titulo}: ${bio.percepcaoUnica.descricao}` : '',
+        percepcaoUnica: planeta ? `${bio.percepcaoUnica.titulo}: ${textoCorrido(bio.percepcaoUnica.descricao)}` : '',
         complicacaoEspecie: complicacoes.join(' / '),
-        caminhoEvolutivo: caminho ? `${caminho.titulo} — ${caminho.beneficio.replace(/^BENEFÍCIO:\s*/, '')}` : '',
+        caminhoEvolutivo: caminho ? `${caminho.titulo} — ${textoCorrido(caminho.beneficio).replace(/^BENEFÍCIO:\s*/, '')}` : '',
         arquetipo: {
             nome: arquetipo.label,
             falha: arquetipo.falha,

@@ -7,6 +7,8 @@
    30     conhecimentos e detalhes finais
    40-41  página fichas + folha Hero Record
    50     tela de carregamento e melhorias da versão Next
+   52     cartas de sumô escondidas (planeta secreto Arburia)
+   53     textos longos: parágrafos e cartões que expandem
 ========================================================= */
 @import './01-base.css';
 @import './02-omnitrix-menu.css';
@@ -25,3 +27,5 @@
 @import './41-hero-record.css';
 @import './50-intro.css';
 @import './51-melhorias.css';
+@import './52-cartas-sumo.css';
+@import './53-paragrafos.css';
