@@ -9,7 +9,10 @@
    todos os atributos começam em 0.
 ========================================================= */
 
-export const BIOLOGIA_ESPECIES = {
+import { aoTrocarIdioma } from '@/lib/idioma';
+import { BIOLOGIA_EN } from './especiesEn';
+
+const BIOLOGIA_PT = {
     terra: {
         aptidoes: ['arsenal-omni-tech-universal'],
         versatilidade: true,
@@ -250,7 +253,7 @@ export const BIOLOGIA_ESPECIES = {
             {
                 id: 'augu-mimico-harmonico',
                 tag: 'CAMINHO // CANTAVIAN HARMONIC MIMIC',
-                titulo: 'Mímico Harmônico Cantavian',
+                titulo: 'Mímico Harmônico Cantaviano',
                 descricao: 'Sua siringe vocal especializada imita qualquer som ou voz com perfeição.',
                 beneficio: 'BENEFÍCIO: Bônus igual ao seu Tier em Subterfúgio e Testes sociais com imitação de voz ou sons de distração.\n\nTambém pode gastar 1 Ação e 2 Energia para soltar um som falso ou guincho desorientador num inimigo Próximo: ele sofre penalidade igual ao seu Tier na próxima jogada de Ataque ou Teste de Mente.'
             },
@@ -264,7 +267,7 @@ export const BIOLOGIA_ESPECIES = {
             {
                 id: 'augu-spur-striker',
                 tag: 'CAMINHO // SPURIAN SPUR-STRIKER (CLADO KICKIN HAWK)',
-                titulo: 'Spur-Striker Spurian',
+                titulo: 'Golpeador de Esporões Spuriano',
                 descricao: 'Suas pernas poderosas e os esporões dos cotovelos acertam como um canhão.',
                 beneficio: 'BENEFÍCIO: Dano Físico extra igual ao seu Tier em todos os golpes desarmados, chutes e ataques com armas naturais, e bônus igual ao seu Tier em Testes de Força para empurrar, rasteirar ou derrubar alvos (Caído).'
             }
@@ -313,6 +316,31 @@ export const BIOLOGIA_ESPECIES = {
         ]
     }
 };
+
+/* Inglês: mesmos ids, aptidões e regras; textos do livro */
+const BIOLOGIA_EN_LISTA = Object.fromEntries(
+    Object.entries(BIOLOGIA_PT).map(([id, b]) => {
+        const en = BIOLOGIA_EN[id];
+        return [
+            id,
+            {
+                ...b,
+                ...(en.notaAptidoes && { notaAptidoes: en.notaAptidoes }),
+                percepcaoUnica: en.percepcaoUnica,
+                complicacoes: en.complicacoes.map(([titulo, descricao]) => ({ titulo, descricao })),
+                caminhosEvolutivos: b.caminhosEvolutivos.map((c, i) => {
+                    const [titulo, descricao, beneficio] = en.caminhos[i];
+                    return { ...c, tag: c.tag.replace('CAMINHO //', 'PATH //').replace(/\(CLADO (.+)\)$/, '($1 CLADE)'), titulo, descricao, beneficio };
+                })
+            }
+        ];
+    })
+);
+
+export let BIOLOGIA_ESPECIES = BIOLOGIA_PT;
+aoTrocarIdioma(idioma => {
+    BIOLOGIA_ESPECIES = idioma === 'en' ? BIOLOGIA_EN_LISTA : BIOLOGIA_PT;
+});
 
 export function obterBiologia(planetaId) {
     return BIOLOGIA_ESPECIES[planetaId] || BIOLOGIA_ESPECIES.terra;

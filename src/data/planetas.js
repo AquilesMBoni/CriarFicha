@@ -6,7 +6,10 @@
      lava, tempestade e sóis → efeitos ao redor do planeta.
 ========================================================= */
 
-export const PLANETAS = [
+import { aoTrocarIdioma } from '@/lib/idioma';
+import { PLANETAS_EN } from './especiesEn';
+
+const PLANETAS_PT = [
     {
         id: 'terra',
         planeta: 'Terra (Earth)',
@@ -214,6 +217,13 @@ export const PLANETAS = [
     }
 ];
 
+const PLANETAS_EN_LISTA = PLANETAS_PT.map(p => ({ ...p, ...PLANETAS_EN[p.id] }));
+
+export let PLANETAS = PLANETAS_PT;
+aoTrocarIdioma(idioma => {
+    PLANETAS = idioma === 'en' ? PLANETAS_EN_LISTA : PLANETAS_PT;
+});
+
 /* Planetas visíveis no mapa: o secreto só entra depois de desbloqueado. */
 export function planetasVisiveis(arburiaDesbloqueado) {
     return PLANETAS.filter(p => !p.secreto || arburiaDesbloqueado);
@@ -229,4 +239,4 @@ export function imagemEspecieDoTema(planeta, modoAlbedo) {
 }
 
 /* Todas as imagens usadas no módulo Origem (pré-carregadas na viagem espacial). */
-export const ASSETS_ORIGEM = PLANETAS.filter(p => !p.secreto).flatMap(p => [p.imagemPlaneta, p.imagemEspecie]).filter(Boolean);
+export const ASSETS_ORIGEM = PLANETAS_PT.filter(p => !p.secreto).flatMap(p => [p.imagemPlaneta, p.imagemEspecie]).filter(Boolean);

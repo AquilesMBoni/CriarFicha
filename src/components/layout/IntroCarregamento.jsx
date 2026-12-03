@@ -5,6 +5,9 @@ import { useInterface } from '@/context/InterfaceContext';
 import { asset } from '@/lib/asset';
 import { dissolverEmBolhas } from '@/lib/efeitos/bolhas';
 import { prefereMenosMovimento } from '@/lib/movimento';
+import { useIdioma } from '@/context/IdiomaContext';
+import BandeirasIdioma from '@/components/ui/BandeirasIdioma';
+import { tr } from '@/lib/idioma';
 
 /* Imagens que precisam estar prontas antes de revelar a Home */
 const ASSETS_INICIAIS = [
@@ -28,7 +31,8 @@ function carregarImagem(src) {
 /**
  * TELA DE CARREGAMENTO
  * "BEN 10 BEYOND" sobre o fundo espacial do parallax. Quando o site termina
- * de carregar, o título se desfaz em fumaça de bolhas e a tela some —
+ * de carregar, aparecem as bandeiras para escolher o idioma; depois da
+ * escolha o título se desfaz em fumaça de bolhas e a tela some —
  * e o mesmo título rematerializa no parallax da Home.
  */
 export default function IntroCarregamento() {
@@ -36,7 +40,9 @@ export default function IntroCarregamento() {
     const tituloRef = useRef(null);
     const canvasRef = useRef(null);
     const pularRef = useRef(null);
-    const [fase, setFase] = useState('carregando'); // carregando → dissolvendo → saindo → fim
+    const escolhaRef = useRef(null);
+    const { idioma, salvo, trocarIdioma } = useIdioma();
+    const [fase, setFase] = useState('carregando'); // carregando → escolhendo → dissolvendo → saindo → fim
     const [progresso, setProgresso] = useState(0);
 
     useEffect(() => {
@@ -64,9 +70,21 @@ export default function IntroCarregamento() {
             pularRef.current = resolve;
         });
 
+        const escolheu = new Promise(resolve => {
+            escolhaRef.current = resolve;
+        });
+
         Promise.race([pronto, pulou]).then(async () => {
             if (cancelado) return;
             setProgresso(100);
+
+            /* Escolha do idioma antes de entrar no site */
+            setFase('escolhendo');
+            await escolheu;
+            if (cancelado) return;
+            /* deixa o conteúdo remontar no idioma escolhido por trás da intro */
+            await new Promise(r => setTimeout(r, 120));
+            if (cancelado) return;
             setFase('dissolvendo');
 
             if (!prefereMenosMovimento()) {
@@ -107,13 +125,19 @@ export default function IntroCarregamento() {
 
     if (fase === 'fim') return null;
 
+    const escolher = novo => {
+        if (fase !== 'escolhendo') return;
+        if (novo !== idioma || novo !== salvo) trocarIdioma(novo);
+        escolhaRef.current?.();
+    };
+
     return (
         <div
             className={`intro-carregamento intro-carregamento--${fase}`}
             role="status"
             aria-live="polite"
-            aria-label="Carregando Ben 10 Beyond"
-            onClick={() => pularRef.current?.()}
+            aria-label={fase === 'escolhendo' ? 'Escolha o idioma / Choose your language' : tr('Carregando Ben 10 Beyond', 'Loading Ben 10 Beyond')}
+            onClick={() => fase === 'carregando' && pularRef.current?.()}
         >
             <div className="intro-carregamento__espaco" style={{ backgroundImage: `url(${asset('/img/parallax/espaco.webp')})` }} />
             <div className="intro-carregamento__brilho" aria-hidden="true" />
@@ -127,11 +151,20 @@ export default function IntroCarregamento() {
                     <span style={{ width: `${Math.max(6, progresso)}%` }} />
                 </div>
                 <div className="intro-carregamento__legenda">
-                    <span>{progresso < 100 ? 'SINCRONIZANDO O OMNIVERSO' : 'DNA SINCRONIZADO'}</span>
+                    <span>{progresso < 100 ? tr('SINCRONIZANDO O OMNIVERSO', 'SYNCING THE OMNIVERSE') : tr('DNA SINCRONIZADO', 'DNA SYNCED')}</span>
                     <span>{progresso}%</span>
                 </div>
-                <small>Clique ou pressione qualquer tecla para pular</small>
+                <small>{tr('Clique ou pressione qualquer tecla para pular', 'Click or press any key to skip')}</small>
             </div>
+
+            {(fase === 'escolhendo' || fase === 'dissolvendo') && (
+                <div className="intro-carregamento__idioma">
+                    <span className="intro-carregamento__idioma-titulo">
+                        ESCOLHA O IDIOMA <i aria-hidden="true">//</i> CHOOSE YOUR LANGUAGE
+                    </span>
+                    <BandeirasIdioma atual={salvo} aoEscolher={escolher} autoFoco />
+                </div>
+            )}
 
             <canvas ref={canvasRef} className="intro-carregamento__bolhas" aria-hidden="true" />
         </div>

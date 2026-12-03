@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useFicha } from '@/context/FichaContext';
 import { useTooltip } from './TooltipFlutuante';
 import Paragrafos from '@/components/ui/Paragrafos';
+import { tr } from '@/lib/idioma';
 
 /**
  * Módulo 03 do dossiê (QuickStart p. 56):
@@ -25,13 +26,20 @@ export default function SecaoEvolucao() {
     return (
         <section className="evolutivo-secao">
             <div className="evolutivo-cabecalho">
-                <span className="hud-micro-tag">LINHA EVOLUTIVA DA ESPÉCIE</span>
-                <h3>Aptidões Evolutivas</h3>
-                <p>
-                    Os <strong>Usos Criativos (Grau 0)</strong> das aptidões da sua espécie já vêm <strong>de graça</strong>. Para liberar as habilidades de <strong>Grau 1</strong>, gaste o PAX
-                    indicado — cada habilidade ativada custa <strong>1 Energia</strong>. O <strong>Arsenal Omni-Tech</strong> pode ser comprado por qualquer espécie. Depois, escolha{' '}
-                    <strong>1 dos 3 Caminhos Evolutivos</strong>.
-                </p>
+                <span className="hud-micro-tag">{tr('LINHA EVOLUTIVA DA ESPÉCIE', 'SPECIES EVOLUTIONARY LINE')}</span>
+                <h3>{tr('Aptidões Evolutivas', 'Evolutionary Aptitudes')}</h3>
+                {tr(
+                    <p>
+                        Os <strong>Usos Criativos (Grau 0)</strong> das aptidões da sua espécie já vêm <strong>de graça</strong>. Para liberar as habilidades de <strong>Grau 1</strong>, gaste o PAX
+                        indicado — cada habilidade ativada custa <strong>1 Energia</strong>. O <strong>Arsenal Omni-Tech</strong> pode ser comprado por qualquer espécie. Depois, escolha{' '}
+                        <strong>1 dos 3 Caminhos Evolutivos</strong>.
+                    </p>,
+                    <p>
+                        The <strong>Creative Uses (Grade 0)</strong> of your species&apos; Aptitudes come <strong>for free</strong>. To unlock the <strong>Grade 1</strong> abilities, spend the listed
+                        PAX — each activated ability costs <strong>1 Energy</strong>. Any species can buy the <strong>Omni-Tech Arsenal</strong>. Then choose{' '}
+                        <strong>1 of the 3 Evolutionary Paths</strong>.
+                    </p>
+                )}
                 {resumo.bio.notaAptidoes && <p className="evolutivo-nota-especie">✦ {resumo.bio.notaAptidoes}</p>}
             </div>
 
@@ -40,7 +48,7 @@ export default function SecaoEvolucao() {
                     const adquirida = resumo.idsAptidoes.includes(apt.id);
                     const podeComprar = adquirida || resumo.paxDisponivel >= apt.custoPax;
                     const linhas = [
-                        ...(apt.daEspecie ? apt.criativos.map(c => `Uso Criativo (grátis): ${c}`) : []),
+                        ...(apt.daEspecie ? apt.criativos.map(c => `${tr('Uso Criativo (grátis)', 'Creative Use (free)')}: ${c}`) : []),
                         ...apt.habilidades
                     ];
                     const entrar = e => mostrar({ titulo: apt.titulo, meta: apt.tag, linhas }, e.currentTarget);
@@ -72,15 +80,15 @@ export default function SecaoEvolucao() {
                             <strong>{apt.titulo}</strong>
                             <span>{apt.resumo}</span>
                             {apt.daEspecie ? (
-                                <em className="aptidao-grau0">✓ GRAU 0 GRÁTIS • {apt.criativos.length} USOS CRIATIVOS</em>
+                                <em className="aptidao-grau0">{tr(`✓ GRAU 0 GRÁTIS • ${apt.criativos.length} USOS CRIATIVOS`, `✓ FREE GRADE 0 • ${apt.criativos.length} CREATIVE USES`)}</em>
                             ) : (
-                                <em className="aptidao-grau0 aptidao-grau0--universal">SEM GRAU 0 • SÓ A COMPRA DE GRAU 1</em>
+                                <em className="aptidao-grau0 aptidao-grau0--universal">{tr('SEM GRAU 0 • SÓ A COMPRA DE GRAU 1', 'NO GRADE 0 • GRADE 1 PURCHASE ONLY')}</em>
                             )}
                             {apt.exclusiva && <em className="aptidao-exclusiva">{apt.exclusiva}</em>}
                             <div className="aptidao-card-acoes">
-                                <span className="aptidao-card-acoes__estado">{adquirida ? 'ATIVA NA FICHA' : podeComprar ? `Custo: ${apt.custo}` : 'PAX INSUFICIENTE'}</span>
+                                <span className="aptidao-card-acoes__estado">{adquirida ? tr('ATIVA NA FICHA', 'ACTIVE ON SHEET') : podeComprar ? `${tr('Custo', 'Cost')}: ${apt.custo}` : tr('PAX INSUFICIENTE', 'NOT ENOUGH PAX')}</span>
                                 <span className={`aptidao-comprar-btn${adquirida ? ' adquirida' : ''}`}>
-                                    {adquirida ? `✓ ADQUIRIDA (${apt.custo})` : `ADQUIRIR (${apt.custo})`}
+                                    {adquirida ? `✓ ${tr('ADQUIRIDA', 'ACQUIRED')} (${apt.custo})` : `${tr('ADQUIRIR', 'ACQUIRE')} (${apt.custo})`}
                                 </span>
                             </div>
                         </div>
@@ -106,8 +114,8 @@ export default function SecaoEvolucao() {
                                 <span className="evo-no-nivel">{n}</span>
                                 <span className="evo-no-info">
                                     <small>
-                                        CAMINHO EVOLUTIVO {n}
-                                        {escolhido ? ' • ✓ ESCOLHIDO' : ''}
+                                        {tr('CAMINHO EVOLUTIVO', 'EVOLUTIONARY PATH')} {n}
+                                        {escolhido ? tr(' • ✓ ESCOLHIDO', ' • ✓ CHOSEN') : ''}
                                     </small>
                                     <strong>{c.titulo}</strong>
                                 </span>
@@ -120,7 +128,7 @@ export default function SecaoEvolucao() {
                     {exibido && (
                         <>
                             <span className="hud-micro-tag">
-                                {exibido.tag} • {exibidoEscolhido ? '✓ CAMINHO SELECIONADO' : 'CLIQUE À ESQUERDA PARA SELECIONAR'}
+                                {exibido.tag} • {exibidoEscolhido ? tr('✓ CAMINHO SELECIONADO', '✓ PATH SELECTED') : tr('CLIQUE À ESQUERDA PARA SELECIONAR', 'CLICK ON THE LEFT TO SELECT')}
                             </span>
                             <h4>{exibido.titulo}</h4>
                             <p>{exibido.descricao}</p>

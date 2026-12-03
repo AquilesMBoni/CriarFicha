@@ -1,5 +1,6 @@
 import '@/styles/globals.css';
 import Providers from '@/components/layout/Providers';
+import { ConteudoIdioma } from '@/context/IdiomaContext';
 import OmnitrixMenu from '@/components/layout/OmnitrixMenu';
 import RastroBolhas from '@/components/layout/RastroBolhas';
 import VoltarTopo from '@/components/layout/VoltarTopo';
@@ -35,10 +36,13 @@ export default function RootLayout({ children }) {
             <body>
                 <Providers>
                     <IntroCarregamento />
-                    <OmnitrixMenu />
-                    {children}
-                    <VoltarTopo />
-                    <RastroBolhas />
+                    {/* Remonta ao trocar de idioma (a intro fica de fora para não recomeçar) */}
+                    <ConteudoIdioma>
+                        <OmnitrixMenu />
+                        {children}
+                        <VoltarTopo />
+                        <RastroBolhas />
+                    </ConteudoIdioma>
                 </Providers>
             </body>
         </html>

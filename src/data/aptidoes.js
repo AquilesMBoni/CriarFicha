@@ -6,16 +6,16 @@
    bonus: efeitos passivos que entram nos números da ficha.
 ========================================================= */
 
-/* a = ativação da habilidade; Energia = Grau (1) quando não é Passiva */
-const h = (nome, a, texto) => ({
-    nome,
-    ativacao: a,
-    meta: /Passiva/.test(a) ? a : `${a}, 1 Energia`,
-    texto
-});
+import { aoTrocarIdioma } from '@/lib/idioma';
+import { APTIDOES_EN } from './aptidoesEn';
 
-function criarAptidao({ id, titulo, nomeEn, custoPax, universal = false, exclusiva, descricao, criativos, habilidades, bonus = {} }) {
+/* a = ativação da habilidade; Energia = Grau (1) quando não é Passiva */
+const h = (nome, a, texto) => ({ nome, ativacao: a, texto });
+
+function criarAptidao({ id, titulo, nomeEn, custoPax, universal = false, exclusiva, descricao, criativos, habilidades: habs, bonus = {} }, en = false) {
     const custo = `${custoPax} PAX`;
+    const energia = en ? '1 Energy' : '1 Energia';
+    const habilidades = habs.map(x => ({ ...x, meta: /Passiv/.test(x.ativacao) ? x.ativacao : `${x.ativacao}, ${energia}` }));
     return {
         id,
         titulo,
@@ -32,11 +32,13 @@ function criarAptidao({ id, titulo, nomeEn, custoPax, universal = false, exclusi
         habilidades: habilidades.map(x => `${x.nome} (${x.meta}): ${x.texto}`),
         resumo: habilidades.map(x => x.nome).join(' • '),
         bonus,
-        tag: universal ? `QUALQUER ESPÉCIE • GRAU 1 // ${custo}` : `GRAU 1 // ${custo} POR GRAU`
+        tag: en
+            ? universal ? `ANY SPECIES • GRADE 1 // ${custo}` : `GRADE 1 // ${custo} PER GRADE`
+            : universal ? `QUALQUER ESPÉCIE • GRAU 1 // ${custo}` : `GRAU 1 // ${custo} POR GRAU`
     };
 }
 
-export const APTIDOES = [
+const DADOS_PT = [
     {
         id: 'regeneracao-celular',
         titulo: 'Regeneração Celular',
@@ -287,7 +289,7 @@ export const APTIDOES = [
         criativos: ['Diga o Nível Tecnológico exato de um item (1 a 20), quem o fez e suas falhas estruturais num relance.', 'Desmonte, faça ligação direta ou conserte aparelhos comuns e tecnologia alienígena de Nível 1–5 em segundos, sem rolagem.', 'Conecte-se sem fio a consoles, cabines e terminais pela sonda do Distintivo de Encanador.'],
         habilidades: [
             h('Micromalha Defletora', 'Reação', 'Ative um escudo pessoal ou placas cinéticas: some Mente ou Precisão + 2 à Defesa contra um ataque.'),
-            h('Configuração Modular Proto-Tool', 'Ação Livre', 'Troque o modo da sua arma: Lâmina de Energia (corpo a corpo; Dado de Tier + Força), Carabina de Plasma (alcance Próximo; como um Blaster), Rede de Energia (agarrar a Próximo) ou Cabo-Gancho Cinético (mover 1 categoria ou puxar itens soltos).'),
+            h('Configuração Modular da Proto-Ferramenta', 'Ação Livre', 'Troque o modo da sua arma: Lâmina de Energia (corpo a corpo; Dado de Tier + Força), Carabina de Plasma (alcance Próximo; como um Blaster), Rede de Energia (agarrar a Próximo) ou Cabo-Gancho Cinético (mover 1 categoria ou puxar itens soltos).'),
             h('Drone Batedor', '1 Ação, alcance Distante', 'Mande o drone por dutos, rastreie calor e movimento ou projete um holograma-isca: inimigos na Zona dele precisam passar num Teste Desafiador de Mente ou gastam o próximo ataque na isca.'),
             h('Infiltração de Sistema', '1 Ação, alcance Próximo', 'Abra portas blindadas, congele câmeras, desligue lasers de alarme ou dispare sprinklers: Teste de Mente com Vantagem contra a Tensão do dispositivo.')
         ]
@@ -383,7 +385,30 @@ export const APTIDOES = [
             h('Deflexão Vibracional', 'Reação', 'Contra projéteis de vidro, cristal ou outros frágeis, erga uma barreira acústica que os estilhaça: +3 na Defesa.')
         ]
     }
-].map(criarAptidao);
+];
+
+const APTIDOES_PT = DADOS_PT.map(a => criarAptidao(a));
+
+/* Inglês: texto do livro por cima dos mesmos dados (custo, bônus, ids) */
+const APTIDOES_EN_LISTA = DADOS_PT.map(a => {
+    const en = APTIDOES_EN[a.id];
+    return criarAptidao(
+        {
+            ...a,
+            titulo: a.nomeEn,
+            exclusiva: en.exclusiva || a.exclusiva,
+            descricao: en.descricao,
+            criativos: en.criativos,
+            habilidades: en.habilidades.map(([nome, ativ, texto]) => h(nome, ativ, texto))
+        },
+        true
+    );
+});
+
+export let APTIDOES = APTIDOES_PT;
+aoTrocarIdioma(idioma => {
+    APTIDOES = idioma === 'en' ? APTIDOES_EN_LISTA : APTIDOES_PT;
+});
 
 export function obterAptidao(id) {
     return APTIDOES.find(a => a.id === id) || null;

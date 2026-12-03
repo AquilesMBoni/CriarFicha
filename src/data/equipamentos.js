@@ -4,7 +4,9 @@
    slotFicha: em qual campo da Hero Sheet o item aparece.
 ========================================================= */
 
-export const EQUIPAMENTOS = [
+import { aoTrocarIdioma } from '@/lib/idioma';
+
+const EQUIPAMENTOS_PT = [
     {
         id: 'plumber-badge',
         nome: 'Distintivo de Encanador',
@@ -69,3 +71,21 @@ export const EQUIPAMENTOS = [
         desc: 'Granada de clarão ultravioleta a alcance Próximo: quem for pego passa num Teste Desafiador de Agilidade ou Resistência ou fica Cego por 1 rodada. Criaturas intangíveis ou invisíveis voltam a ser vistas e perdem a camuflagem.'
     }
 ];
+
+/* Texto original do livro (inglês): [tipo, descrição] */
+const EN = {
+    'plumber-badge': ['Standard Plumber Issue (0 PAX for affiliated Heroes)', "The iconic star-shaped badge: universal translator, encrypted squad comm-link, and long-range locator in one. It can also project a holographic map of the Location or send out an emergency Plumber beacon. You're a Plumber, so it's free."],
+    blaster: ['Standard Long-Range Weapon', 'Grants +1 to Attack rolls at Near range, dealing 1d6 Energy damage. Switch between lethal plasma and non-lethal stun as a Free Action.'],
+    'energy-cuffs': ['Tactical Restraint • 3 charges/Episode', 'Spend 1 Charge as an Action to cuff a target at Close or Near range (Immobilized; Hard Force or Agility Test to break free). Against an unwilling combatant it takes a successful melee hit or Grapple. Every attempt to force the cuffs deals 1d6 Electrical damage.'],
+    'holo-viewer': ['Infiltration Tool • 3 charges/Episode', 'Spend 1 Charge to project a 3D hologram as a distraction (enemies at Near range must pass a Challenging Mind Test, Tension 15, or waste their next attack on it). Or spend 1 Charge to gain Advantage on a Hack Test against an electronic lock.'],
+    'id-mask': ['Gadget • 1 Action • 3 charges/Episode', 'A hard-light disguise that changes your looks, skin, and voice: Advantage on Subterfuge and social Tests involving it. One Charge lasts a full Scene. It fools eyes and ears, but anyone who touches you can feel your real shape.'],
+    'magno-traction-boots': ['Tactical Equipment • Passive', "Heavy magnetic soles built for ship hulls and asteroid bases. You're immune to zero-gravity disorientation and to being pushed around by wind or gravity, and walking up metal walls doesn't count as Difficult Terrain."],
+    'uv-sun-burst-flare': ['Gadget • 1 Action • 3 charges/Episode', 'A flash-grenade of ultraviolet light across Near range: anyone caught in it must pass a Challenging Agility or Resistance Test or be Blinded for 1 round. Phased or invisible creatures are forced back into view and lose their cloaking.']
+};
+
+const EQUIPAMENTOS_EN = EQUIPAMENTOS_PT.map(e => ({ ...e, nome: e.nomeEn, tipo: EN[e.id][0], desc: EN[e.id][1] }));
+
+export let EQUIPAMENTOS = EQUIPAMENTOS_PT;
+aoTrocarIdioma(idioma => {
+    EQUIPAMENTOS = idioma === 'en' ? EQUIPAMENTOS_EN : EQUIPAMENTOS_PT;
+});

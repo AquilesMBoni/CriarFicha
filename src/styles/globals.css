@@ -9,6 +9,7 @@
    50     tela de carregamento e melhorias da versão Next
    52     cartas de sumô escondidas (planeta secreto Arburia)
    53     textos longos: parágrafos e cartões que expandem
+   54     idioma: bandeiras da abertura e do Sobre
 ========================================================= */
 @import './01-base.css';
 @import './02-omnitrix-menu.css';
@@ -29,3 +30,4 @@
 @import './51-melhorias.css';
 @import './52-cartas-sumo.css';
 @import './53-paragrafos.css';
+@import './54-idioma.css';

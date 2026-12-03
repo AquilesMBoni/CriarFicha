@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { iniciarTunelEstrelas, preCarregarImagem } from '@/lib/efeitos/viagemEspacial';
 import { asset } from '@/lib/asset';
 import { ASSETS_ORIGEM } from '@/data/planetas';
+import { tr } from '@/lib/idioma';
 
 /* =========================================================
    TRANSIÇÃO DE VIAGEM ESPACIAL (DOBRA HIPERESPACIAL)
@@ -14,15 +15,15 @@ import { ASSETS_ORIGEM } from '@/data/planetas';
 ========================================================= */
 const ViagemContext = createContext({ iniciar: (op) => { op?.aoRevelar?.(); op?.aoFinalizar?.(); } });
 
-const PADRAO = {
-    setor: 'DOBRA ESPACIAL // MAPA GALÁCTICO',
-    tituloInicial: 'INICIANDO SALTO...',
-    detalheInicial: 'SINCRONIZANDO SISTEMAS ESTELARES',
-    tituloMeio: 'ATRAVESSANDO SETOR...',
-    detalheMeio: 'CARREGANDO PLANETAS E ESPÉCIES',
+const padrao = () => ({
+    setor: tr('DOBRA ESPACIAL // MAPA GALÁCTICO', 'SPACE FOLD // GALAXY MAP'),
+    tituloInicial: tr('INICIANDO SALTO...', 'STARTING JUMP...'),
+    detalheInicial: tr('SINCRONIZANDO SISTEMAS ESTELARES', 'SYNCING STAR SYSTEMS'),
+    tituloMeio: tr('ATRAVESSANDO SETOR...', 'CROSSING SECTOR...'),
+    detalheMeio: tr('CARREGANDO PLANETAS E ESPÉCIES', 'LOADING PLANETS AND SPECIES'),
     assets: ASSETS_ORIGEM,
     tempoMinimoMs: 950
-};
+});
 
 export function ViagemEspacialProvider({ children }) {
     const canvasRef = useRef(null);
@@ -35,7 +36,7 @@ export function ViagemEspacialProvider({ children }) {
     }, []);
 
     const iniciar = useCallback((opcoes = {}) => {
-        const op = { ...PADRAO, ...opcoes };
+        const op = { ...padrao(), ...opcoes };
         const tunel = iniciarTunelEstrelas(canvasRef.current);
         setEstado({ fase: 'ativa', pct: 8, titulo: op.tituloInicial, detalhe: op.detalheInicial, setor: op.setor });
 
@@ -63,7 +64,7 @@ export function ViagemEspacialProvider({ children }) {
                 if (encerrado) return;
                 encerrado = true;
                 tunel.acelerar();
-                setEstado(s => ({ ...s, pct: 100, titulo: 'ENTRANDO EM ÓRBITA', detalhe: 'SISTEMAS PRONTOS' }));
+                setEstado(s => ({ ...s, pct: 100, titulo: tr('ENTRANDO EM ÓRBITA', 'ENTERING ORBIT'), detalhe: tr('SISTEMAS PRONTOS', 'SYSTEMS READY') }));
                 setTimeout(() => {
                     setEstado(s => ({ ...s, fase: 'chegando' }));
                     setTimeout(() => {

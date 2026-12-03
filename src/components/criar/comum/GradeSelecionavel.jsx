@@ -5,6 +5,7 @@ import { useFicha } from '@/context/FichaContext';
 import { calcularResumo } from '@/lib/calculos';
 import BarraPesquisa, { normalizarTexto } from './BarraPesquisa';
 import CardSelecionavel from './CardSelecionavel';
+import { tr } from '@/lib/idioma';
 
 /**
  * Grade pesquisável de itens (conhecimentos, traços ou equipamentos).
@@ -68,7 +69,7 @@ export default function GradeSelecionavel({ categoria, itens, mapear, gratis, ro
                         />
                     );
                 })}
-                {visiveis.length === 0 && <p className="grade-vazia">Nada encontrado para “{termo}”.</p>}
+                {visiveis.length === 0 && <p className="grade-vazia">{tr('Nada encontrado para', 'Nothing found for')} “{termo}”.</p>}
             </div>
         </>
     );

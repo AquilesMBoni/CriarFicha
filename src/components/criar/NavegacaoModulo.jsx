@@ -1,6 +1,7 @@
 'use client';
 
 import { MODULOS, obterModulo } from './modulos';
+import { tr } from '@/lib/idioma';
 
 /** Botões "anterior / próximo" no rodapé de cada módulo. */
 export default function NavegacaoModulo({ atual, aoTrocar, children }) {
@@ -20,7 +21,7 @@ export default function NavegacaoModulo({ atual, aoTrocar, children }) {
             {children}
             {proximo ? (
                 <button type="button" className="tier-botao-selecionar navegacao-modulo__proximo" style={{ '--tier-cor': 'var(--verde-claro)' }} onClick={() => aoTrocar(proximo.id)}>
-                    PRÓXIMO: {obterModulo(proximo.id).titulo.toUpperCase()} →
+                    {tr('PRÓXIMO', 'NEXT')}: {obterModulo(proximo.id).titulo.toUpperCase()} →
                 </button>
             ) : (
                 <span />

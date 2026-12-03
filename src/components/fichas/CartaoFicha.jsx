@@ -1,5 +1,6 @@
 'use client';
 
+import { tr } from '@/lib/idioma';
 /** Card de uma ficha salva na sessão. */
 export default function CartaoFicha({ ficha, ativa, aoSelecionar }) {
     return (
@@ -18,17 +19,17 @@ export default function CartaoFicha({ ficha, ativa, aoSelecionar }) {
         >
             <div className="card-ficha-salva__topo">
                 <span className="card-ficha-salva__tier">TIER {ficha.tier || 'D'}</span>
-                <span className="card-ficha-salva__hora">{ficha.origemLivro ? 'LIVRO OFICIAL' : `Criada às ${ficha.criadaEm || '--:--'}`}</span>
+                <span className="card-ficha-salva__hora">{ficha.origemLivro ? tr('LIVRO OFICIAL', 'OFFICIAL BOOK') : tr(`Criada às ${ficha.criadaEm || '--:--'}`, `Created at ${ficha.criadaEm || '--:--'}`)}</span>
             </div>
-            <h3>{ficha.heroName || 'Herói Sem Nome'}</h3>
+            <h3>{ficha.heroName || tr('Herói Sem Nome', 'Unnamed Hero')}</h3>
             <p className="card-ficha-salva__meta">
-                <strong>{ficha.especie || 'Espécie não definida'}</strong> ({ficha.planetaNatal || '—'}) • {ficha.arquetipo?.nome || 'Sem arquétipo'}
+                <strong>{ficha.especie || tr('Espécie não definida', 'Species not set')}</strong> ({ficha.planetaNatal || '—'}) • {ficha.arquetipo?.nome || tr('Sem arquétipo', 'No archetype')}
                 <br />
-                PAX Disponível: {ficha.paxDisponivel ?? 0} / {ficha.paxTotal ?? 30}
+                {tr('PAX Disponível', 'PAX Available')}: {ficha.paxDisponivel ?? 0} / {ficha.paxTotal ?? 30}
             </p>
             <div className="card-ficha-salva__rodape">
-                <span>{ativa ? '● EDITANDO HERO RECORD' : 'CLIQUE PARA ABRIR'}</span>
-                <span>PDF EDITÁVEL &gt;</span>
+                <span>{ativa ? tr('● EDITANDO HERO RECORD', '● EDITING HERO RECORD') : tr('CLIQUE PARA ABRIR', 'CLICK TO OPEN')}</span>
+                <span>{tr('PDF EDITÁVEL >', 'EDITABLE PDF >')}</span>
             </div>
         </article>
     );

@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { CARTAS_SUMO, IMAGEM_CARTA, TOTAL_CARTAS, lerCartas, salvarCartas } from '@/data/cartasSumo';
 import { asset } from '@/lib/asset';
+import { tr } from '@/lib/idioma';
+import { useIdioma } from './IdiomaContext';
 
 /**
  * Caça às cartas de sumô: guarda quais cartas já foram achadas e mostra a
@@ -21,6 +23,7 @@ const CartasSumoContext = createContext({
 const SAIDA_MS = 380;
 
 export function CartasSumoProvider({ children }) {
+    useIdioma(); /* redesenha a revelação no idioma novo */
     const [coletadas, setColetadas] = useState([]);
     const [hidratado, setHidratado] = useState(false);
     const [revelacao, setRevelacao] = useState(null);
@@ -108,14 +111,14 @@ export function CartasSumoProvider({ children }) {
                     className={`carta-sumo-revelacao fase-${revelacao.fase}${revelacao.completa ? ' completa' : ''}`}
                     role="dialog"
                     aria-modal="true"
-                    aria-label="Carta de sumô encontrada"
+                    aria-label={tr('Carta de sumô encontrada', 'Sumo card found')}
                     onClick={fechar}
                 >
                     <div className="carta-sumo-revelacao__fundo" aria-hidden="true" />
                     <img
                         className="carta-sumo-revelacao__carta"
                         src={asset(IMAGEM_CARTA)}
-                        alt="Carta de sumô dourada"
+                        alt={tr('Carta de sumô dourada', 'Golden sumo card')}
                         draggable={false}
                         style={
                             noEsconderijo
@@ -131,7 +134,7 @@ export function CartasSumoProvider({ children }) {
 
                     <div className="carta-sumo-revelacao__info" onClick={e => e.stopPropagation()}>
                         <span className="carta-sumo-revelacao__tag">
-                            {revelacao.completa ? 'COLEÇÃO COMPLETA' : 'CARTA DE SUMÔ ENCONTRADA'}
+                            {revelacao.completa ? tr('COLEÇÃO COMPLETA', 'COLLECTION COMPLETE') : tr('CARTA DE SUMÔ ENCONTRADA', 'SUMO CARD FOUND')}
                         </span>
                         <strong className="carta-sumo-revelacao__contagem">
                             {revelacao.numero} / {TOTAL_CARTAS}
@@ -144,22 +147,24 @@ export function CartasSumoProvider({ children }) {
                         <p>
                             {revelacao.completa ? (
                                 <>
-                                    Um novo mundo apareceu no mapa galáctico: <b>ARBURIA</b>, o planeta natal dos Pelarotas Arburianos.
+                                    {tr('Um novo mundo apareceu no mapa galáctico: ', 'A new world has appeared on the galaxy map: ')}
+                                    <b>ARBURIA</b>
+                                    {tr(', o planeta natal dos Pelarotas Arburianos.', ', home world of the Arburian Pelarotas.')}
                                 </>
                             ) : TOTAL_CARTAS - revelacao.numero === 1 ? (
-                                'Falta só uma. Ela está escondida em algum lugar do site...'
+                                tr('Falta só uma. Ela está escondida em algum lugar do site...', "Just one left. It's hidden somewhere on the site...")
                             ) : (
-                                `Faltam ${TOTAL_CARTAS - revelacao.numero}. Continue procurando pelo site...`
+                                tr(`Faltam ${TOTAL_CARTAS - revelacao.numero}. Continue procurando pelo site...`, `${TOTAL_CARTAS - revelacao.numero} to go. Keep searching the site...`)
                             )}
                         </p>
                         <div className="carta-sumo-revelacao__acoes">
                             {revelacao.completa && (
                                 <Link href="/criar-fichas/#origem" className="carta-sumo-revelacao__botao principal" onClick={fechar}>
-                                    VER ARBURIA NO MAPA
+                                    {tr('VER ARBURIA NO MAPA', 'SEE ARBURIA ON THE MAP')}
                                 </Link>
                             )}
                             <button type="button" className="carta-sumo-revelacao__botao" onClick={fechar} autoFocus>
-                                {revelacao.completa ? 'FECHAR' : 'CONTINUAR PROCURANDO'}
+                                {revelacao.completa ? tr('FECHAR', 'CLOSE') : tr('CONTINUAR PROCURANDO', 'KEEP SEARCHING')}
                             </button>
                         </div>
                     </div>

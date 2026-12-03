@@ -7,6 +7,7 @@ import CartaSumo from '@/components/ui/CartaSumo';
 import { asset } from '@/lib/asset';
 import { animarSequencia, criarControladorCanvas } from '@/lib/efeitos/bolhas';
 import { prefereMenosMovimento } from '@/lib/movimento';
+import { tr } from '@/lib/idioma';
 
 /**
  * HERO PARALLAX — 5 camadas que se movem em velocidades diferentes na rolagem.
@@ -77,7 +78,7 @@ export default function ParallaxHero() {
     }, [introConcluida]);
 
     return (
-        <section className="parallax-hero" id="parallax-hero" ref={secaoRef} aria-label="Abertura Ben 10 Beyond">
+        <section className="parallax-hero" id="parallax-hero" ref={secaoRef} aria-label={tr('Abertura Ben 10 Beyond', 'Ben 10 Beyond opening')}>
             <img ref={espacoRef} src={asset('/img/parallax/espaco.webp')} alt="" className="parallax-camada parallax-espaco" aria-hidden="true" />
             {/* Carta de sumô escondida entre as estrelas (acompanha a camada do espaço) */}
             <div ref={cartaCeuRef} className="parallax-carta-ceu">
@@ -88,11 +89,11 @@ export default function ParallaxHero() {
             <TituloBolhas ref={tituloRef} as="h2" id="parallax-titulo" className="parallax-titulo" texto="BEN 10 BEYOND" />
             <canvas ref={canvasRef} className="parallax-bolhas-titulo" aria-hidden="true" />
 
-            <img ref={naveRef} src={asset('/img/parallax/nave.webp')} alt="Nave espacial decolando da base" className="parallax-camada parallax-nave" />
+            <img ref={naveRef} src={asset('/img/parallax/nave.webp')} alt={tr('Nave espacial decolando da base', 'Spaceship taking off from the base')} className="parallax-camada parallax-nave" />
             <img ref={chaoRef} src={asset('/img/parallax/chao_base.webp')} alt="" className="parallax-camada parallax-chao" aria-hidden="true" />
 
             <div className="parallax-hero__indicacao">
-                <span>ROLE PARA EXPLORAR</span>
+                <span>{tr('ROLE PARA EXPLORAR', 'SCROLL TO EXPLORE')}</span>
                 <span className="parallax-hero__seta">↓</span>
             </div>
         </section>

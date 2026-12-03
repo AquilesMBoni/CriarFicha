@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { asset } from '@/lib/asset';
 import { iniciarPlaneta3d } from '@/lib/efeitos/planeta3d';
+import { tr } from '@/lib/idioma';
 
 /* Resolve os caminhos de /public com o basePath do GitHub Pages */
 function resolverCaminhos(cena) {
@@ -54,7 +55,7 @@ function CartaSumoGiratoria({ planeta, aoCarregar }) {
         >
             <img
                 src={asset(planeta.imagemPlaneta)}
-                alt={`Carta de sumô dourada no lugar de ${planeta.planeta}`}
+                alt={tr(`Carta de sumô dourada no lugar de ${planeta.planeta}`, `Golden sumo card in place of ${planeta.planeta}`)}
                 draggable={false}
                 style={{ transform: `rotateX(${giro.x}deg) rotateY(${giro.y}deg)` }}
             />
@@ -87,23 +88,23 @@ export default function PlanetaVisualizador({ planeta, aoCarregar }) {
 
     if (planeta.cartaSumo) {
         return (
-            <div className="planeta-3d-palco planeta-carta-palco" aria-label={`${planeta.planeta}: carta de sumô dourada`}>
+            <div className="planeta-3d-palco planeta-carta-palco" aria-label={`${planeta.planeta}: ${tr('carta de sumô dourada', 'golden sumo card')}`}>
                 <CartaSumoGiratoria planeta={planeta} aoCarregar={aoCarregar} />
-                <span className="planeta-glb-badge">ARRASTE PARA GIRAR</span>
+                <span className="planeta-glb-badge">{tr('ARRASTE PARA GIRAR', 'DRAG TO ROTATE')}</span>
             </div>
         );
     }
 
     return (
-        <div className="planeta-3d-palco" ref={palcoRef} aria-label={`Visualização 3D de ${planeta.planeta}`}>
+        <div className="planeta-3d-palco" ref={palcoRef} aria-label={tr(`Visualização 3D de ${planeta.planeta}`, `3D view of ${planeta.planeta}`)}>
             {falhou || !planeta.cena3d ? (
                 <div
                     className={`planeta-esfera-provisoria planeta-esfera-provisoria--${planeta.classeEsfera || 'terra'}`}
                     style={{ '--planeta-cor': planeta.cor }}
-                    aria-label={`Representação visual de ${planeta.planeta}`}
+                    aria-label={tr(`Representação visual de ${planeta.planeta}`, `Visual representation of ${planeta.planeta}`)}
                 />
             ) : (
-                <span className="planeta-glb-badge">ARRASTE PARA GIRAR</span>
+                <span className="planeta-glb-badge">{tr('ARRASTE PARA GIRAR', 'DRAG TO ROTATE')}</span>
             )}
         </div>
     );

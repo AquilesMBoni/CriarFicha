@@ -14,6 +14,7 @@ import { CONHECIMENTOS } from '@/data/conhecimentos';
 import { TRACOS } from '@/data/tracos';
 import { EQUIPAMENTOS } from '@/data/equipamentos';
 import { textoCorrido } from '@/lib/texto';
+import { tr } from '@/lib/idioma';
 
 export const CUSTO_ATRIBUTO = 3;
 export const CUSTO_ENERGIA = 2;
@@ -106,9 +107,9 @@ export function calcularBonusGratis(r) {
     }
 
     const avisos = [];
-    if (arqId === 'o-tecnocerebro') avisos.push({ modulo: 'conhecimento', texto: 'Tecnocérebro: o Conhecimento Tech já vem marcado e sai de graça.' });
-    if (humano) avisos.push({ modulo: 'conhecimento', texto: 'Humano (Versatilidade): 1 Conhecimento e 1 Traço Básico extras sem custo.' });
-    if (arqId === 'o-fora-da-lei') avisos.push({ modulo: 'detalhes', texto: 'Fora da Lei: 1 item de Armas & Equipamentos sai de graça (o mais caro escolhido).' });
+    if (arqId === 'o-tecnocerebro') avisos.push({ modulo: 'conhecimento', texto: tr('Tecnocérebro: o Conhecimento Tech já vem marcado e sai de graça.', 'Techno-Brain: the Tech Skill comes pre-selected and free.') });
+    if (humano) avisos.push({ modulo: 'conhecimento', texto: tr('Humano (Versatilidade): 1 Conhecimento e 1 Traço Básico extras sem custo.', 'Human (Versatility): one bonus Skill and one bonus Basic Trait for free.') });
+    if (arqId === 'o-fora-da-lei') avisos.push({ modulo: 'detalhes', texto: tr('Fora da Lei: 1 item de Armas & Equipamentos sai de graça (o mais caro escolhido).', 'Outlaw: one item from Weapons and Gear is free (the most expensive one picked).') });
 
     return { conhecimentosGratis, tracosGratis, equipamentosGratis, avisos };
 }
@@ -173,15 +174,15 @@ export function calcularResumo(r) {
     };
 
     const pendencias = [];
-    if (!r.tier) pendencias.push({ modulo: 'tier', texto: 'Escolha um Tier (D ou C).' });
-    if (!planeta) pendencias.push({ modulo: 'origem', texto: 'Escolha um planeta natal e a espécie.' });
-    else if (!r.origem.confirmada) pendencias.push({ modulo: 'origem', texto: 'Confirme a origem e o arquétipo na ficha.' });
+    if (!r.tier) pendencias.push({ modulo: 'tier', texto: tr('Escolha um Tier (D ou C).', 'Choose a Tier (D or C).') });
+    if (!planeta) pendencias.push({ modulo: 'origem', texto: tr('Escolha um planeta natal e a espécie.', 'Choose a home planet and species.') });
+    else if (!r.origem.confirmada) pendencias.push({ modulo: 'origem', id: 'confirmar', texto: tr('Confirme a origem e o arquétipo na ficha.', 'Confirm your origin and archetype on the sheet.') });
     if (r.origem.habilidadesArquetipo.length < HABILIDADES_POR_ARQUETIPO) {
-        pendencias.push({ modulo: 'origem', texto: `Escolha ${HABILIDADES_POR_ARQUETIPO} habilidades de arquétipo (${r.origem.habilidadesArquetipo.length}/${HABILIDADES_POR_ARQUETIPO}).` });
+        pendencias.push({ modulo: 'origem', texto: tr(`Escolha ${HABILIDADES_POR_ARQUETIPO} habilidades de arquétipo (${r.origem.habilidadesArquetipo.length}/${HABILIDADES_POR_ARQUETIPO}).`, `Choose ${HABILIDADES_POR_ARQUETIPO} archetype abilities (${r.origem.habilidadesArquetipo.length}/${HABILIDADES_POR_ARQUETIPO}).`) });
     }
-    if (planeta && !caminho) pendencias.push({ modulo: 'origem', texto: 'Escolha 1 Caminho Evolutivo.' });
-    if (!r.detalhes.heroName.trim()) pendencias.push({ modulo: 'detalhes', texto: 'Dê um nome ao herói.' });
-    if (paxDisponivel < 0) pendencias.push({ modulo: 'conhecimento', texto: `Você passou do orçamento em ${-paxDisponivel} PAX.` });
+    if (planeta && !caminho) pendencias.push({ modulo: 'origem', texto: tr('Escolha 1 Caminho Evolutivo.', 'Choose 1 Evolutionary Path.') });
+    if (!r.detalhes.heroName.trim()) pendencias.push({ modulo: 'detalhes', bloqueia: true, texto: tr('Dê um nome ao herói.', 'Give your hero a name.') });
+    if (paxDisponivel < 0) pendencias.push({ modulo: 'conhecimento', bloqueia: true, texto: tr(`Você passou do orçamento em ${-paxDisponivel} PAX.`, `You're over budget by ${-paxDisponivel} PAX.`) });
 
     return {
         tier,
@@ -221,29 +222,29 @@ export function montarFichaFinal(r, resumo = calcularResumo(r)) {
         .filter(Boolean)
         .map(t => ({
             id: t.id,
-            nome: `${t.nome} (${t.nomeEn})`,
+            nome: t.nome === t.nomeEn ? t.nome : `${t.nome} (${t.nomeEn})`,
             tierTraco: t.tierTraco,
             custo: resumo.bonus.tracosGratis.has(t.id) ? 0 : t.custo
         }));
 
     const equipamentos = r.equipamentos.map(id => EQUIPAMENTOS.find(e => e.id === id)).filter(Boolean);
-    const rotuloEquip = e => `${e.nome} (${resumo.bonus.equipamentosGratis.has(e.id) ? 'grátis' : `${e.custo} PAX`})`;
+    const rotuloEquip = e => `${e.nome} (${resumo.bonus.equipamentosGratis.has(e.id) ? tr('grátis', 'free') : `${e.custo} PAX`})`;
     const juntar = (texto, slot) => [texto.trim(), ...equipamentos.filter(e => (e.slotFicha || 'gadgets') === slot).map(rotuloEquip)]
         .filter(Boolean)
         .join(' | ');
 
     const habilidades = arquetipo.habilidades
-        .filter(h => r.origem.habilidadesArquetipo.includes(h.textoCompleto))
-        .map(h => `${h.textoCompleto}: ${h.descricao}`);
+        .filter(h => r.origem.habilidadesArquetipo.includes(h.chave))
+        .map(h => `${h.textoCompleto}: ${textoCorrido(h.descricao)}`);
 
     const complicacoes = bio.complicacoes.map(c => `${c.titulo}: ${textoCorrido(c.descricao)}`);
     if (d.limitacaoNome.trim()) complicacoes.push(`${d.limitacaoNome.trim()}${d.limitacaoDesc.trim() ? ` — ${d.limitacaoDesc.trim()}` : ''}`);
 
-    const motivacao = [d.motivacao.trim(), d.bordao.trim() ? `Bordão: "${d.bordao.trim()}"` : ''].filter(Boolean).join(' • ');
+    const motivacao = [d.motivacao.trim(), d.bordao.trim() ? `${tr('Bordão', 'Catchphrase')}: "${d.bordao.trim()}"` : ''].filter(Boolean).join(' • ');
 
     return {
         id: `ficha_${Date.now()}`,
-        criadaEm: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+        criadaEm: new Date().toLocaleTimeString(tr('pt-BR', 'en-US'), { hour: '2-digit', minute: '2-digit' }),
         heroName: d.heroName.trim(),
         player: d.player.trim(),
         especie: planeta?.especie || '',
@@ -263,13 +264,13 @@ export function montarFichaFinal(r, resumo = calcularResumo(r)) {
         bonusAtaque: tier.bonusAtaque,
         dadoDano: tier.dadoDano,
         reducaoDano: resumo.reducaoDano,
-        pontosAcao: '3/Turno',
+        pontosAcao: tr('3/Turno', '3/Turn'),
         condicoes: { tired: false, wounded: false, defeated: false },
         statusTracking: '',
         pontosHeroi: resumo.pontosHeroi,
         percepcaoUnica: planeta ? `${bio.percepcaoUnica.titulo}: ${textoCorrido(bio.percepcaoUnica.descricao)}` : '',
         complicacaoEspecie: complicacoes.join(' / '),
-        caminhoEvolutivo: caminho ? `${caminho.titulo} — ${textoCorrido(caminho.beneficio).replace(/^BENEFÍCIO:\s*/, '')}` : '',
+        caminhoEvolutivo: caminho ? `${caminho.titulo} — ${textoCorrido(caminho.beneficio).replace(/^(BENEFÍCIO|BENEFIT):\s*/, '')}` : '',
         arquetipo: {
             nome: arquetipo.label,
             falha: arquetipo.falha,
@@ -283,11 +284,11 @@ export function montarFichaFinal(r, resumo = calcularResumo(r)) {
             ...resumo.idsAptidoes
                 .map(id => resumo.aptidoesValidas.find(a => a.id === id))
                 .filter(Boolean)
-                .map(a => ({ nome: a.titulo, grau: 'Grau 1', pax: a.custoPax, notas: a.resumo })),
+                .map(a => ({ nome: a.titulo, grau: tr('Grau 1', 'Grade 1'), pax: a.custoPax, notas: a.resumo })),
             ...resumo.aptidoesValidas
                 .filter(a => a.daEspecie && !resumo.idsAptidoes.includes(a.id))
-                .map(a => ({ nome: a.titulo, grau: 'Grau 0', pax: 0, notas: 'Só Usos Criativos (grátis pela espécie)' })),
-            ...(bio.versatilidade ? [{ nome: 'Versatilidade', grau: 'Humano', pax: 0, notas: '1 Conhecimento e 1 Traço Básico extras' }] : [])
+                .map(a => ({ nome: a.titulo, grau: tr('Grau 0', 'Grade 0'), pax: 0, notas: tr('Só Usos Criativos (grátis pela espécie)', 'Creative Uses only (free from species)') })),
+            ...(bio.versatilidade ? [{ nome: tr('Versatilidade', 'Versatility'), grau: tr('Humano', 'Human'), pax: 0, notas: tr('1 Conhecimento e 1 Traço Básico extras', 'One bonus Skill and one bonus Basic Trait') }] : [])
         ],
         armaPrimaria: juntar(d.armaPrimaria, 'armaPrimaria'),
         armadura: juntar(d.armadura, 'armadura'),
