@@ -3,10 +3,14 @@
 ========================================================= */
 import { prefereMenosMovimento } from '@/lib/movimento';
 import { corTema, corTemaHex } from '@/lib/tema';
+import { dprEfeitos, modoLeve, observarVisibilidade } from '@/lib/desempenho';
 
 export function iniciarDivisorCircuito(canvas, semente = 0) {
     const ctx = canvas.getContext('2d');
     const reduzido = prefereMenosMovimento();
+    /* Brilho (shadowBlur) só no PC */
+    const brilho = modoLeve() ? 0 : 1;
+    let visivel = true;
     const trilhas = [];
     const pontos = [];
     let w = 0;
@@ -45,7 +49,7 @@ export function iniciarDivisorCircuito(canvas, semente = 0) {
         const r = canvas.parentElement.getBoundingClientRect();
         w = Math.max(1, Math.round(r.width));
         h = Math.max(1, Math.round(r.height));
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = dprEfeitos();
         canvas.width = w * dpr;
         canvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -62,7 +66,7 @@ export function iniciarDivisorCircuito(canvas, semente = 0) {
             ctx.save();
             ctx.strokeStyle = corTema(140, 235, 45, 0.42);
             ctx.shadowColor = corTemaHex('#9dff2e');
-            ctx.shadowBlur = 8;
+            ctx.shadowBlur = 8 * brilho;
             ctx.lineWidth = 2;
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
@@ -93,23 +97,31 @@ export function iniciarDivisorCircuito(canvas, semente = 0) {
                 const a = tr.pts[s];
                 const b = tr.pts[s + 1];
                 ctx.fillStyle = corTemaHex('#eaffb8');
-                ctx.shadowBlur = 12;
+                ctx.shadowBlur = 12 * brilho;
                 ctx.beginPath();
                 ctx.arc(a.x + (b.x - a.x) * local, a.y + (b.y - a.y) * local, 2.6, 0, Math.PI * 2);
                 ctx.fill();
             }
             ctx.restore();
         }
-        if (!reduzido) raf = requestAnimationFrame(desenhar);
+        if (!reduzido && visivel) raf = requestAnimationFrame(desenhar);
     }
 
     const obs = new ResizeObserver(redimensionar);
     obs.observe(canvas.parentElement);
     redimensionar();
     raf = requestAnimationFrame(desenhar);
+    /* O dossiê tem vários divisores: só anima o que está na tela */
+    const pararObsTela = observarVisibilidade(canvas, v => {
+        if (v === visivel) return;
+        visivel = v;
+        cancelAnimationFrame(raf);
+        if (v) raf = requestAnimationFrame(desenhar);
+    });
 
     return () => {
         cancelAnimationFrame(raf);
+        pararObsTela();
         obs.disconnect();
     };
 }

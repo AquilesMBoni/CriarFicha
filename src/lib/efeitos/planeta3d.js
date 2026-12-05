@@ -11,6 +11,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { prefereMenosMovimento } from '@/lib/movimento';
+import { dprEfeitos, modoLeve, observarVisibilidade } from '@/lib/desempenho';
 
 /* Sprite circular suave para partículas e brilhos */
 function texturaBrilho(corCentro = '#ffffff', corMeio = 'rgba(255,255,255,0.6)') {
@@ -272,8 +273,8 @@ export function iniciarPlaneta3d(container, cfg, aoCarregar) {
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
     camera.position.set(0, 0, 4.7);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const renderer = new THREE.WebGLRenderer({ antialias: !modoLeve(), alpha: true });
+    renderer.setPixelRatio(dprEfeitos());
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = cfg.exposicao ?? 1.1;
@@ -421,7 +422,19 @@ export function iniciarPlaneta3d(container, cfg, aoCarregar) {
     let raf;
     let anterior = performance.now();
     const inicio = anterior;
+    /* Para de desenhar quando o planeta sai da tela (o dossiê é longo) */
+    let visivel = true;
+    const pararObsTela = observarVisibilidade(container, v => {
+        if (v === visivel) return;
+        visivel = v;
+        cancelAnimationFrame(raf);
+        if (v) {
+            anterior = performance.now();
+            animar();
+        }
+    });
     function animar() {
+        if (!visivel) return;
         raf = requestAnimationFrame(animar);
         const agora = performance.now();
         const dt = Math.min(0.05, (agora - anterior) / 1000);
@@ -460,6 +473,7 @@ export function iniciarPlaneta3d(container, cfg, aoCarregar) {
 
     return () => {
         cancelAnimationFrame(raf);
+        pararObsTela();
         obs.disconnect();
         controles.dispose();
         cena.traverse(obj => {

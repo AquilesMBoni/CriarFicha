@@ -8,8 +8,13 @@
 ========================================================= */
 import { prefereMenosMovimento } from '@/lib/movimento';
 import { corTema, corTemaHex } from '@/lib/tema';
+import { CONSULTA_CELULAR, dprEfeitos, modoLeve, observarVisibilidade } from '@/lib/desempenho';
 
-const dprLimitado = () => Math.min(window.devicePixelRatio || 1, 2);
+const dprLimitado = dprEfeitos;
+
+/* Brilho (shadowBlur) é o que mais pesa no canvas: no celular as bolhas vão sem ele */
+let comBrilho = null;
+const bolhasComBrilho = () => (comBrilho ??= !modoLeve());
 
 export class BolhaMaterializacao {
     constructor(x, y, escala = 1, opcoes = {}) {
@@ -61,8 +66,10 @@ export class BolhaMaterializacao {
             ctx.strokeStyle = corTema(185, 255, 53, this.opacidade);
         }
 
-        ctx.shadowColor = corTemaHex('#b9ff35');
-        ctx.shadowBlur = 12;
+        if (bolhasComBrilho()) {
+            ctx.shadowColor = corTemaHex('#b9ff35');
+            ctx.shadowBlur = 12;
+        }
         ctx.fill();
         ctx.lineWidth = 1.5;
         ctx.stroke();
@@ -136,7 +143,13 @@ export function criarControladorCanvas(secao, canvas) {
  * Devolve { duracao, cancelar }.
  */
 export function animarSequencia(controlador, letras, opcoes = {}) {
-    const { atrasoInicial = 120, intervalo = 75, bolhasPorLetra = 14, passoBolha = 1, escalaBolha = 1 } = opcoes;
+    const { atrasoInicial = 120, intervalo = 75, escalaBolha = 1 } = opcoes;
+    let { bolhasPorLetra = 14, passoBolha = 1 } = opcoes;
+    if (!bolhasComBrilho()) {
+        /* Modo leve: metade das bolhas */
+        bolhasPorLetra = Math.max(3, Math.round(bolhasPorLetra * 0.6));
+        passoBolha = Math.max(passoBolha, 2);
+    }
 
     if (prefereMenosMovimento()) {
         letras.forEach(span => span.classList.add('visivel'));
@@ -160,10 +173,11 @@ export function animarSequencia(controlador, letras, opcoes = {}) {
    RASTRO DE BOLHAS DO MOUSE (canvas fixo na tela toda)
 --------------------------------------------------------- */
 export function iniciarRastroMouse(canvas) {
-    if (prefereMenosMovimento()) return () => {};
+    /* Só com mouse: no toque o rastro atrapalha a rolagem e gasta bateria */
+    if (prefereMenosMovimento() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return () => {};
     const ctx = canvas.getContext('2d');
     const particulas = [];
-    let rafId;
+    let rafId = null;
 
     function ajustar() {
         const escala = dprLimitado();
@@ -187,6 +201,8 @@ export function iniciarRastroMouse(canvas) {
                 verde: Math.random() > 0.5
             });
         }
+        /* O loop só roda enquanto há bolhas (antes limpava a tela inteira a cada quadro, mesmo parado) */
+        if (rafId === null) rafId = requestAnimationFrame(animar);
     }
 
     function animar() {
@@ -209,13 +225,12 @@ export function iniciarRastroMouse(canvas) {
             ctx.lineWidth = 1.5;
             ctx.stroke();
         }
-        rafId = requestAnimationFrame(animar);
+        rafId = particulas.length > 0 ? requestAnimationFrame(animar) : null;
     }
 
     ajustar();
     window.addEventListener('resize', ajustar);
     window.addEventListener('pointermove', aoMover, { passive: true });
-    animar();
 
     return () => {
         cancelAnimationFrame(rafId);
@@ -228,8 +243,11 @@ export function iniciarRastroMouse(canvas) {
    BOLHAS PRETAS DO FUNDO — SEÇÃO MAN OF ACTION
 --------------------------------------------------------- */
 export function iniciarBolhasFundo(canvas) {
+    /* No celular o fundo vira bolhas em CSS (ver 55-celular.css) */
+    if (window.matchMedia(CONSULTA_CELULAR).matches) return () => {};
     const ctx = canvas.getContext('2d');
     const reduzido = prefereMenosMovimento();
+    let visivel = true;
     const aleatorio = (min, max) => Math.random() * (max - min) + min;
     let bolhas = [];
     let largura = 0;
@@ -283,7 +301,7 @@ export function iniciarBolhasFundo(canvas) {
             ctx.arc(b.x, b.y, b.raio, 0, Math.PI * 2);
             ctx.fill();
         });
-        if (!reduzido) rafId = requestAnimationFrame(desenhar);
+        if (!reduzido && visivel) rafId = requestAnimationFrame(desenhar);
     }
 
     function ajustar() {
@@ -301,8 +319,16 @@ export function iniciarBolhasFundo(canvas) {
 
     ajustar();
     window.addEventListener('resize', ajustar);
+    /* Pausa quando a seção sai da tela */
+    const pararObs = observarVisibilidade(canvas, v => {
+        if (v === visivel) return;
+        visivel = v;
+        cancelAnimationFrame(rafId);
+        if (v) desenhar();
+    });
     return () => {
         cancelAnimationFrame(rafId);
+        pararObs();
         window.removeEventListener('resize', ajustar);
     };
 }

@@ -7,9 +7,11 @@ import { imagemEspecieDoTema, obterPlaneta } from '@/data/planetas';
 import { useInterface } from '@/context/InterfaceContext';
 import { useViagemEspacial } from '../ViagemEspacial';
 import MapaGalaxia from './MapaGalaxia';
+import ListaPlanetas from './ListaPlanetas';
 import DossiePlaneta from './DossiePlaneta';
 import { TooltipProvider } from './TooltipFlutuante';
 import { tr } from '@/lib/idioma';
+import { useCelular } from '@/lib/useMidia';
 
 /**
  * MÓDULO 02 — ORIGEM & ARQUÉTIPO
@@ -21,6 +23,8 @@ export default function ModuloOrigem({ aoTrocar }) {
     const { notificar } = useToast();
     const viagem = useViagemEspacial();
     const { modoAlbedo } = useInterface();
+    /* null até saber o tamanho da tela: evita montar o mapa 3D à toa no celular */
+    const celular = useCelular();
     const [tela, setTela] = useState(rascunho.origem.planetaId ? 'planeta' : 'galaxia');
     const carregamento3d = useRef(null);
 
@@ -65,7 +69,11 @@ export default function ModuloOrigem({ aoTrocar }) {
         <TooltipProvider>
             <div className="origem-container" style={planeta ? { '--planeta-destaque': planeta.cor } : undefined}>
                 {tela === 'galaxia' || !planeta ? (
-                    <MapaGalaxia planetaSelecionado={rascunho.origem.planetaId} aoEscolher={abrirDossie} />
+                    celular === null ? null : celular ? (
+                        <ListaPlanetas planetaSelecionado={rascunho.origem.planetaId} aoEscolher={abrirDossie} />
+                    ) : (
+                        <MapaGalaxia planetaSelecionado={rascunho.origem.planetaId} aoEscolher={abrirDossie} />
+                    )
                 ) : (
                     <DossiePlaneta planeta={planeta} aoVoltar={() => setTela('galaxia')} aoModeloCarregado={aoModeloCarregado} aoConfirmar={confirmar} />
                 )}

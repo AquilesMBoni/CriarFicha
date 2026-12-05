@@ -462,3 +462,29 @@
         padding: 24px 20px;
     }
 }
+
+/* Botão "ver todos os Tiers" (só aparece no modo empilhado, quando um Tier está aberto) */
+.tier-voltar-lista {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 10px 18px;
+    border: 1.5px solid var(--tier-cor, var(--verde-claro));
+    border-radius: 999px;
+    background: transparent;
+    color: var(--tier-cor, var(--verde-claro));
+    font-family: var(--fonte-texto);
+    font-size: 13.5px;
+    font-weight: bold;
+    letter-spacing: .1em;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.tier-voltar-lista:hover,
+.tier-voltar-lista:focus-visible {
+    background: var(--tier-cor, var(--verde-claro));
+    color: hsl(calc(var(--tema-h) + 39.2deg * var(--tema-k)) 23.1% 2.5%);
+    outline: none;
+}

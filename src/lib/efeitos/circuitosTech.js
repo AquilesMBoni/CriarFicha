@@ -6,17 +6,22 @@
 ========================================================= */
 import { prefereMenosMovimento } from '@/lib/movimento';
 import { corTema, corTemaHex } from '@/lib/tema';
+import { dprEfeitos, modoLeve } from '@/lib/desempenho';
 
 export function iniciarFundoTech(canvas, obterEstado) {
     const ctx = canvas.getContext('2d');
     const reduzido = prefereMenosMovimento();
+    /* Modo leve (celular): brilho bem menor e 30 quadros por segundo */
+    const leve = modoLeve();
+    const brilho = leve ? 0.35 : 1;
+    let quadro = 0;
     let largura = 0;
     let altura = 0;
     let tempo = 0;
     let rafId;
 
     function redimensionar() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = dprEfeitos();
         largura = window.innerWidth;
         altura = window.innerHeight;
         canvas.width = Math.floor(largura * dpr);
@@ -35,7 +40,7 @@ export function iniciarFundoTech(canvas, obterEstado) {
         ctx.strokeStyle = corTema(148, 255, 38, Math.min(1, 0.28 + intensidade * 0.72));
         ctx.lineWidth = espessura + intensidade * 2.2;
         ctx.shadowColor = corTemaHex('#8eff29');
-        ctx.shadowBlur = 10 + intensidade * 22;
+        ctx.shadowBlur = (10 + intensidade * 22) * brilho;
         ctx.stroke();
 
         if (intensidade > 0.35) {
@@ -66,7 +71,7 @@ export function iniciarFundoTech(canvas, obterEstado) {
                     ctx.arc(s.x + s.dx * t, s.y + s.dy * t, 3.2 + intensidade * 2.5, 0, Math.PI * 2);
                     ctx.fillStyle = corTemaHex('#e8ffbe');
                     ctx.shadowColor = corTemaHex('#b9ff35');
-                    ctx.shadowBlur = 18;
+                    ctx.shadowBlur = 18 * brilho;
                     ctx.fill();
                     break;
                 }
@@ -81,7 +86,7 @@ export function iniciarFundoTech(canvas, obterEstado) {
         ctx.beginPath();
         ctx.arc(x, y, raio, 0, Math.PI * 2);
         ctx.shadowColor = corTemaHex('#8eff29');
-        ctx.shadowBlur = 14 + intensidade * 18;
+        ctx.shadowBlur = (14 + intensidade * 18) * brilho;
         if (vazado) {
             ctx.fillStyle = corTemaHex('#030603');
             ctx.fill();
@@ -146,7 +151,11 @@ export function iniciarFundoTech(canvas, obterEstado) {
     }
 
     function renderizar() {
-        tempo++;
+        if (leve && quadro++ % 2) {
+            rafId = requestAnimationFrame(renderizar);
+            return;
+        }
+        tempo += leve ? 2 : 1;
         const est = obterEstado();
         ctx.clearRect(0, 0, largura, altura);
 
