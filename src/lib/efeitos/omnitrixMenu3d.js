@@ -14,6 +14,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { CORES_ALBEDO, CORES_NORMAL } from '@/lib/tema';
+import { dprEfeitos, modoLeve, observarVisibilidade } from '@/lib/desempenho';
 
 /* +1 = direita (próxima página / ▶), -1 = esquerda (página anterior / ◀) */
 export const COMBINACAO_SECRETA = [1, -1, -1, 1, 1, 1, 1, -1];
@@ -83,8 +84,8 @@ export function iniciarMenuOmnitrix({
         canvas.addEventListener('webglcontextlost', aoPerderContexto);
         canvas.addEventListener('webglcontextrestored', aoRestaurarContexto);
         palco.replaceChildren(canvas);
-        const novo = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-        novo.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        const novo = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !modoLeve() });
+        novo.setPixelRatio(dprEfeitos());
         novo.toneMapping = THREE.ACESFilmicToneMapping;
         novo.toneMappingExposure = 1.25;
         if (container.clientWidth && container.clientHeight) novo.setSize(container.clientWidth, container.clientHeight, false);
@@ -368,10 +369,17 @@ export function iniciarMenuOmnitrix({
     let fatorElevacao = 0;
     let giroAtual = 0;
     let rafId;
+    /* Parado no topo da página: não desenha quando a página rolou e ele saiu da tela,
+       e no modo leve (celular) desenha em 30 quadros por segundo */
+    const leve = modoLeve();
+    let foraDaTela = false;
+    let quadro = 0;
+    const pararObsTela = observarVisibilidade(container, visivel => (foraDaTela = !visivel));
 
     function animar() {
         rafId = requestAnimationFrame(animar);
-        if (menuOculto && estado === 'REPOUSO') return; /* economiza GPU enquanto escondido */
+        if ((menuOculto || foraDaTela) && estado === 'REPOUSO') return; /* economiza GPU enquanto escondido */
+        if (leve && estado === 'REPOUSO' && quadro++ % 2) return;
         if (contextoPerdido) return; /* aguardando restauração ou canvas novo */
         const t = (performance.now() - inicio) / 1000;
         const lerp = THREE.MathUtils.lerp;
@@ -482,6 +490,7 @@ export function iniciarMenuOmnitrix({
         destruir() {
             vivo = false;
             cancelAnimationFrame(rafId);
+            pararObsTela();
             timers.forEach(clearTimeout);
             observador.disconnect();
             window.removeEventListener('pointermove', aoMoverPonteiro);

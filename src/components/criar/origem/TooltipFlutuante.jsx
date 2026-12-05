@@ -10,7 +10,12 @@ export function TooltipProvider({ children }) {
     const [dados, setDados] = useState(null);
     const ref = useRef(null);
 
-    const mostrar = useCallback((conteudo, alvo) => setDados({ ...conteudo, alvo }), []);
+    /* Em telas de toque o tooltip não aparece: o texto fica dentro dos próprios cards
+       (prévia do arquétipo, "ver habilidades" das aptidões). No toque ele piscava e sumia. */
+    const mostrar = useCallback((conteudo, alvo) => {
+        if (window.matchMedia('(hover: none)').matches) return;
+        setDados({ ...conteudo, alvo });
+    }, []);
     const ocultar = useCallback(() => setDados(null), []);
 
     /* Posiciona acima do alvo (ou abaixo, se faltar espaço) */

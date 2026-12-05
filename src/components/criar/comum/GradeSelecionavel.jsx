@@ -6,6 +6,7 @@ import { calcularResumo } from '@/lib/calculos';
 import BarraPesquisa, { normalizarTexto } from './BarraPesquisa';
 import CardSelecionavel from './CardSelecionavel';
 import { tr } from '@/lib/idioma';
+import { useCelular } from '@/lib/useMidia';
 
 /**
  * Grade pesquisável de itens (conhecimentos, traços ou equipamentos).
@@ -16,6 +17,9 @@ export default function GradeSelecionavel({ categoria, itens, mapear, gratis, ro
     const { rascunho, resumo, alternarItem } = useFicha();
     const [termo, setTermo] = useState('');
     const [destaque, setDestaque] = useState(null);
+    /* Celular: lista com um item aberto por vez */
+    const celular = useCelular();
+    const [aberto, setAberto] = useState(null);
     const refs = useRef({});
 
     const t = normalizarTexto(termo);
@@ -40,12 +44,13 @@ export default function GradeSelecionavel({ categoria, itens, mapear, gratis, ro
                 aoEscolher={item => {
                     if (!rascunho[categoria].includes(item.id)) alternarItem(categoria, item.id);
                     setDestaque(item.id);
+                    setAberto(item.id);
                     setTimeout(() => setDestaque(null), 1400);
                     refs.current[item.id]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }}
             />
 
-            <div className={`grid-cards-jlu ${className}`}>
+            <div className={`grid-cards-jlu ${className}${celular ? ' grid-cards-jlu--lista' : ''}`}>
                 {visiveis.map(item => {
                     const m = mapear(item);
                     const selecionado = rascunho[categoria].includes(item.id);
@@ -66,6 +71,9 @@ export default function GradeSelecionavel({ categoria, itens, mapear, gratis, ro
                             bloqueado={bloqueado}
                             destaque={destaque === item.id}
                             aoAlternar={() => alternarItem(categoria, item.id)}
+                            compacto={Boolean(celular)}
+                            aberto={aberto === item.id}
+                            aoAbrir={() => setAberto(atual => (atual === item.id ? null : item.id))}
                         />
                     );
                 })}
